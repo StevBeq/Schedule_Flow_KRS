@@ -1,0 +1,27 @@
+# Dokumen Markdown (dikecualikan sesuai permintaan)
+*.md
+
+# File Referensi HTML (dikecualikan)
+[Rr]eferensi [Mm][Kk].html
+[Rr]eferensi*.html
+
+# File Sistem Operasi
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor & IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment & Log
+*.log
+.env
+.env.local
+
+# Dependency (jika nantinya menggunakan npm)
+node_modules/
+dist/
+build/

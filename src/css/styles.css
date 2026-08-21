@@ -1,0 +1,221 @@
+/* ==========================================================================
+   SCHEDULEFLOW - NEO-BRUTALIST DESIGN SYSTEM & REFINED SPACING
+   ========================================================================== */
+
+:root {
+  --color-bg: #FBF8EF;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #FFFBEB;
+  --color-border: #000000;
+  --color-yellow: #FDE047;
+  --color-blue: #38BDF8;
+  --color-green: #4ADE80;
+  --color-red: #F87171;
+  --color-purple: #C084FC;
+  --color-orange: #FB923C;
+  --color-text-main: #000000;
+  --color-text-muted: #4B5563;
+}
+
+/* Background Texture Canvas */
+body {
+  background-color: var(--color-bg);
+  background-image: radial-gradient(#000000 0.8px, transparent 0.8px);
+  background-size: 24px 24px;
+  color: var(--color-text-main);
+  min-height: 100vh;
+  letter-spacing: -0.01em;
+}
+
+/* Structural Neo-Brutalist Borders */
+.neo-border {
+  border: 2px solid #000000;
+}
+
+.neo-border-dashed {
+  border: 2px dashed #000000;
+}
+
+/* Solid Hard Drop Shadows */
+.shadow-neo-sm {
+  box-shadow: 2px 2px 0px #000000;
+}
+
+.shadow-neo {
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.shadow-neo-lg {
+  box-shadow: 6px 6px 0px #000000;
+}
+
+.shadow-neo-active {
+  box-shadow: 0px 0px 0px #000000;
+}
+
+/* Base Card */
+.neo-card {
+  border: 2px solid #000000;
+  box-shadow: 4px 4px 0px #000000;
+  background-color: #FFFFFF;
+  transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.15s ease-in-out;
+}
+
+/* Interactive Card with Physics Hover */
+.neo-card-interactive:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #000000;
+}
+
+.neo-card-interactive:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #000000;
+}
+
+/* Buttons */
+.neo-btn {
+  border: 2px solid #000000;
+  box-shadow: 3px 3px 0px #000000;
+  font-weight: 800;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.1s ease-in-out, box-shadow 0.1s ease-in-out;
+}
+
+.neo-btn:hover {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 4.5px 4.5px 0px #000000;
+}
+
+.neo-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px #000000;
+}
+
+/* Sticker Badges */
+.sticker-badge {
+  border: 2px solid #000000;
+  box-shadow: 2px 2px 0px #000000;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 800;
+  font-size: 0.75rem;
+  letter-spacing: -0.01em;
+  user-select: none;
+}
+
+/* Custom Neo-Brutalist Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FBF8EF;
+  border: 2px solid #000000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FDE047;
+  border: 2px solid #000000;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #EAB308;
+}
+
+/* Accessibility Focus States */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid #000000;
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   PRINT / PDF EXPORT STYLING (LANDSCAPE A4 LAYOUT)
+   ========================================================================== */
+@media print {
+  body {
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+    color: #000000 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  header, footer, #toast-container, .no-print, nav, #metric-banner, #tab-krs-view, #tab-simulation-view, #tab-transcript-view, #tab-sessions-view {
+    display: none !important;
+  }
+
+  #modal-sim-print {
+    position: static !important;
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+    inset: auto !important;
+    z-index: auto !important;
+  }
+
+  #modal-sim-print .neo-card {
+    border: none !important;
+    box-shadow: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #FFFFFF !important;
+  }
+
+  .print-modal-header, .print-modal-actions, .no-print-btn {
+    display: none !important;
+  }
+
+  #sim-print-preview-content {
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    display: block !important;
+    width: 100% !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  table {
+    page-break-inside: auto;
+    width: 100% !important;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  .page-break-before-print {
+    page-break-before: always !important;
+    break-before: page !important;
+  }
+
+  .page-break-after-print {
+    page-break-after: always !important;
+    break-after: page !important;
+  }
+
+  @page {
+    size: A4 landscape;
+    margin: 8mm 10mm;
+  }
+}
+
+
+
+

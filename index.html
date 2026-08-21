@@ -1,0 +1,3695 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScheduleFlow — Jadwal Kuliah & Simulasi KRS</title>
+
+  <!-- Google Fonts CDN: Outfit & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- GSAP Animation Engine CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- Chart.js CDN for Academic Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Outfit', 'Plus Jakarta Sans', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['Space Grotesk', 'monospace']
+          },
+          colors: {
+            brand: {
+              bg: '#FBF8EF',
+              surface: '#FFFFFF',
+              yellow: '#FDE047',
+              blue: '#38BDF8',
+              green: '#4ADE80',
+              red: '#F87171',
+              purple: '#C084FC',
+              orange: '#FB923C'
+            }
+          },
+          boxShadow: {
+            'neo-sm': '2px 2px 0px #000000',
+            'neo': '4px 4px 0px #000000',
+            'neo-lg': '6px 6px 0px #000000',
+            'neo-hover': '1px 1px 0px #000000'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --color-bg: #FBF8EF;
+      --color-surface: #FFFFFF;
+      --color-border: #000000;
+    }
+
+    body {
+      background-color: var(--color-bg);
+      background-image: radial-gradient(#000000 0.8px, transparent 0.8px);
+      background-size: 24px 24px;
+      color: #000000;
+      letter-spacing: -0.01em;
+    }
+
+    .neo-border {
+      border: 2px solid #000000;
+    }
+
+    .neo-card {
+      border: 2px solid #000000;
+      box-shadow: 4px 4px 0px #000000;
+      background-color: #FFFFFF;
+      transition: transform 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.15s ease-in-out;
+    }
+
+    .neo-card-interactive:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #000000;
+    }
+
+    .neo-card-interactive:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #000000;
+    }
+
+    .neo-btn {
+      border: 2px solid #000000;
+      box-shadow: 3px 3px 0px #000000;
+      font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.1s ease-in-out, box-shadow 0.1s ease-in-out;
+    }
+
+    .neo-btn:hover {
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: 4.5px 4.5px 0px #000000;
+    }
+
+    .neo-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0px #000000;
+    }
+
+    .sticker-badge {
+      border: 2px solid #000000;
+      box-shadow: 2px 2px 0px #000000;
+      display: inline-flex;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.75rem;
+      letter-spacing: -0.01em;
+      user-select: none;
+    }
+
+    /* Custom Neo Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FBF8EF;
+      border: 2px solid #000;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FDE047;
+      border: 2px solid #000;
+    }
+
+    /* ==========================================================
+       PRINT / PDF EXPORT STYLING (LANDSCAPE A4 LAYOUT)
+       ========================================================== */
+    @media print {
+      body {
+        background-color: #FFFFFF !important;
+        background-image: none !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      header, footer, #toast-container, .no-print, nav, #metric-banner, #tab-krs-view, #tab-simulation-view, #tab-transcript-view, #tab-sessions-view {
+        display: none !important;
+      }
+
+      #modal-sim-print {
+        position: static !important;
+        background: transparent !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+        inset: auto !important;
+        z-index: auto !important;
+      }
+
+      #modal-sim-print .neo-card {
+        border: none !important;
+        box-shadow: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #FFFFFF !important;
+      }
+
+      .print-modal-header, .print-modal-actions, .no-print-btn {
+        display: none !important;
+      }
+
+      #sim-print-preview-content {
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        display: block !important;
+        width: 100% !important;
+      }
+
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      table {
+        page-break-inside: auto;
+        width: 100% !important;
+      }
+
+      tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+      }
+
+      thead {
+        display: table-header-group;
+      }
+
+      .page-break-before-print {
+        page-break-before: always !important;
+        break-before: page !important;
+      }
+
+      .page-break-after-print {
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+
+      @page {
+        size: A4 landscape;
+        margin: 8mm 10mm;
+      }
+    }
+  </style>
+
+
+</head>
+
+<body class="min-h-screen font-sans flex flex-col justify-between selection:bg-brand-yellow selection:text-black">
+
+  <!-- Toast Notification Hub -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-[120] flex flex-col gap-3 pointer-events-none"></div>
+
+  <!-- FLOATING NAVIGATION PILL -->
+  <header class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-full max-w-5xl px-4">
+    <nav class="neo-card bg-brand-surface rounded-2xl p-2.5 sm:p-3 flex items-center justify-between gap-3 shadow-neo overflow-visible">
+      <div class="flex items-center gap-2.5 pl-1.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-brand-yellow neo-border flex items-center justify-center font-heading font-black text-sm rotate-[-3deg] shadow-neo-sm">
+          SF
+        </div>
+        <span class="font-heading font-black text-lg tracking-tight hidden md:inline">SCHEDULEFLOW</span>
+      </div>
+
+      <!-- Navigation Tabs (4 Core Modules) -->
+      <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto sm:overflow-visible py-1">
+        <button onclick="switchTab('krs-view')" id="nav-krs" class="neo-btn px-3 py-2 rounded-xl text-xs sm:text-sm bg-brand-yellow flex items-center gap-1.5 font-extrabold whitespace-nowrap shadow-neo">
+          <i data-lucide="calendar" class="w-4 h-4 shrink-0"></i>
+          <span>Jadwal KRS</span>
+        </button>
+        <button onclick="switchTab('simulation-view')" id="nav-simulation" class="neo-btn px-3 py-2 rounded-xl text-xs sm:text-sm bg-white flex items-center gap-1.5 font-bold whitespace-nowrap">
+          <i data-lucide="layers" class="w-4 h-4 shrink-0"></i>
+          <span>Simulasi KRS</span>
+        </button>
+        <button onclick="switchTab('transcript-view')" id="nav-transcript" class="neo-btn px-3 py-2 rounded-xl text-xs sm:text-sm bg-white flex items-center gap-1.5 font-bold whitespace-nowrap">
+          <i data-lucide="award" class="w-4 h-4 shrink-0"></i>
+          <span>Transkrip & IPK</span>
+        </button>
+        <button onclick="switchTab('sessions-view')" id="nav-sessions" class="neo-btn px-3 py-2 rounded-xl text-xs sm:text-sm bg-white flex items-center gap-1.5 font-bold whitespace-nowrap">
+          <i data-lucide="sliders" class="w-4 h-4 shrink-0"></i>
+          <span>Atur Sesi</span>
+        </button>
+      </div>
+
+      <!-- Quick Action Menu -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="openModal('modal-backup')" class="h-9 px-3 rounded-xl neo-border bg-brand-blue flex items-center gap-1.5 text-xs font-extrabold hover:scale-105 active:scale-95 transition-transform shadow-neo-sm" title="Backup & Restore Data">
+          <i data-lucide="hard-drive" class="w-4 h-4"></i>
+          <span class="hidden lg:inline">Backup</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="w-full max-w-7xl mx-auto px-4 pt-24 pb-16 flex-grow">
+
+    <!-- ================= TAB 1: PERENCANA KRS UTAMA (JADWAL AKTIF) ================= -->
+    <div id="tab-krs-view" class="space-y-6">
+      
+      <!-- TOP STATS METRIC BAR -->
+      <section id="metric-banner" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div class="neo-card p-5 rounded-2xl bg-brand-yellow relative overflow-hidden flex flex-col justify-between min-h-[125px]">
+          <div class="flex items-center justify-between">
+            <span class="sticker-badge bg-black text-white px-2.5 py-0.5 rounded-md">RENCANA</span>
+            <i data-lucide="calendar-check" class="w-5 h-5 text-black/40"></i>
+          </div>
+          <div class="mt-2">
+            <div class="text-3xl sm:text-4xl font-heading font-black text-black tracking-tight" id="stat-total-sks">0</div>
+            <div class="flex items-baseline justify-between mt-1">
+              <h3 class="text-xs uppercase font-extrabold text-zinc-900 tracking-wider">Total SKS Terpilih</h3>
+              <span class="text-[11px] font-semibold text-zinc-800">Maks: 24 SKS</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="neo-card p-5 rounded-2xl bg-brand-green relative overflow-hidden flex flex-col justify-between min-h-[125px]">
+          <div class="flex items-center justify-between">
+            <span class="sticker-badge bg-white text-black px-2.5 py-0.5 rounded-md">STATUS JADWAL</span>
+            <i data-lucide="check-circle" class="w-5 h-5 text-black/40"></i>
+          </div>
+          <div class="mt-2">
+            <div class="text-3xl sm:text-4xl font-heading font-black text-black tracking-tight" id="stat-valid-sks">0</div>
+            <div class="flex items-baseline justify-between mt-1">
+              <h3 class="text-xs uppercase font-extrabold text-zinc-900 tracking-wider">SKS Valid (Aman)</h3>
+              <span class="text-[11px] font-semibold text-zinc-900" id="stat-valid-text">Jadwal sinkron</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="metric-conflict-card" class="neo-card p-5 rounded-2xl bg-brand-red relative overflow-hidden flex flex-col justify-between min-h-[125px] transition-all">
+          <div class="flex items-center justify-between">
+            <span class="sticker-badge bg-black text-white px-2.5 py-0.5 rounded-md">PERINGATAN</span>
+            <i data-lucide="alert-triangle" class="w-5 h-5 text-black/40"></i>
+          </div>
+          <div class="mt-2">
+            <div class="text-3xl sm:text-4xl font-heading font-black text-black tracking-tight" id="stat-conflict-sks">0</div>
+            <div class="flex items-baseline justify-between mt-1">
+              <h3 class="text-xs uppercase font-extrabold text-zinc-900 tracking-wider">SKS Bentrok</h3>
+              <span class="text-[11px] font-bold text-zinc-900" id="stat-conflict-text">Tidak ada bentrok</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="neo-card p-5 rounded-2xl bg-brand-purple relative overflow-hidden flex flex-col justify-between min-h-[125px]">
+          <div class="flex items-center justify-between">
+            <span class="sticker-badge bg-white text-black px-2.5 py-0.5 rounded-md">AKADEMIK</span>
+            <i data-lucide="graduation-cap" class="w-5 h-5 text-black/40"></i>
+          </div>
+          <div class="mt-2">
+            <div class="text-3xl sm:text-4xl font-heading font-black text-black tracking-tight" id="stat-gpa">0.00</div>
+            <div class="flex items-baseline justify-between mt-1">
+              <h3 class="text-xs uppercase font-extrabold text-zinc-900 tracking-wider">Estimasi IPK</h3>
+              <span class="text-[11px] font-semibold text-zinc-900" id="stat-gpa-sks">0 SKS riwayat</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Action Toolbar -->
+      <div class="flex flex-wrap items-center justify-between gap-4 bg-brand-surface p-4 sm:p-5 rounded-2xl neo-border shadow-neo">
+        <div class="flex items-center gap-3.5">
+          <div class="bg-brand-blue p-3 rounded-xl neo-border rotate-[-2deg] shadow-neo-sm">
+            <i data-lucide="calendar" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-heading font-black tracking-tight">Jadwal KRS Semester Aktif</h1>
+            <p class="text-xs sm:text-sm text-zinc-600 font-semibold mt-0.5">Jadwal perkuliahan yang sedang Anda jalani saat ini.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- View Toggle -->
+          <div class="flex bg-zinc-100 p-1.5 rounded-xl neo-border gap-1">
+            <button onclick="toggleKrsViewMode('matrix')" id="btn-view-matrix" class="px-3.5 py-1.5 text-xs font-extrabold rounded-lg bg-brand-yellow neo-border">
+              Grid Kalender
+            </button>
+            <button onclick="toggleKrsViewMode('list')" id="btn-view-list" class="px-3.5 py-1.5 text-xs font-bold rounded-lg hover:bg-zinc-200 transition-colors">
+              Daftar Kartu
+            </button>
+          </div>
+
+          <!-- Tambah Matkul -->
+          <button onclick="openAddCourseModal()" class="neo-btn px-4 py-2.5 bg-brand-green rounded-xl flex items-center gap-2 text-xs sm:text-sm font-black hover:rotate-1">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>Tambah Matkul</span>
+          </button>
+
+          <!-- Selesaikan Semester & Pindahkan ke Transkrip -->
+          <button onclick="openSemesterMigrationModal()" class="neo-btn px-4 py-2.5 bg-brand-purple text-white rounded-xl flex items-center gap-2 text-xs sm:text-sm font-black hover:scale-105 shadow-neo-sm" title="Pindahkan seluruh jadwal saat ini menjadi riwayat nilai transkrip">
+            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+            <span>Selesaikan Semester</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Conflict Banner -->
+      <div id="clash-alert-box" class="hidden neo-card bg-brand-red p-4 sm:p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-neo">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-black text-brand-yellow flex items-center justify-center neo-border flex-shrink-0">
+            <i data-lucide="alert-triangle" class="w-6 h-6 animate-pulse"></i>
+          </div>
+          <div>
+            <h4 class="font-heading font-black text-black text-sm sm:text-base tracking-tight">PERINGATAN: BENTROK JADWAL TERDETEKSI!</h4>
+            <p id="clash-alert-desc" class="text-xs sm:text-sm font-semibold text-zinc-900 mt-0.5">Ada beberapa mata kuliah di hari & jam yang tumpang tindih.</p>
+          </div>
+        </div>
+        <span class="sticker-badge bg-black text-white px-3 py-1.5 rounded-lg text-xs self-start sm:self-auto shrink-0">CEK HIGHLIGHT MERAH</span>
+      </div>
+
+      <!-- VIEW 1: WEEKLY TIMETABLE MATRIX -->
+      <div id="krs-matrix-container" class="neo-card p-5 rounded-2xl overflow-x-auto bg-white shadow-neo">
+        <div class="min-w-[820px]">
+          <div class="grid grid-cols-7 gap-3 pb-3 border-b-2 border-black font-heading font-black text-center text-xs sm:text-sm tracking-tight">
+            <div class="h-10 flex items-center justify-center bg-zinc-100 neo-border rounded-xl shadow-neo-sm">WAKTU / SESI</div>
+            <div class="h-10 flex items-center justify-center bg-brand-yellow neo-border rounded-xl shadow-neo-sm">SENIN</div>
+            <div class="h-10 flex items-center justify-center bg-brand-blue neo-border rounded-xl shadow-neo-sm">SELASA</div>
+            <div class="h-10 flex items-center justify-center bg-brand-green neo-border rounded-xl shadow-neo-sm">RABU</div>
+            <div class="h-10 flex items-center justify-center bg-brand-purple text-black neo-border rounded-xl shadow-neo-sm">KAMIS</div>
+            <div class="h-10 flex items-center justify-center bg-brand-orange neo-border rounded-xl shadow-neo-sm">JUMAT</div>
+            <div class="h-10 flex items-center justify-center bg-brand-red text-white neo-border rounded-xl shadow-neo-sm">SABTU</div>
+          </div>
+
+          <div id="timetable-matrix-body" class="divide-y-2 divide-dashed divide-zinc-200 mt-3"></div>
+        </div>
+      </div>
+
+      <!-- VIEW 2: LIST CARDS VIEW -->
+      <div id="krs-list-container" class="hidden space-y-5">
+        <div class="flex items-center gap-2 overflow-x-auto pb-2">
+          <button onclick="filterDayList('ALL')" class="day-filter-btn neo-btn px-3.5 py-2 rounded-xl text-xs bg-brand-yellow font-extrabold" data-day="ALL">Semua Hari</button>
+          <button onclick="filterDayList('Senin')" class="day-filter-btn neo-btn px-3.5 py-2 rounded-xl text-xs bg-white font-bold" data-day="Senin">Senin</button>
+          <button onclick="filterDayList('Selasa')" class="day-filter-btn neo-btn px-3.5 py-2 rounded-xl text-xs bg-white font-bold" data-day="Selasa">Selasa</button>
+          <button onclick="filterDayList('Rabu')" class="day-filter-btn neo-btn px-3.5 py-2 rounded-xl text-xs bg-white font-bold" data-day="Rabu">Rabu</button>
+          <button onclick="filterDayList('Kamis')" class="day-filter-btn neo-btn px-3.5 py-2 rounded-xl text-xs bg-white font-bold" data-day="Kamis">Kamis</button>
+          <button onclick="filterDayList('Jumat')" class="day-filter-btn neo-btn px-3.5 py-2 rounded-xl text-xs bg-white font-bold" data-day="Jumat">Jumat</button>
+          <button onclick="filterDayList('Sabtu')" class="day-filter-btn neo-btn px-3.5 py-2 rounded-xl text-xs bg-white font-bold" data-day="Sabtu">Sabtu</button>
+        </div>
+
+        <div id="courses-card-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+        <div id="courses-empty-state" class="hidden neo-card p-12 text-center rounded-2xl bg-white shadow-neo">
+          <div class="w-16 h-16 bg-brand-yellow rounded-2xl neo-border mx-auto flex items-center justify-center mb-4 rotate-[-4deg] shadow-neo-sm">
+            <i data-lucide="book-open" class="w-8 h-8"></i>
+          </div>
+          <h3 class="font-heading font-black text-lg sm:text-xl tracking-tight">Belum Ada Rencana Mata Kuliah</h3>
+          <p class="text-xs sm:text-sm text-zinc-600 font-semibold max-w-md mx-auto mt-1 mb-6">Mulai rancang KRS Anda dengan menambahkan mata kuliah, atur sesi atau jam kustom, dan biarkan sistem memantau bentrok jadwal secara instan.</p>
+          <button onclick="openAddCourseModal()" class="neo-btn px-5 py-2.5 bg-brand-green rounded-xl text-xs sm:text-sm font-black inline-flex items-center gap-2">
+            <i data-lucide="plus" class="w-4 h-4"></i> Tambah Matkul Pertama
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ================= TAB 2: SIMULASI KRS MULTI-SEMESTER ================= -->
+    <div id="tab-simulation-view" class="hidden space-y-6">
+      
+      <!-- Simulation Header & Subtitle -->
+      <div class="flex flex-wrap items-center justify-between gap-4 bg-brand-surface p-4 sm:p-5 rounded-2xl neo-border shadow-neo">
+        <div class="flex items-center gap-3.5">
+          <div class="bg-brand-yellow p-3 rounded-xl neo-border rotate-[-2deg] shadow-neo-sm">
+            <i data-lucide="layers" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="sticker-badge bg-brand-blue px-2 py-0.5 rounded-md text-[10px]">MULTI-SEMESTER & KELAS PARALEL</span>
+              <h2 class="text-lg sm:text-xl font-heading font-black tracking-tight">Simulasi Pengambilan KRS</h2>
+            </div>
+            <p class="text-xs sm:text-sm text-zinc-600 font-semibold mt-0.5">Rancang skenario rencana mata kuliah & pilihan kelas paralel (Kelas A/B) per semester secara terpisah.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Simulation View Toggle -->
+          <div class="flex bg-zinc-100 p-1.5 rounded-xl neo-border gap-1">
+            <button onclick="toggleSimulationViewMode('matrix')" id="sim-btn-view-matrix" class="px-3.5 py-1.5 text-xs font-extrabold rounded-lg bg-brand-yellow neo-border">
+              Grid Kalender
+            </button>
+            <button onclick="toggleSimulationViewMode('list')" id="sim-btn-view-list" class="px-3.5 py-1.5 text-xs font-bold rounded-lg hover:bg-zinc-200 transition-colors">
+              Daftar Kartu
+            </button>
+          </div>
+
+          <!-- Tambah Matkul Simulasi -->
+          <button onclick="openAddSimulationCourseModal()" class="neo-btn px-4 py-2.5 bg-brand-green rounded-xl flex items-center gap-2 text-xs sm:text-sm font-black hover:scale-105 shadow-neo-sm">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>Tambah Matkul Simulasi</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- SEMESTER PILLS TABS RIBBON (Semester 1 .. 8) -->
+      <div class="neo-card p-3 rounded-2xl bg-white shadow-neo">
+        <div class="flex items-center justify-between mb-2 px-1">
+          <span class="text-xs font-black uppercase text-zinc-700 tracking-wider">Pilih Semester Simulasi:</span>
+          <span class="text-xs font-bold text-zinc-500">Klik tab untuk beralih semester</span>
+        </div>
+        <div id="simulation-semester-tabs" class="flex items-center gap-2 overflow-x-auto pb-1">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- ACTIVE SEMESTER METRICS & CONTROLS RIBBON -->
+      <div id="simulation-content-panel" class="space-y-6">
+        
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="neo-card p-4 rounded-2xl bg-brand-yellow flex flex-col justify-between shadow-neo-sm">
+            <div class="flex items-center justify-between">
+              <span class="sticker-badge bg-black text-white px-2.5 py-0.5 rounded-md text-[10px]" id="sim-active-semester-label">Semester 5</span>
+              <i data-lucide="book-open" class="w-4 h-4 text-black/50"></i>
+            </div>
+            <div class="mt-2">
+              <div class="text-2xl sm:text-3xl font-heading font-black" id="sim-stat-total-sks">0</div>
+              <div class="text-[11px] font-extrabold uppercase text-zinc-900 mt-0.5">Total SKS Pilihan Utama</div>
+            </div>
+          </div>
+
+          <div class="neo-card p-4 rounded-2xl bg-brand-green flex flex-col justify-between shadow-neo-sm">
+            <div class="flex items-center justify-between">
+              <span class="sticker-badge bg-white text-black px-2.5 py-0.5 rounded-md text-[10px]">VALID</span>
+              <i data-lucide="check" class="w-4 h-4 text-black/50"></i>
+            </div>
+            <div class="mt-2">
+              <div class="text-2xl sm:text-3xl font-heading font-black" id="sim-stat-valid-sks">0</div>
+              <div class="text-[11px] font-extrabold uppercase text-zinc-900 mt-0.5">SKS Jadwal Bebas Bentrok</div>
+            </div>
+          </div>
+
+          <div class="neo-card p-4 rounded-2xl bg-brand-red flex flex-col justify-between shadow-neo-sm">
+            <div class="flex items-center justify-between">
+              <span class="sticker-badge bg-black text-white px-2.5 py-0.5 rounded-md text-[10px]">BENTROK</span>
+              <i data-lucide="alert-circle" class="w-4 h-4 text-black/50"></i>
+            </div>
+            <div class="mt-2">
+              <div class="text-2xl sm:text-3xl font-heading font-black" id="sim-stat-conflict-sks">0</div>
+              <div class="text-[11px] font-extrabold uppercase text-zinc-900 mt-0.5">SKS Tabrakan Jam</div>
+            </div>
+          </div>
+
+          <div class="neo-card p-4 rounded-2xl bg-brand-blue flex flex-col justify-between shadow-neo-sm">
+            <div class="flex items-center justify-between">
+              <span class="sticker-badge bg-white text-black px-2.5 py-0.5 rounded-md text-[10px]">MATKUL</span>
+              <i data-lucide="list" class="w-4 h-4 text-black/50"></i>
+            </div>
+            <div class="mt-2">
+              <div class="text-2xl sm:text-3xl font-heading font-black" id="sim-stat-course-count">0</div>
+              <div class="text-[11px] font-extrabold uppercase text-zinc-900 mt-0.5">Matkul Terpilih (Opsi)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Ribbon for Active Semester (Clear, Apply, and PDF Export buttons) -->
+        <div class="p-4 bg-brand-surface rounded-2xl neo-border flex flex-wrap items-center justify-between gap-3 shadow-neo">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-zinc-600">Aksi Khusus Semester Ini:</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- EXPORT PDF / CETAK LAPORAN -->
+            <button onclick="openSimulationPrintPreview()" class="neo-btn px-4 py-2 bg-brand-purple text-white rounded-xl text-xs font-black flex items-center gap-1.5 shadow-neo-sm hover:scale-105 transition-transform" title="Export Laporan Rencana & Bentrok Jadwal ke PDF">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              <span>Cetak / Export PDF</span>
+            </button>
+
+            <!-- Apply to Active KRS -->
+            <button onclick="applySimulationToKrs()" class="neo-btn px-4 py-2 bg-brand-yellow rounded-xl text-xs font-black flex items-center gap-1.5 shadow-neo-sm" title="Salin semua matkul pilihan utama semester ini ke jadwal KRS">
+              <i data-lucide="copy-check" class="w-4 h-4"></i>
+              <span>Jadikan Jadwal KRS Utama</span>
+            </button>
+
+            <!-- CLEAR SEMESTER INI BUTTON (Direct Per-Semester Clear) -->
+            <button onclick="clearCurrentSemesterCourses()" class="neo-btn px-4 py-2 bg-brand-red text-white rounded-xl text-xs font-black flex items-center gap-1.5 shadow-neo-sm" title="Hapus semua matkul di semester ini saja">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+              <span>Kosongkan Semester Ini</span>
+            </button>
+          </div>
+        </div>
+
+
+        <!-- Simulation Conflict Alert -->
+        <div id="sim-clash-alert-box" class="hidden neo-card bg-brand-red p-4 rounded-2xl flex items-center justify-between gap-4 shadow-neo">
+          <div class="flex items-center gap-3">
+            <i data-lucide="alert-triangle" class="w-5 h-5 text-black animate-pulse shrink-0"></i>
+            <div>
+              <h4 class="font-heading font-black text-sm text-black">Jadwal Bentrok Pada Semester Ini!</h4>
+              <p id="sim-clash-alert-desc" class="text-xs font-semibold text-zinc-900">Beberapa mata kuliah pilihan utama bertabrakan di hari & jam yang sama.</p>
+            </div>
+          </div>
+          <button onclick="openSimulationPrintPreview()" class="neo-btn px-3 py-1.5 bg-black text-brand-yellow rounded-lg text-xs font-black shrink-0 hover:scale-105">
+            LIHAT LAPORAN BENTROK
+          </button>
+        </div>
+
+        <!-- SIMULATION TIMETABLE MATRIX -->
+        <div id="sim-matrix-container" class="neo-card p-5 rounded-2xl overflow-x-auto bg-white shadow-neo">
+          <div class="min-w-[820px]">
+            <div class="grid grid-cols-7 gap-3 pb-3 border-b-2 border-black font-heading font-black text-center text-xs sm:text-sm tracking-tight">
+              <div class="h-10 flex items-center justify-center bg-zinc-100 neo-border rounded-xl shadow-neo-sm">WAKTU / SESI</div>
+              <div class="h-10 flex items-center justify-center bg-brand-yellow neo-border rounded-xl shadow-neo-sm">SENIN</div>
+              <div class="h-10 flex items-center justify-center bg-brand-blue neo-border rounded-xl shadow-neo-sm">SELASA</div>
+              <div class="h-10 flex items-center justify-center bg-brand-green neo-border rounded-xl shadow-neo-sm">RABU</div>
+              <div class="h-10 flex items-center justify-center bg-brand-purple text-black neo-border rounded-xl shadow-neo-sm">KAMIS</div>
+              <div class="h-10 flex items-center justify-center bg-brand-orange neo-border rounded-xl shadow-neo-sm">JUMAT</div>
+              <div class="h-10 flex items-center justify-center bg-brand-red text-white neo-border rounded-xl shadow-neo-sm">SABTU</div>
+            </div>
+
+            <div id="simulation-matrix-body" class="divide-y-2 divide-dashed divide-zinc-200 mt-3"></div>
+          </div>
+        </div>
+
+        <!-- SIMULATION CARDS VIEW -->
+        <div id="sim-list-container" class="hidden space-y-5">
+          <div id="simulation-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+
+        <!-- SIMULATION EMPTY STATE -->
+        <div id="simulation-empty-state" class="hidden neo-card p-12 text-center rounded-2xl bg-white shadow-neo">
+          <div class="w-16 h-16 bg-brand-blue rounded-2xl neo-border mx-auto flex items-center justify-center mb-4 rotate-[-3deg] shadow-neo-sm">
+            <i data-lucide="layers" class="w-8 h-8"></i>
+          </div>
+          <h3 class="font-heading font-black text-lg sm:text-xl tracking-tight" id="sim-empty-sem-title">Belum Ada Rencana Mata Kuliah di Semester Ini</h3>
+          <p class="text-xs sm:text-sm text-zinc-600 font-semibold max-w-md mx-auto mt-1 mb-6">
+            Mulai susun rencana mata kuliah untuk semester ini dengan klik tombol di bawah. Anda juga bisa menginput 2 atau lebih opsi jadwal paralel (Kelas A, Kelas B) untuk satu mata kuliah.
+          </p>
+          <button onclick="openAddSimulationCourseModal()" class="neo-btn px-5 py-2.5 bg-brand-green rounded-xl text-xs sm:text-sm font-black inline-flex items-center gap-2">
+            <i data-lucide="plus" class="w-4 h-4"></i> Tambah Matkul Simulasi
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ================= TAB 3: TRANSKRIP & IPK ================= -->
+    <div id="tab-transcript-view" class="hidden space-y-6">
+      
+      <!-- Top Analytics Header -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="neo-card p-6 rounded-2xl bg-white lg:col-span-2 flex flex-col justify-between shadow-neo">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span class="sticker-badge bg-brand-purple text-white px-2.5 py-0.5 rounded-md text-xs font-black">TRANSKRIP AKADEMIK</span>
+              <h2 class="font-heading font-black text-2xl sm:text-3xl mt-2 tracking-tight">Transkrip Nilai & IPK Sementara</h2>
+              <p class="text-xs sm:text-sm font-semibold text-zinc-600 mt-1">Rekapitulasi seluruh mata kuliah yang telah diselesaikan beserta kalkulasi IPK (Indeks Prestasi Kumulatif) sementara.</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="openAddHistoryModal()" class="neo-btn px-4 py-2 bg-brand-yellow rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 shrink-0 hover:scale-105 transition-transform shadow-neo-sm">
+                <i data-lucide="plus" class="w-4 h-4"></i> Input Nilai Matkul
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t-2 border-dashed border-zinc-200">
+            <div class="p-3 bg-brand-surface rounded-xl neo-border shadow-neo-xs">
+              <p class="text-[11px] font-extrabold text-zinc-600 uppercase tracking-wider">IPK Sementara</p>
+              <h4 id="transcript-gpa-val" class="text-2xl sm:text-3xl font-heading font-black mt-0.5 text-black">0.00</h4>
+              <span id="transcript-honor-badge" class="sticker-badge bg-brand-green px-2 py-0.5 rounded text-[10px] font-black inline-block mt-1">Cum Laude</span>
+            </div>
+            <div class="p-3 bg-brand-surface rounded-xl neo-border shadow-neo-xs">
+              <p class="text-[11px] font-extrabold text-zinc-600 uppercase tracking-wider">Total SKS Lulus</p>
+              <h4 id="transcript-total-sks" class="text-2xl sm:text-3xl font-heading font-black mt-0.5 text-black">0</h4>
+              <span class="text-[10px] font-bold text-zinc-500 block mt-1">SKS yang sudah ditempuh</span>
+            </div>
+            <div class="p-3 bg-brand-surface rounded-xl neo-border shadow-neo-xs">
+              <p class="text-[11px] font-extrabold text-zinc-600 uppercase tracking-wider">Total Matkul Selesai</p>
+              <h4 id="transcript-course-count" class="text-2xl sm:text-3xl font-heading font-black mt-0.5 text-black">0</h4>
+              <span class="text-[10px] font-bold text-zinc-500 block mt-1">Mata kuliah di transkrip</span>
+            </div>
+            <div class="p-3 bg-brand-surface rounded-xl neo-border shadow-neo-xs">
+              <p class="text-[11px] font-extrabold text-zinc-600 uppercase tracking-wider" title="Total akumulasi (SKS x Bobot Mutu) sebagai pembagi IPK">Total Bobot Mutu</p>
+              <h4 id="transcript-total-points" class="text-2xl sm:text-3xl font-heading font-black mt-0.5 text-black">0</h4>
+              <span class="text-[10px] font-bold text-zinc-500 block mt-1">Akumulasi (SKS × Nilai)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grade Distribution Chart Neo Card -->
+        <div class="neo-card p-5 rounded-2xl bg-white flex flex-col justify-between shadow-neo">
+          <h3 class="font-heading font-extrabold text-sm sm:text-base flex items-center justify-between tracking-tight">
+            <span>Distribusi Nilai Huruf</span>
+            <span class="sticker-badge bg-brand-blue px-2 py-0.5 rounded-md text-[10px]">CHART</span>
+          </h3>
+          <div class="w-full h-44 mt-2 relative">
+            <canvas id="gradeChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- History Table Data -->
+      <div class="neo-card rounded-2xl bg-white overflow-hidden shadow-neo">
+        <div class="p-4 sm:p-5 bg-zinc-50 border-b-2 border-black flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <h3 class="font-heading font-black text-sm sm:text-base tracking-tight">Daftar Mata Kuliah Yang Sudah Selesai</h3>
+            <span class="text-xs font-extrabold text-zinc-700 bg-white px-3 py-1 rounded-lg neo-border" id="transcript-count-label">0 Mata Kuliah</span>
+          </div>
+
+          <!-- Per-Page Selector -->
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <label for="transcript-page-size-select" class="text-zinc-600 font-extrabold">Tampilkan:</label>
+            <select id="transcript-page-size-select" onchange="changeTranscriptPageSize(this.value)" class="neo-btn px-2.5 py-1 bg-white neo-border rounded-lg text-xs font-black cursor-pointer">
+              <option value="5" selected>5 per hal</option>
+              <option value="10">10 per hal</option>
+              <option value="20">20 per hal</option>
+              <option value="all">Semua</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-brand-bg border-b-2 border-black font-heading font-black uppercase text-zinc-800 tracking-wider">
+              <tr>
+                <th class="p-4">#</th>
+                <th class="p-4">Mata Kuliah</th>
+                <th class="p-4 text-center">SKS</th>
+                <th class="p-4 text-center">Nilai Huruf</th>
+                <th class="p-4 text-center">Bobot Mutu</th>
+                <th class="p-4 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="transcript-table-body" class="divide-y-2 divide-zinc-100 font-medium"></tbody>
+          </table>
+        </div>
+
+        <!-- Empty State Transcript -->
+        <div id="transcript-empty-state" class="hidden p-10 text-center bg-white">
+          <i data-lucide="graduation-cap" class="w-12 h-12 mx-auto text-zinc-400 mb-2"></i>
+          <p class="font-bold text-zinc-800 text-sm">Belum ada mata kuliah yang diinput ke transkrip.</p>
+          <p class="text-xs text-zinc-500 mt-1">Input mata kuliah yang sudah lulus untuk menghitung kalkulasi IPK otomatis.</p>
+        </div>
+
+        <!-- Pagination Footer -->
+        <div id="transcript-pagination-bar" class="p-3.5 sm:p-4 bg-zinc-50 border-t-2 border-black flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-bold">
+          <span id="transcript-pagination-info" class="text-zinc-600 font-extrabold">Menampilkan 0 mata kuliah</span>
+          <div id="transcript-pagination-btns" class="flex items-center gap-1.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ================= TAB 4: PENGATURAN MASTER SESI ================= -->
+    <div id="tab-sessions-view" class="hidden space-y-6">
+      
+      <div class="neo-card p-5 sm:p-6 rounded-2xl bg-white flex flex-wrap items-center justify-between gap-4 shadow-neo">
+        <div class="flex items-center gap-3.5">
+          <div class="bg-brand-orange p-3 rounded-xl neo-border rotate-[2deg] shadow-neo-sm">
+            <i data-lucide="clock" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h2 class="text-lg sm:text-xl font-heading font-black tracking-tight">Konfigurasi Master Sesi Kuliah</h2>
+            <p class="text-xs sm:text-sm text-zinc-600 font-semibold mt-0.5">Atur rentang jam default perkuliahan kampus Anda (misal: Sesi 1, Sesi 2, dst).</p>
+          </div>
+        </div>
+
+        <button onclick="openAddSessionModal()" class="neo-btn px-4 py-2.5 bg-brand-yellow rounded-xl text-xs sm:text-sm font-black flex items-center gap-2">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i> Tambah Sesi Baru
+        </button>
+      </div>
+
+      <!-- Session Cards Grid -->
+      <div id="sessions-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"></div>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="w-full max-w-7xl mx-auto px-4 py-6 border-t-2 border-black flex flex-wrap items-center justify-between gap-4 text-xs font-bold text-zinc-700">
+    <div class="flex items-center gap-2">
+      <span class="w-3 h-3 rounded-full bg-brand-green neo-border animate-pulse"></span>
+      <span>100% Client-Side Local Storage (Tanpa Database Server)</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span class="text-zinc-500 cursor-pointer hover:text-black transition-colors" onclick="mockCloudSync()">
+        <i data-lucide="cloud-off" class="w-3.5 h-3.5 inline mr-1"></i> Cloud Sync (Simulasi)
+      </span>
+      <span>ScheduleFlow Neo-Brutalist v2.5</span>
+    </div>
+  </footer>
+
+  <!-- ================= MODALS SECTION ================= -->
+
+  <!-- 1. MODAL ADD/EDIT COURSE (KRS AKTIF) -->
+  <div id="modal-course" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+    <div class="neo-card bg-brand-bg rounded-2xl w-full max-w-lg p-6 relative shadow-neo-lg">
+      <button onclick="closeModal('modal-course')" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-brand-red text-white neo-border flex items-center justify-center font-black">✕</button>
+
+      <div class="flex items-center gap-2.5 mb-5">
+        <span class="sticker-badge bg-brand-yellow px-2.5 py-0.5 rounded-md">KRS PLANNER</span>
+        <h3 id="modal-course-title" class="font-heading font-black text-xl tracking-tight">Tambah Mata Kuliah</h3>
+      </div>
+
+      <form id="form-course" onsubmit="handleCourseSubmit(event)" class="space-y-4">
+        <input type="hidden" id="course-id">
+
+        <div>
+          <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1.5">Nama Mata Kuliah *</label>
+          <input type="text" id="course-name" required placeholder="Contoh: Pemrograman Web Lanjut" class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm focus:outline-hidden focus:ring-2 focus:ring-black">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1.5">Jumlah SKS * (Bisa 0 untuk Praktikum)</label>
+            <input type="number" id="course-sks" min="0" max="8" value="3" required class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm focus:outline-hidden focus:ring-2 focus:ring-black">
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1.5">Hari Perkuliahan *</label>
+            <select id="course-day" required class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm focus:outline-hidden focus:ring-2 focus:ring-black">
+              <option value="Senin">Senin</option>
+              <option value="Selasa">Selasa</option>
+              <option value="Rabu">Rabu</option>
+              <option value="Kamis">Kamis</option>
+              <option value="Jumat">Jumat</option>
+              <option value="Sabtu">Sabtu</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1.5">Dosen Pengampu</label>
+          <input type="text" id="course-lecturer" placeholder="Contoh: Dr. Budi Santoso, M.Kom" class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm focus:outline-hidden">
+        </div>
+
+        <div class="p-3.5 bg-brand-surface rounded-xl neo-border space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase">Pilihan Waktu Kuliah</span>
+            <label class="flex items-center gap-1.5 text-xs font-bold cursor-pointer">
+              <input type="checkbox" id="toggle-custom-time" onchange="toggleCustomTimeFields(this.checked)" class="accent-black w-4 h-4">
+              <span>Jam Kustom / Urgent</span>
+            </label>
+          </div>
+
+          <div id="session-select-wrapper">
+            <select id="course-session-id" onchange="onSessionDropdownChange(this.value)" class="w-full p-3 bg-brand-yellow neo-border rounded-xl font-extrabold text-xs focus:outline-hidden"></select>
+          </div>
+
+          <div id="custom-time-wrapper" class="hidden grid-cols-2 gap-3 pt-2.5 border-t-2 border-dashed border-zinc-300">
+            <div>
+              <label class="block text-[11px] font-extrabold uppercase text-zinc-700 mb-1">Jam Mulai</label>
+              <input type="time" id="course-start-time" value="07:00" class="w-full p-2.5 bg-white neo-border rounded-xl font-bold text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold uppercase text-zinc-700 mb-1">Jam Selesai</label>
+              <input type="time" id="course-end-time" value="08:40" class="w-full p-2.5 bg-white neo-border rounded-xl font-bold text-xs">
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeModal('modal-course')" class="neo-btn px-4 py-2 bg-white rounded-xl text-xs font-bold">Batal</button>
+          <button type="submit" class="neo-btn px-5 py-2 bg-brand-green rounded-xl text-xs font-black">Simpan Jadwal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. MODAL ADD/EDIT SIMULATION COURSE (SIMULASI MULTI-SEMESTER & KELAS PARALEL) -->
+  <div id="modal-sim-course" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+    <div class="neo-card bg-brand-bg rounded-2xl w-full max-w-lg p-6 relative shadow-neo-lg">
+      <button onclick="closeModal('modal-sim-course')" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-brand-red text-white neo-border flex items-center justify-center font-black">✕</button>
+
+      <div class="flex items-center gap-2.5 mb-5">
+        <span class="sticker-badge bg-brand-blue px-2.5 py-0.5 rounded-md">SIMULASI KRS</span>
+        <h3 id="modal-sim-course-title" class="font-heading font-black text-xl tracking-tight">Tambah Matkul Simulasi</h3>
+      </div>
+
+      <form id="form-sim-course" onsubmit="handleSimulationCourseSubmit(event)" class="space-y-4">
+        <input type="hidden" id="sim-course-id">
+
+        <div class="grid grid-cols-3 gap-3.5">
+          <div class="col-span-1">
+            <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1.5">Semester *</label>
+            <select id="sim-course-semester" required class="w-full p-3 bg-brand-yellow neo-border rounded-xl font-black text-sm focus:outline-hidden">
+              <option value="1">Semester 1</option>
+              <option value="2">Semester 2</option>
+              <option value="3">Semester 3</option>
+              <option value="4">Semester 4</option>
+              <option value="5" selected>Semester 5</option>
+              <option value="6">Semester 6</option>
+              <option value="7">Semester 7</option>
+              <option value="8">Semester 8</option>
+            </select>
+          </div>
+          <div class="col-span-2">
+            <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1.5">Nama Mata Kuliah *</label>
+            <input type="text" id="sim-course-name" required placeholder="Contoh: Machine Learning" class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm focus:outline-hidden">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3.5">
+          <div class="col-span-1">
+            <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1.5">Kelas / Opsi *</label>
+            <input type="text" id="sim-course-class" value="Kelas A" placeholder="Contoh: Kelas A, Kelas B" required class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm focus:outline-hidden">
+          </div>
+          <div class="col-span-1">
+            <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1.5">SKS * (Bisa 0)</label>
+            <input type="number" id="sim-course-sks" min="0" max="8" value="3" required class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm focus:outline-hidden">
+          </div>
+          <div class="col-span-1">
+            <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1.5">Hari *</label>
+            <select id="sim-course-day" required class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm focus:outline-hidden">
+              <option value="Senin">Senin</option>
+              <option value="Selasa">Selasa</option>
+              <option value="Rabu">Rabu</option>
+              <option value="Kamis">Kamis</option>
+              <option value="Jumat">Jumat</option>
+              <option value="Sabtu">Sabtu</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1.5">Dosen Pengampu</label>
+          <input type="text" id="sim-course-lecturer" placeholder="Contoh: Prof. Diana Kusuma, Ph.D" class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm focus:outline-hidden">
+        </div>
+
+        <!-- Status Option Toggle -->
+        <div class="p-3 bg-zinc-100 rounded-xl neo-border flex items-center justify-between">
+          <div>
+            <span class="text-xs font-extrabold text-black">Status Jadwal Ini:</span>
+            <p class="text-[11px] text-zinc-600 font-semibold">Pilihan utama dihitung ke total SKS & kalender aktif.</p>
+          </div>
+          <label class="flex items-center gap-2 cursor-pointer font-black text-xs">
+            <input type="checkbox" id="sim-course-is-active" checked class="accent-black w-4 h-4">
+            <span>Pilihan Utama (Aktif)</span>
+          </label>
+        </div>
+
+        <div class="p-3.5 bg-brand-surface rounded-xl neo-border space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase">Pilihan Waktu Kuliah</span>
+            <label class="flex items-center gap-1.5 text-xs font-bold cursor-pointer">
+              <input type="checkbox" id="sim-toggle-custom-time" onchange="toggleCustomSimulationTimeFields(this.checked)" class="accent-black w-4 h-4">
+              <span>Jam Kustom / Urgent</span>
+            </label>
+          </div>
+
+          <div id="sim-session-select-wrapper">
+            <select id="sim-course-session-id" onchange="onSimulationSessionDropdownChange(this.value)" class="w-full p-3 bg-brand-yellow neo-border rounded-xl font-extrabold text-xs focus:outline-hidden"></select>
+          </div>
+
+          <div id="sim-custom-time-wrapper" class="hidden grid-cols-2 gap-3 pt-2.5 border-t-2 border-dashed border-zinc-300">
+            <div>
+              <label class="block text-[11px] font-extrabold uppercase text-zinc-700 mb-1">Jam Mulai</label>
+              <input type="time" id="sim-course-start-time" value="07:00" class="w-full p-2.5 bg-white neo-border rounded-xl font-bold text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] font-extrabold uppercase text-zinc-700 mb-1">Jam Selesai</label>
+              <input type="time" id="sim-course-end-time" value="08:40" class="w-full p-2.5 bg-white neo-border rounded-xl font-bold text-xs">
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeModal('modal-sim-course')" class="neo-btn px-4 py-2 bg-white rounded-xl text-xs font-bold">Batal</button>
+          <button type="submit" class="neo-btn px-5 py-2 bg-brand-green rounded-xl text-xs font-black">Simpan Simulasi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. MODAL ADD/EDIT TRANSKRIP NILAI -->
+  <div id="modal-history" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+    <div class="neo-card bg-brand-bg rounded-2xl w-full max-w-md p-6 relative shadow-neo-lg">
+      <button onclick="closeModal('modal-history')" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-brand-red text-white neo-border flex items-center justify-center font-black">✕</button>
+
+      <div class="flex items-center gap-2.5 mb-5">
+        <span class="sticker-badge bg-brand-purple text-white px-2.5 py-0.5 rounded-md">HISTORI NILAI</span>
+        <h3 id="modal-history-title" class="font-heading font-black text-xl tracking-tight">Input Nilai Matkul</h3>
+      </div>
+
+      <form id="form-history" onsubmit="handleHistorySubmit(event)" class="space-y-4">
+        <input type="hidden" id="history-id">
+
+        <div>
+          <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1.5">Nama Mata Kuliah Terdahulu *</label>
+          <input type="text" id="history-name" required placeholder="Contoh: Algoritma & Struktur Data" class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1.5">Bobot SKS * (Bisa 0)</label>
+            <input type="number" id="history-sks" min="0" max="8" value="3" required class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1.5">Nilai Huruf *</label>
+            <select id="history-grade" required class="w-full p-3 bg-brand-yellow neo-border rounded-xl font-extrabold text-sm">
+              <option value="A">A (Bobot 4.00)</option>
+              <option value="A-">A- (Bobot 3.70)</option>
+              <option value="B+">B+ (Bobot 3.30)</option>
+              <option value="B">B (Bobot 3.00)</option>
+              <option value="B-">B- (Bobot 2.70)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2.5 pt-3">
+          <button type="button" onclick="closeModal('modal-history')" class="neo-btn px-4 py-2 bg-white rounded-xl text-xs font-bold">Batal</button>
+          <button type="submit" class="neo-btn px-5 py-2 bg-brand-purple text-white rounded-xl text-xs font-black">Simpan Nilai</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. MODAL TAMBAH/EDIT MASTER SESI -->
+  <div id="modal-session" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+    <div class="neo-card bg-brand-bg rounded-2xl w-full max-w-md p-6 relative shadow-neo-lg">
+      <button onclick="closeModal('modal-session')" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-brand-red text-white neo-border flex items-center justify-center font-black">✕</button>
+
+      <div class="flex items-center gap-2.5 mb-5">
+        <span class="sticker-badge bg-brand-orange text-black px-2.5 py-0.5 rounded-md">MASTER SESI</span>
+        <h3 id="modal-session-title" class="font-heading font-black text-xl tracking-tight">Atur Sesi Kuliah</h3>
+      </div>
+
+      <form id="form-session" onsubmit="handleSessionSubmit(event)" class="space-y-4">
+        <input type="hidden" id="session-id">
+
+        <div>
+          <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1.5">Nama / Label Sesi *</label>
+          <input type="text" id="session-name" required placeholder="Contoh: Sesi 5 atau Malam A" class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1.5">Jam Mulai *</label>
+            <input type="time" id="session-start" required class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1.5">Jam Selesai *</label>
+            <input type="time" id="session-end" required class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm">
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeModal('modal-session')" class="neo-btn px-4 py-2 bg-white rounded-xl text-xs font-bold">Batal</button>
+          <button type="submit" class="neo-btn px-5 py-2 bg-brand-orange text-black rounded-xl text-xs font-black">Simpan Sesi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. MODAL BACKUP, EXPORT & IMPORT JSON -->
+  <div id="modal-backup" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+    <div class="neo-card bg-white rounded-2xl w-full max-w-lg p-6 relative shadow-neo-lg">
+      <button onclick="closeModal('modal-backup')" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-brand-red text-white neo-border flex items-center justify-center font-black">✕</button>
+
+      <div class="flex items-center gap-2.5 mb-2">
+        <span class="sticker-badge bg-brand-blue px-2.5 py-0.5 rounded-md">OFFLINE STORAGE</span>
+        <h3 class="font-heading font-black text-xl tracking-tight">Backup & Restore Data</h3>
+      </div>
+      <p class="text-xs sm:text-sm text-zinc-600 font-semibold mb-6">Aplikasi ini berjalan 100% lokal tanpa server database. Simpan file cadangan secara berkala agar jadwal tidak hilang saat cache browser dibersihkan.</p>
+
+      <div class="space-y-4">
+        <div class="p-4 sm:p-5 bg-brand-bg rounded-xl neo-border flex items-center justify-between gap-3 shadow-neo-sm">
+          <div>
+            <h4 class="font-extrabold text-sm sm:text-base">Export Data (JSON)</h4>
+            <p class="text-xs text-zinc-600 mt-0.5">Download semua jadwal KRS, simulasi per semester, transkrip nilai, dan sesi ke file .json</p>
+          </div>
+          <button onclick="exportDataJSON()" class="neo-btn px-4 py-2.5 bg-brand-yellow rounded-xl text-xs font-extrabold flex items-center gap-1.5 shrink-0">
+            <i data-lucide="download" class="w-4 h-4"></i> Download Backup
+          </button>
+        </div>
+
+        <div class="p-4 sm:p-5 bg-brand-bg rounded-xl neo-border shadow-neo-sm">
+          <h4 class="font-extrabold text-sm sm:text-base mb-1">Import & Restore Data</h4>
+          <p class="text-xs text-zinc-600 mb-3.5">Upload file JSON backup sebelumnya untuk memulihkan seluruh data secara instan.</p>
+          
+          <input type="file" id="import-file-input" accept=".json" class="block w-full text-xs text-zinc-700 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:neo-border file:text-xs file:font-extrabold file:bg-brand-green hover:file:bg-green-400 cursor-pointer">
+          
+          <button onclick="handleImportJSON()" class="neo-btn mt-3.5 w-full py-2.5 bg-black text-white rounded-xl text-xs font-black flex items-center justify-center gap-2">
+            <i data-lucide="upload" class="w-4 h-4"></i> Proses Restore Data
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. MODAL SEMESTER MIGRATION -->
+  <div id="modal-migration" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+    <div class="neo-card bg-brand-surface rounded-2xl w-full max-w-2xl p-6 relative shadow-neo-lg max-h-[90vh] flex flex-col justify-between">
+      <button onclick="closeModal('modal-migration')" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-brand-red text-white neo-border flex items-center justify-center font-black">✕</button>
+
+      <div>
+        <div class="flex items-center gap-2.5 mb-2">
+          <span class="sticker-badge bg-brand-purple text-white px-2.5 py-0.5 rounded-md">TUTUP SEMESTER</span>
+          <h3 class="font-heading font-black text-xl tracking-tight">Pindahkan Jadwal KRS ke Transkrip Nilai</h3>
+        </div>
+        <p class="text-xs sm:text-sm text-zinc-600 font-semibold mb-4">
+          Semester selesai? Masukkan nilai mutu akhir untuk setiap mata kuliah di bawah ini. Sistem akan otomatis memasukkannya ke transkrip riwayat dan menghitung IPK Anda.
+        </p>
+
+        <div class="space-y-3 max-h-[48vh] overflow-y-auto pr-1" id="migration-courses-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="mt-5 pt-4 border-t-2 border-black flex flex-col sm:flex-row items-center justify-between gap-3 bg-brand-surface">
+        <label class="flex items-center gap-2 text-xs font-extrabold cursor-pointer select-none">
+          <input type="checkbox" id="migration-clear-krs" checked class="accent-black w-4 h-4">
+          <span>Kosongkan jadwal KRS setelah dipindahkan (siap semester baru)</span>
+        </label>
+
+        <div class="flex items-center gap-2.5 self-end sm:self-auto">
+          <button type="button" onclick="closeModal('modal-migration')" class="neo-btn px-4 py-2 bg-white rounded-xl text-xs font-bold">Batal</button>
+          <button type="button" onclick="handleSemesterMigrationSubmit(event)" class="neo-btn px-5 py-2 bg-brand-purple text-white rounded-xl text-xs font-black flex items-center gap-1.5 shadow-neo-sm">
+            <i data-lucide="check" class="w-4 h-4"></i> Simpan ke Transkrip
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. MODAL PRINT PREVIEW & PDF EXPORT (MULTI-SEMESTER & LANDSCAPE READY) -->
+  <div id="modal-sim-print" class="fixed inset-0 z-[110] hidden items-center justify-center p-2 sm:p-4 bg-black/70 backdrop-blur-xs">
+    <div class="neo-card bg-white rounded-2xl w-full max-w-6xl max-h-[95vh] flex flex-col justify-between p-4 sm:p-6 relative shadow-neo-lg">
+
+      <!-- MULTI-SEMESTER SELECTION TOOLBAR (Hidden on print) -->
+      <div class="print-modal-header border-b-2 border-black pb-3 mb-3 space-y-2.5">
+        <div class="flex items-center justify-between gap-3">
+          <!-- Left: Badge & Title -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="sticker-badge bg-brand-yellow text-black px-2.5 py-0.5 rounded-md text-xs font-black">EXPORT MULTI-SEMESTER</span>
+            <h3 class="font-heading font-black text-lg sm:text-xl tracking-tight text-black">Pratinjau & Cetak Laporan Simulasi</h3>
+          </div>
+
+          <!-- Right: Presets & Close Button (in-flow, prevents any overlapping) -->
+          <div class="flex items-center gap-2">
+            <!-- Desktop Quick Selector Presets -->
+            <div class="hidden sm:flex items-center gap-1.5 text-xs bg-zinc-100 p-1 rounded-xl border border-black">
+              <span class="text-zinc-500 font-bold text-[11px] px-1">Pilih Cepat:</span>
+              <button type="button" onclick="setExportSemestersQuick('current')" class="neo-btn px-2.5 py-1 bg-white rounded-lg text-xs font-bold hover:bg-zinc-100">
+                Semester Aktif
+              </button>
+              <button type="button" onclick="setExportSemestersQuick('with-courses')" class="neo-btn px-2.5 py-1 bg-brand-yellow rounded-lg text-xs font-bold hover:bg-yellow-400">
+                Yang Ada Matkul
+              </button>
+              <button type="button" onclick="setExportSemestersQuick('all')" class="neo-btn px-2.5 py-1 bg-brand-blue rounded-lg text-xs font-bold hover:bg-blue-300">
+                Semua (1-8)
+              </button>
+              <button type="button" onclick="setExportSemestersQuick('clear')" class="neo-btn px-2 py-1 bg-zinc-200 rounded-lg text-xs font-bold hover:bg-zinc-300">
+                Reset
+              </button>
+            </div>
+
+            <!-- Close Button (always cleanly aligned on the right) -->
+            <button type="button" onclick="closeModal('modal-sim-print')" class="w-8 h-8 rounded-lg bg-brand-red text-white neo-border flex items-center justify-center font-black hover:scale-105 transition-transform shrink-0 no-print-btn" title="Tutup Modal">
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile Quick Presets fallback -->
+        <div class="sm:hidden flex flex-wrap items-center gap-1.5 text-xs bg-zinc-100 p-1.5 rounded-xl border border-black">
+          <span class="text-zinc-500 font-bold text-[11px] mr-1">Pilih Cepat:</span>
+          <button type="button" onclick="setExportSemestersQuick('current')" class="neo-btn px-2 py-0.5 bg-white rounded-lg text-[11px] font-bold">
+            Aktif
+          </button>
+          <button type="button" onclick="setExportSemestersQuick('with-courses')" class="neo-btn px-2 py-0.5 bg-brand-yellow rounded-lg text-[11px] font-bold">
+            Ada Matkul
+          </button>
+          <button type="button" onclick="setExportSemestersQuick('all')" class="neo-btn px-2 py-0.5 bg-brand-blue rounded-lg text-[11px] font-bold">
+            Semua
+          </button>
+          <button type="button" onclick="setExportSemestersQuick('clear')" class="neo-btn px-2 py-0.5 bg-zinc-200 rounded-lg text-[11px] font-bold">
+            Reset
+          </button>
+        </div>
+
+        <!-- 8 Semester Checkboxes Grid -->
+        <div class="bg-brand-surface p-2.5 rounded-xl neo-border">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-[11px] font-extrabold uppercase text-zinc-700">Pilih Semester yang Ingin Dimasukkan ke PDF:</span>
+            <span id="sim-print-selected-summary" class="text-[11px] font-black text-black">1 Semester Terpilih</span>
+          </div>
+          <div id="sim-print-semester-chips" class="grid grid-cols-4 sm:grid-cols-8 gap-1.5">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+      </div>
+
+
+      <div id="sim-print-preview-content" class="overflow-y-auto max-h-[72vh] p-4 bg-white border border-zinc-200 rounded-xl space-y-4 text-black">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="print-modal-actions mt-4 pt-3 border-t-2 border-black flex flex-wrap items-center justify-between gap-3 bg-white">
+        <p class="text-xs font-bold text-zinc-600 flex items-center gap-1.5">
+          <i data-lucide="info" class="w-4 h-4 text-brand-purple shrink-0"></i>
+          <span>Tips: Hilangkan centang <strong>"Header dan footer"</strong> di jendela print browser agar URL file tidak ikut tercetak.</span>
+        </p>
+
+        <div class="flex items-center gap-2.5">
+          <button type="button" onclick="closeModal('modal-sim-print')" class="neo-btn px-4 py-2 bg-white rounded-xl text-xs font-bold">Tutup</button>
+          <button type="button" onclick="triggerSimulationPrint()" class="neo-btn px-5 py-2.5 bg-brand-green text-black rounded-xl text-xs sm:text-sm font-black flex items-center gap-2 shadow-neo hover:scale-105 transition-transform">
+            <i data-lucide="printer" class="w-4 h-4"></i> Cetak / Simpan ke PDF Sekarang
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPLETE ENGINE SCRIPT -->
+  <script>
+    /* ==========================================================
+       1. CONSTANTS, STORAGE KEYS & CONFIGURATION
+       ========================================================== */
+    const STORAGE_KEYS = {
+      SESSIONS: 'sched_master_sessions',
+      COURSES: 'sched_planned_courses',
+      HISTORY: 'sched_history_courses',
+      SIMULATIONS: 'sched_simulation_courses'
+    };
+
+    const DAYS_OF_WEEK = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
+    const AVAILABLE_SEMESTERS = [5, 6, 7, 8];
+
+    const DEFAULT_SESSIONS = [
+      { id: 'sess-1', name: 'Sesi 1', start: '07:00', end: '08:40' },
+      { id: 'sess-2', name: 'Sesi 2', start: '08:45', end: '10:25' },
+      { id: 'sess-3', name: 'Sesi 3', start: '10:30', end: '12:10' },
+      { id: 'sess-4', name: 'Sesi 4', start: '13:00', end: '14:40' },
+      { id: 'sess-5', name: 'Sesi 5', start: '14:45', end: '16:25' },
+      { id: 'sess-6', name: 'Sesi 6 (Malam)', start: '18:30', end: '20:10' }
+    ];
+
+    const GRADE_POINTS = {
+      'A': 4.0,
+      'A-': 3.7,
+      'B+': 3.3,
+      'B': 3.0,
+      'B-': 2.7
+    };
+
+    let appState = {
+      sessions: [],
+      courses: [],
+      history: [],
+      simulations: [],
+      activeDayFilter: 'ALL',
+      viewMode: 'matrix',
+      activeSimulationSemester: 5,
+      simulationViewMode: 'matrix',
+      transcriptPage: 1,
+      transcriptPageSize: 5
+    };
+
+    let gradeChartInstance = null;
+
+    /* ==========================================================
+       2. UTILITIES & SECURITY
+       ========================================================== */
+    function escapeHTML(str) {
+      if (typeof str !== 'string') return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function timeToMinutes(timeStr) {
+      if (!timeStr || typeof timeStr !== 'string') return 0;
+      const parts = timeStr.split(':');
+      if (parts.length < 2) return 0;
+      return (parseInt(parts[0], 10) || 0) * 60 + (parseInt(parts[1], 10) || 0);
+    }
+
+    function isValidTimeRange(start, end) {
+      if (!start || !end) return false;
+      return timeToMinutes(start) < timeToMinutes(end);
+    }
+
+    function saveToStorage(key, data) {
+      try {
+        localStorage.setItem(key, JSON.stringify(data));
+      } catch (err) {
+        console.error('Gagal menyimpan ke localStorage:', err);
+      }
+    }
+
+    function getSessionLabel(course) {
+      if (course.sessionId) {
+        const sess = appState.sessions.find((s) => s.id === course.sessionId);
+        if (sess) return sess.name;
+      }
+      if (course.isCustomTime) {
+        return `Jam Kustom (${course.startTime} - ${course.endTime})`;
+      }
+      return 'Sesi Standar';
+    }
+
+    /* ==========================================================
+       3. CLASH DETECTION ALGORITHM
+       ========================================================== */
+    function calculateClashes() {
+      const clashSet = new Set();
+      const courses = appState.courses;
+      const len = courses.length;
+
+      for (let i = 0; i < len; i++) {
+        for (let j = i + 1; j < len; j++) {
+          const c1 = courses[i];
+          const c2 = courses[j];
+
+          if (c1.day === c2.day) {
+            const startA = timeToMinutes(c1.startTime);
+            const endA = timeToMinutes(c1.endTime);
+            const startB = timeToMinutes(c2.startTime);
+            const endB = timeToMinutes(c2.endTime);
+
+            if (startA < endB && endA > startB) {
+              clashSet.add(c1.id);
+              clashSet.add(c2.id);
+            }
+          }
+        }
+      }
+      return clashSet;
+    }
+
+    function calculateSimulationClashes(semester) {
+      const clashSet = new Set();
+      // Only check active courses for clashes
+      const semCourses = appState.simulations.filter(
+        c => Number(c.semester) === Number(semester) && c.isActive !== false
+      );
+      const len = semCourses.length;
+
+      for (let i = 0; i < len; i++) {
+        for (let j = i + 1; j < len; j++) {
+          const c1 = semCourses[i];
+          const c2 = semCourses[j];
+
+          if (c1.day === c2.day) {
+            const startA = timeToMinutes(c1.startTime);
+            const endA = timeToMinutes(c1.endTime);
+            const startB = timeToMinutes(c2.startTime);
+            const endB = timeToMinutes(c2.endTime);
+
+            if (startA < endB && endA > startB) {
+              clashSet.add(c1.id);
+              clashSet.add(c2.id);
+            }
+          }
+        }
+      }
+      return clashSet;
+    }
+
+    function getSimulationClashDetails(semester) {
+      const allSemCourses = appState.simulations.filter(
+        c => Number(c.semester) === Number(semester)
+      );
+      const activeCourses = allSemCourses.filter(c => c.isActive !== false);
+      const backupCourses = allSemCourses.filter(c => c.isActive === false);
+
+      const activeClashPairs = [];
+      const backupClashPairs = [];
+      const clashCourseIds = new Set();
+
+      // 1. Active vs Active Clashes (Direct schedule conflict)
+      const activeLen = activeCourses.length;
+      for (let i = 0; i < activeLen; i++) {
+        for (let j = i + 1; j < activeLen; j++) {
+          const c1 = activeCourses[i];
+          const c2 = activeCourses[j];
+
+          if (c1.day === c2.day) {
+            const startA = timeToMinutes(c1.startTime);
+            const endA = timeToMinutes(c1.endTime);
+            const startB = timeToMinutes(c2.startTime);
+            const endB = timeToMinutes(c2.endTime);
+
+            if (startA < endB && endA > startB) {
+              clashCourseIds.add(c1.id);
+              clashCourseIds.add(c2.id);
+
+              activeClashPairs.push({
+                type: 'UTAMA',
+                day: c1.day,
+                course1: c1,
+                course2: c2,
+                session1: getSessionLabel(c1),
+                session2: getSessionLabel(c2)
+              });
+            }
+          }
+        }
+      }
+
+      // 2. Backup Option vs Active Courses Clashes
+      backupCourses.forEach((bCourse) => {
+        activeCourses.forEach((aCourse) => {
+          // Don't flag clash against sibling option of the EXACT SAME course name
+          if (bCourse.name.trim().toLowerCase() === aCourse.name.trim().toLowerCase()) return;
+
+          if (bCourse.day === aCourse.day) {
+            const startA = timeToMinutes(bCourse.startTime);
+            const endA = timeToMinutes(bCourse.endTime);
+            const startB = timeToMinutes(aCourse.startTime);
+            const endB = timeToMinutes(aCourse.endTime);
+
+            if (startA < endB && endA > startB) {
+              clashCourseIds.add(bCourse.id);
+
+              backupClashPairs.push({
+                type: 'CADANGAN',
+                day: bCourse.day,
+                course1: bCourse,
+                course2: aCourse,
+                session1: getSessionLabel(bCourse),
+                session2: getSessionLabel(aCourse)
+              });
+            }
+          }
+        });
+      });
+
+      const clashPairs = [...activeClashPairs, ...backupClashPairs];
+      const activeClashesCount = activeClashPairs.length;
+
+      return { clashPairs, activeClashPairs, backupClashPairs, clashCourseIds, activeClashesCount };
+    }
+
+    /* ==========================================================
+       4. INITIALIZATION & LIFECYCLE
+       ========================================================== */
+    document.addEventListener('DOMContentLoaded', () => {
+      loadStorageData();
+      initGradeChart();
+      renderAll();
+    });
+
+    function loadStorageData() {
+      try {
+        const storedSessions = localStorage.getItem(STORAGE_KEYS.SESSIONS);
+        appState.sessions = storedSessions ? JSON.parse(storedSessions) : [...DEFAULT_SESSIONS];
+        if (!storedSessions) saveToStorage(STORAGE_KEYS.SESSIONS, appState.sessions);
+      } catch (err) {
+        appState.sessions = [...DEFAULT_SESSIONS];
+      }
+
+      try {
+        const storedCourses = localStorage.getItem(STORAGE_KEYS.COURSES);
+        if (storedCourses) {
+          appState.courses = JSON.parse(storedCourses);
+        } else {
+          appState.courses = [
+            {
+              id: 'crs-1',
+              name: 'Pemrograman Web Lanjut',
+              sks: 3,
+              day: 'Senin',
+              sessionId: 'sess-1',
+              startTime: '07:00',
+              endTime: '08:40',
+              lecturer: 'Dr. Indah Permata, M.Kom',
+              isCustomTime: false
+            },
+            {
+              id: 'crs-2',
+              name: 'Kecerdasan Buatan',
+              sks: 3,
+              day: 'Senin',
+              sessionId: 'sess-2',
+              startTime: '08:45',
+              endTime: '10:25',
+              lecturer: 'Ir. Rudi Hermawan, Ph.D',
+              isCustomTime: false
+            },
+            {
+              id: 'crs-3',
+              name: 'Basis Data Terdistribusi (Urgent Pilihan)',
+              sks: 3,
+              day: 'Senin',
+              sessionId: '',
+              startTime: '08:00',
+              endTime: '09:40',
+              lecturer: 'Agus Setiawan, M.T',
+              isCustomTime: true
+            }
+          ];
+          saveToStorage(STORAGE_KEYS.COURSES, appState.courses);
+        }
+      } catch (err) {
+        appState.courses = [];
+      }
+
+      try {
+        const storedHistory = localStorage.getItem(STORAGE_KEYS.HISTORY);
+        if (storedHistory) {
+          appState.history = JSON.parse(storedHistory);
+        } else {
+          appState.history = [
+            { id: 'his-1', name: 'Algoritma & Struktur Data', sks: 4, grade: 'A', point: 4.0 },
+            { id: 'his-2', name: 'Matematika Diskrit', sks: 3, grade: 'B+', point: 3.3 },
+            { id: 'his-3', name: 'Desain Pengalaman Pengguna (UI/UX)', sks: 3, grade: 'A-', point: 3.7 }
+          ];
+          saveToStorage(STORAGE_KEYS.HISTORY, appState.history);
+        }
+      } catch (err) {
+        appState.history = [];
+      }
+
+      try {
+        const storedSim = localStorage.getItem(STORAGE_KEYS.SIMULATIONS);
+        if (storedSim) {
+          const parsed = JSON.parse(storedSim);
+          appState.simulations = Array.isArray(parsed)
+            ? parsed.map(s => ({
+                ...s,
+                classCode: s.classCode || 'Kelas A',
+                isActive: s.isActive !== false,
+                sks: typeof s.sks === 'number' ? s.sks : (Number(s.sks) >= 0 ? Number(s.sks) : 0)
+              }))
+            : [];
+        } else {
+          appState.simulations = [
+            {
+              id: 'sim-5-1a',
+              semester: 5,
+              name: 'Rekayasa Perangkat Lunak Lanjut',
+              classCode: 'Kelas A',
+              isActive: true,
+              sks: 3,
+              day: 'Senin',
+              sessionId: 'sess-1',
+              startTime: '07:00',
+              endTime: '08:40',
+              lecturer: 'Dr. Hendra Gunawan, S.T., M.Kom',
+              isCustomTime: false
+            },
+            {
+              id: 'sim-5-1b',
+              semester: 5,
+              name: 'Rekayasa Perangkat Lunak Lanjut',
+              classCode: 'Kelas B',
+              isActive: false,
+              sks: 3,
+              day: 'Rabu',
+              sessionId: 'sess-4',
+              startTime: '13:00',
+              endTime: '14:40',
+              lecturer: 'Dr. Hendra Gunawan, S.T., M.Kom',
+              isCustomTime: false
+            },
+            {
+              id: 'sim-5-2',
+              semester: 5,
+              name: 'Machine Learning & Big Data',
+              classCode: 'Kelas A',
+              isActive: true,
+              sks: 4,
+              day: 'Selasa',
+              sessionId: 'sess-2',
+              startTime: '08:45',
+              endTime: '10:25',
+              lecturer: 'Prof. Diana Kusuma, Ph.D',
+              isCustomTime: false
+            },
+            {
+              id: 'sim-5-3',
+              semester: 5,
+              name: 'Cloud Computing & DevOps',
+              classCode: 'Kelas A',
+              isActive: true,
+              sks: 3,
+              day: 'Kamis',
+              sessionId: 'sess-3',
+              startTime: '10:30',
+              endTime: '12:10',
+              lecturer: 'Fajar Nugraha, M.T',
+              isCustomTime: false
+            },
+            {
+              id: 'sim-6-1',
+              semester: 6,
+              name: 'Keamanan Siber & Kriptografi',
+              classCode: 'Kelas A',
+              isActive: true,
+              sks: 3,
+              day: 'Senin',
+              sessionId: 'sess-2',
+              startTime: '08:45',
+              endTime: '10:25',
+              lecturer: 'Dr. Ahmad Fauzi, M.Cs',
+              isCustomTime: false
+            },
+            {
+              id: 'sim-6-2',
+              semester: 6,
+              name: 'Pengembangan Aplikasi Mobile Lanjut',
+              classCode: 'Kelas A',
+              isActive: true,
+              sks: 3,
+              day: 'Kamis',
+              sessionId: 'sess-4',
+              startTime: '13:00',
+              endTime: '14:40',
+              lecturer: 'Rian Pratama, M.Kom',
+              isCustomTime: false
+            }
+          ];
+          saveToStorage(STORAGE_KEYS.SIMULATIONS, appState.simulations);
+        }
+      } catch (err) {
+        appState.simulations = [];
+      }
+    }
+
+    /* ==========================================================
+       5. RENDER PIPELINE & UI SYNCHRONIZATION
+       ========================================================== */
+    function renderAll() {
+      updateTopMetrics();
+      renderMatrixTimetable();
+      renderCoursesCards();
+      renderSimulationView();
+      renderTranscriptTable();
+      renderMasterSessions();
+      updateGradeChart();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function updateTopMetrics() {
+      const clashSet = calculateClashes();
+      
+      const totalSks = appState.courses.reduce((acc, c) => acc + (Number(c.sks) || 0), 0);
+      const conflictSks = appState.courses.filter(c => clashSet.has(c.id)).reduce((acc, c) => acc + (Number(c.sks) || 0), 0);
+      const validSks = Math.max(0, totalSks - conflictSks);
+
+      document.getElementById('stat-total-sks').innerText = totalSks;
+      document.getElementById('stat-valid-sks').innerText = validSks;
+      document.getElementById('stat-conflict-sks').innerText = conflictSks;
+
+      const clashBox = document.getElementById('clash-alert-box');
+      const conflictCard = document.getElementById('metric-conflict-card');
+
+      if (clashSet.size > 0) {
+        clashBox.classList.remove('hidden');
+        document.getElementById('stat-conflict-text').innerText = `${clashSet.size} mata kuliah bentrok!`;
+        if (window.gsap) {
+          gsap.to(conflictCard, { rotate: 2.5, duration: 0.1, yoyo: true, repeat: 5, onComplete: () => gsap.set(conflictCard, { rotate: 0 }) });
+        }
+      } else {
+        clashBox.classList.add('hidden');
+        document.getElementById('stat-conflict-text').innerText = 'Tidak ada bentrok';
+      }
+
+      // History Stats
+      const histTotalSks = appState.history.reduce((acc, h) => acc + (Number(h.sks) || 0), 0);
+      const totalQualityPoints = appState.history.reduce((acc, h) => {
+        const p = typeof h.point === 'number' ? h.point : (GRADE_POINTS[h.grade] || 0);
+        return acc + ((Number(h.sks) || 0) * p);
+      }, 0);
+      const gpa = histTotalSks > 0 ? (totalQualityPoints / histTotalSks).toFixed(2) : '0.00';
+
+      const statGpaEl = document.getElementById('stat-gpa');
+      const transGpaEl = document.getElementById('transcript-gpa-val');
+      if (statGpaEl) statGpaEl.innerText = gpa;
+      if (transGpaEl) transGpaEl.innerText = gpa;
+
+      const statGpaSksEl = document.getElementById('stat-gpa-sks');
+      if (statGpaSksEl) statGpaSksEl.innerText = `${histTotalSks} SKS riwayat lulus`;
+
+      const transTotalSksEl = document.getElementById('transcript-total-sks');
+      if (transTotalSksEl) transTotalSksEl.innerText = histTotalSks;
+
+      const transTotalPointsEl = document.getElementById('transcript-total-points');
+      if (transTotalPointsEl) transTotalPointsEl.innerText = totalQualityPoints.toFixed(1);
+
+      const courseCountEl = document.getElementById('transcript-course-count');
+      if (courseCountEl) courseCountEl.innerText = String(appState.history.length);
+
+      const honorBadge = document.getElementById('transcript-honor-badge');
+      const numGpa = Number(gpa);
+      if (honorBadge) {
+        if (histTotalSks === 0) {
+          honorBadge.innerText = '-';
+          honorBadge.className = 'sticker-badge bg-zinc-200 text-zinc-700 px-2 py-0.5 rounded text-[10px] font-bold mt-1';
+        } else if (numGpa >= 3.51) {
+          honorBadge.innerText = 'Cum Laude';
+          honorBadge.className = 'sticker-badge bg-brand-green text-black px-2.5 py-0.5 rounded-md text-[10px] font-black inline-block mt-1';
+        } else if (numGpa >= 3.00) {
+          honorBadge.innerText = 'Sangat Memuaskan';
+          honorBadge.className = 'sticker-badge bg-brand-blue text-black px-2.5 py-0.5 rounded-md text-[10px] font-black inline-block mt-1';
+        } else if (numGpa >= 2.76) {
+          honorBadge.innerText = 'Memuaskan';
+          honorBadge.className = 'sticker-badge bg-brand-yellow text-black px-2.5 py-0.5 rounded-md text-[10px] font-black inline-block mt-1';
+        } else {
+          honorBadge.innerText = 'Cukup';
+          honorBadge.className = 'sticker-badge bg-zinc-200 text-zinc-800 px-2.5 py-0.5 rounded-md text-[10px] font-bold inline-block mt-1';
+        }
+      }
+    }
+
+    function renderMatrixTimetable() {
+      const container = document.getElementById('timetable-matrix-body');
+      container.innerHTML = '';
+      const clashSet = calculateClashes();
+
+      if (appState.sessions.length === 0) {
+        container.innerHTML = `<div class="p-8 text-center text-sm font-bold text-zinc-500 bg-zinc-50 rounded-2xl neo-border">Belum ada master sesi. Tambahkan sesi di tab 'Atur Sesi'.</div>`;
+        return;
+      }
+
+      appState.sessions.forEach((sess) => {
+        const row = document.createElement('div');
+        row.className = 'grid grid-cols-7 gap-3 py-2.5 items-stretch';
+
+        let rowHtml = `
+          <div class="p-3 bg-brand-bg rounded-xl neo-border flex flex-col justify-center items-center text-center shadow-neo-sm">
+            <span class="font-heading font-black text-sm tracking-tight">${escapeHTML(sess.name)}</span>
+            <span class="text-xs font-bold text-zinc-700 mt-1 bg-white px-2 py-0.5 rounded-md neo-border">${escapeHTML(sess.start)} - ${escapeHTML(sess.end)}</span>
+          </div>
+        `;
+
+        const sessStartMin = timeToMinutes(sess.start);
+        const sessEndMin = timeToMinutes(sess.end);
+
+        DAYS_OF_WEEK.forEach((day) => {
+          const matchingCourses = appState.courses.filter(c => {
+            if (c.day !== day) return false;
+            const cStart = timeToMinutes(c.startTime);
+            const cEnd = timeToMinutes(c.endTime);
+            return (cStart < sessEndMin && cEnd > sessStartMin);
+          });
+
+          if (matchingCourses.length === 0) {
+            rowHtml += `
+              <div class="p-3 rounded-xl border-2 border-dashed border-zinc-200 min-h-[85px] flex items-center justify-center hover:bg-zinc-50 transition-colors">
+                <span class="text-xs text-zinc-400 font-semibold">Kosong</span>
+              </div>
+            `;
+          } else {
+            rowHtml += `<div class="flex flex-col gap-2 min-h-[85px]">`;
+            matchingCourses.forEach(c => {
+              const isClash = clashSet.has(c.id);
+              const cardBg = isClash ? 'bg-brand-red text-black' : 'bg-white text-black';
+              const borderCls = isClash ? 'border-2 border-black ring-2 ring-red-500' : 'neo-border';
+
+              rowHtml += `
+                <div class="${cardBg} ${borderCls} p-3 rounded-xl text-left shadow-neo-sm relative group flex flex-col justify-between">
+                  ${isClash ? `<span class="sticker-badge bg-black text-brand-yellow text-[10px] px-1.5 py-0.5 rounded absolute -top-2.5 -right-1 rotate-2 animate-pulse">⚠️ BENTROK</span>` : ''}
+                  <div>
+                    <div class="font-extrabold text-xs leading-snug line-clamp-2">${escapeHTML(c.name)}</div>
+                    <div class="text-[11px] font-bold text-zinc-700 mt-1">${c.sks} SKS • ${escapeHTML(c.startTime)}-${escapeHTML(c.endTime)}</div>
+                    <div class="text-[10px] text-zinc-600 font-medium truncate mt-0.5">${escapeHTML(c.lecturer || 'Dosen -')}</div>
+                  </div>
+                  
+                  <div class="mt-2.5 pt-1.5 border-t border-black/20 flex items-center justify-end gap-1.5">
+                    <button onclick="openEditCourseModal('${c.id}')" class="p-1.5 rounded-lg bg-brand-yellow neo-border text-xs hover:scale-105 transition-transform" title="Edit">
+                      <i data-lucide="edit-2" class="w-3 h-3"></i>
+                    </button>
+                    <button onclick="deleteCourse('${c.id}')" class="p-1.5 rounded-lg bg-brand-red text-white neo-border text-xs hover:scale-105 transition-transform" title="Hapus">
+                      <i data-lucide="trash-2" class="w-3 h-3"></i>
+                    </button>
+                  </div>
+                </div>
+              `;
+            });
+            rowHtml += `</div>`;
+          }
+        });
+
+        row.innerHTML = rowHtml;
+        container.appendChild(row);
+      });
+    }
+
+    function renderCoursesCards() {
+      const grid = document.getElementById('courses-card-grid');
+      const emptyState = document.getElementById('courses-empty-state');
+      grid.innerHTML = '';
+
+      const clashSet = calculateClashes();
+      const filtered = appState.courses.filter(c => {
+        if (appState.activeDayFilter === 'ALL') return true;
+        return c.day === appState.activeDayFilter;
+      });
+
+      if (filtered.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      } else {
+        emptyState.classList.add('hidden');
+      }
+
+      filtered.forEach((course) => {
+        const isClash = clashSet.has(course.id);
+        const card = document.createElement('div');
+        card.className = `neo-card neo-card-interactive p-5 rounded-2xl relative flex flex-col justify-between ${isClash ? 'bg-red-50 border-red-600 ring-2 ring-red-500' : 'bg-white'}`;
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <span class="sticker-badge ${isClash ? 'bg-brand-red text-black' : 'bg-brand-yellow'} px-2.5 py-1 rounded-lg">
+                ${escapeHTML(course.day)}
+              </span>
+              <span class="sticker-badge bg-black text-white px-2.5 py-1 rounded-lg">
+                ${course.sks} SKS
+              </span>
+            </div>
+
+            ${isClash ? `
+              <div class="mb-3 p-2 bg-brand-red rounded-xl neo-border text-xs font-black flex items-center gap-1.5 text-black">
+                <i data-lucide="alert-octagon" class="w-4 h-4 shrink-0"></i>
+                <span>Waktu kuliah ini bertabrakan!</span>
+              </div>
+            ` : ''}
+
+            <h3 class="font-heading font-black text-base sm:text-lg leading-snug tracking-tight">${escapeHTML(course.name)}</h3>
+            
+            <div class="mt-3.5 space-y-1.5 text-xs font-semibold text-zinc-700">
+              <div class="flex items-center gap-2">
+                <i data-lucide="clock" class="w-4 h-4 text-zinc-500 shrink-0"></i>
+                <span>${escapeHTML(course.startTime)} - ${escapeHTML(course.endTime)} ${course.isCustomTime ? '(Jam Kustom)' : ''}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="user" class="w-4 h-4 text-zinc-500 shrink-0"></i>
+                <span class="truncate">${escapeHTML(course.lecturer || 'Dosen Pengampu Belum Diatur')}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-3.5 border-t-2 border-dashed border-zinc-200 flex items-center justify-between">
+            <span class="text-xs font-bold text-zinc-500">${course.sessionId ? 'Terjadwal Sesi' : 'Jam Mandiri'}</span>
+            <div class="flex items-center gap-2">
+              <button onclick="openEditCourseModal('${course.id}')" class="neo-btn px-3 py-1.5 bg-brand-yellow rounded-xl text-xs flex items-center gap-1.5">
+                <i data-lucide="edit" class="w-3.5 h-3.5"></i> Edit
+              </button>
+              <button onclick="deleteCourse('${course.id}')" class="neo-btn px-3 py-1.5 bg-brand-red text-white rounded-xl text-xs flex items-center gap-1.5">
+                <i data-lucide="trash" class="w-3.5 h-3.5"></i> Hapus
+              </button>
+            </div>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      if (window.gsap) {
+        gsap.from('#courses-card-grid > div', {
+          scale: 0.95,
+          opacity: 0,
+          stagger: 0.04,
+          duration: 0.25,
+          ease: 'back.out(1.7)'
+        });
+      }
+    }
+
+    /* ==========================================================
+       6. SIMULATION MULTI-SEMESTER & PARALLEL OPTIONS ENGINE
+       ========================================================== */
+    function renderSimulationView() {
+      renderSemesterTabs();
+      updateSimulationMetrics();
+      renderSimulationMatrix();
+      renderSimulationCards();
+    }
+
+    function renderSemesterTabs() {
+      const container = document.getElementById('simulation-semester-tabs');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const currentSem = Number(appState.activeSimulationSemester) || 1;
+
+      AVAILABLE_SEMESTERS.forEach(sem => {
+        const semCourses = appState.simulations.filter(c => Number(c.semester) === sem);
+        const activeCourses = semCourses.filter(c => c.isActive !== false);
+        const totalSks = activeCourses.reduce((acc, c) => acc + (Number(c.sks) || 0), 0);
+        const isActive = sem === currentSem;
+
+        const btn = document.createElement('button');
+        btn.onclick = () => switchSimulationSemester(sem);
+
+        if (isActive) {
+          btn.className = 'neo-btn px-4 py-2 rounded-xl text-xs sm:text-sm bg-brand-yellow font-black whitespace-nowrap shadow-neo flex items-center gap-2 border-2 border-black';
+        } else {
+          btn.className = 'neo-btn px-4 py-2 rounded-xl text-xs sm:text-sm bg-white font-bold whitespace-nowrap flex items-center gap-2 border-2 border-black hover:bg-zinc-100';
+        }
+
+        btn.innerHTML = `
+          <span>Semester ${sem}</span>
+          <span class="sticker-badge ${isActive ? 'bg-black text-white' : 'bg-zinc-200 text-zinc-800'} px-2 py-0.5 rounded-md text-[10px]">
+            ${totalSks} SKS
+          </span>
+        `;
+
+        container.appendChild(btn);
+      });
+    }
+
+    function updateSimulationMetrics() {
+      const currentSem = Number(appState.activeSimulationSemester) || 1;
+      const allSemCourses = appState.simulations.filter(c => Number(c.semester) === currentSem);
+      const activeCourses = allSemCourses.filter(c => c.isActive !== false);
+      const backupCourses = allSemCourses.filter(c => c.isActive === false);
+      const clashSet = calculateSimulationClashes(currentSem);
+
+      const totalSks = activeCourses.reduce((acc, c) => acc + (Number(c.sks) || 0), 0);
+      const conflictSks = activeCourses.filter(c => clashSet.has(c.id)).reduce((acc, c) => acc + (Number(c.sks) || 0), 0);
+      const validSks = Math.max(0, totalSks - conflictSks);
+
+      document.getElementById('sim-stat-total-sks').innerText = totalSks;
+      document.getElementById('sim-stat-valid-sks').innerText = validSks;
+      document.getElementById('sim-stat-conflict-sks').innerText = conflictSks;
+      
+      const countEl = document.getElementById('sim-stat-course-count');
+      if (countEl) {
+        countEl.innerText = backupCourses.length > 0 
+          ? `${activeCourses.length} (+${backupCourses.length} opsi)` 
+          : `${activeCourses.length}`;
+      }
+
+      document.getElementById('sim-active-semester-label').innerText = `Semester ${currentSem}`;
+
+      const clashAlert = document.getElementById('sim-clash-alert-box');
+      if (clashAlert) {
+        if (clashSet.size > 0) {
+          clashAlert.classList.remove('hidden');
+          document.getElementById('sim-clash-alert-desc').innerText = `Ada ${clashSet.size} mata kuliah pilihan utama di Semester ${currentSem} yang memiliki jam bertabrakan.`;
+        } else {
+          clashAlert.classList.add('hidden');
+        }
+      }
+    }
+
+    function activateSimulationCourse(courseId) {
+      const target = appState.simulations.find(c => c.id === courseId);
+      if (!target) return;
+
+      const currentSem = target.semester;
+      const targetNameNorm = target.name.trim().toLowerCase();
+
+      appState.simulations.forEach(c => {
+        if (Number(c.semester) === Number(currentSem) && c.name.trim().toLowerCase() === targetNameNorm) {
+          c.isActive = (c.id === courseId);
+        }
+      });
+
+      saveToStorage(STORAGE_KEYS.SIMULATIONS, appState.simulations);
+      renderSimulationView();
+      showToast(`⚡ Beralih ke: ${target.name} (${target.classCode || 'Pilihan Baru'})!`, 'success');
+    }
+
+    function renderSimulationMatrix() {
+      const container = document.getElementById('simulation-matrix-body');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const currentSem = Number(appState.activeSimulationSemester) || 1;
+      const semCourses = appState.simulations.filter(c => Number(c.semester) === currentSem);
+      const clashSet = calculateSimulationClashes(currentSem);
+
+      if (appState.sessions.length === 0) {
+        container.innerHTML = `<div class="p-8 text-center text-sm font-bold text-zinc-500 bg-zinc-50 rounded-2xl neo-border">Belum ada master sesi kuliah.</div>`;
+        return;
+      }
+
+      appState.sessions.forEach((sess) => {
+        const row = document.createElement('div');
+        row.className = 'grid grid-cols-7 gap-3 py-2.5 items-stretch';
+
+        let rowHtml = `
+          <div class="p-3 bg-brand-bg rounded-xl neo-border flex flex-col justify-center items-center text-center shadow-neo-sm">
+            <span class="font-heading font-black text-sm tracking-tight">${escapeHTML(sess.name)}</span>
+            <span class="text-xs font-bold text-zinc-700 mt-1 bg-white px-2 py-0.5 rounded-md neo-border">${escapeHTML(sess.start)} - ${escapeHTML(sess.end)}</span>
+          </div>
+        `;
+
+        const sessStartMin = timeToMinutes(sess.start);
+        const sessEndMin = timeToMinutes(sess.end);
+
+        DAYS_OF_WEEK.forEach((day) => {
+          const matchingCourses = semCourses.filter(c => {
+            if (c.day !== day) return false;
+            const cStart = timeToMinutes(c.startTime);
+            const cEnd = timeToMinutes(c.endTime);
+            return (cStart < sessEndMin && cEnd > sessStartMin);
+          });
+
+          if (matchingCourses.length === 0) {
+            rowHtml += `
+              <div class="p-3 rounded-xl border-2 border-dashed border-zinc-200 min-h-[85px] flex items-center justify-center hover:bg-zinc-50 transition-colors">
+                <span class="text-xs text-zinc-400 font-semibold">Kosong</span>
+              </div>
+            `;
+          } else {
+            rowHtml += `<div class="flex flex-col gap-2 min-h-[85px]">`;
+            matchingCourses.forEach(c => {
+              const isSelected = c.isActive !== false;
+              const isClash = isSelected && clashSet.has(c.id);
+
+              let cardBg = 'bg-white text-black';
+              let borderCls = 'neo-border';
+              let badgeHtml = '';
+
+              if (isSelected) {
+                if (isClash) {
+                  cardBg = 'bg-brand-red text-black';
+                  borderCls = 'border-2 border-black ring-2 ring-red-500';
+                  badgeHtml = `<span class="sticker-badge bg-black text-brand-yellow text-[10px] px-1.5 py-0.5 rounded absolute -top-2.5 -right-1 rotate-2 animate-pulse">⚠️ BENTROK</span>`;
+                } else {
+                  cardBg = 'bg-white text-black';
+                  badgeHtml = `<span class="sticker-badge bg-brand-yellow text-black text-[9px] px-1.5 py-0.5 rounded absolute -top-2.5 -right-1">${escapeHTML(c.classCode || 'Kelas A')}</span>`;
+                }
+              } else {
+                cardBg = 'bg-zinc-50/90 text-zinc-700 hover:bg-white';
+                borderCls = 'border-2 border-dashed border-zinc-400 hover:border-black';
+                badgeHtml = `<span class="sticker-badge bg-zinc-300 text-zinc-800 text-[9px] px-1.5 py-0.5 rounded absolute -top-2.5 -right-1">CADANGAN: ${escapeHTML(c.classCode || 'Kelas B')}</span>`;
+              }
+
+              rowHtml += `
+                <div class="${cardBg} ${borderCls} p-3 rounded-xl text-left shadow-neo-sm relative group flex flex-col justify-between transition-all">
+                  ${badgeHtml}
+                  <div>
+                    <div class="font-extrabold text-xs leading-snug line-clamp-2 ${isSelected ? 'text-black' : 'text-zinc-700'}">
+                      ${escapeHTML(c.name)}
+                    </div>
+                    <div class="text-[11px] font-bold text-zinc-600 mt-1">
+                      ${c.sks} SKS • ${escapeHTML(c.startTime)}-${escapeHTML(c.endTime)}
+                    </div>
+                    <div class="text-[10px] text-zinc-500 font-medium truncate mt-0.5">${escapeHTML(c.lecturer || 'Dosen -')}</div>
+                  </div>
+                  
+                  <div class="mt-2.5 pt-1.5 border-t border-black/20 flex flex-wrap items-center justify-between gap-1">
+                    ${!isSelected ? `
+                      <button onclick="activateSimulationCourse('${c.id}')" class="neo-btn px-2 py-1 bg-brand-green rounded-lg text-[10px] font-black flex items-center gap-1 shadow-neo-sm" title="Jadikan jadwal pilihan utama">
+                        <i data-lucide="check-circle" class="w-3 h-3"></i>
+                        <span>Pilih Ini</span>
+                      </button>
+                    ` : `
+                      <button onclick="openAddSimulationOptionModal('${c.id}')" class="neo-btn px-2 py-1 bg-brand-blue rounded-lg text-[10px] font-black flex items-center gap-1 shadow-neo-sm" title="Tambah pilihan kelas paralel (Opsi B)">
+                        <i data-lucide="plus" class="w-3 h-3"></i>
+                        <span>+ Opsi</span>
+                      </button>
+                    `}
+                    <div class="flex items-center gap-1 ml-auto">
+                      <button onclick="openEditSimulationCourseModal('${c.id}')" class="p-1.5 rounded-lg bg-brand-yellow neo-border text-xs hover:scale-105 transition-transform" title="Edit">
+                        <i data-lucide="edit-2" class="w-3 h-3"></i>
+                      </button>
+                      <button onclick="deleteSimulationCourse('${c.id}')" class="p-1.5 rounded-lg bg-brand-red text-white neo-border text-xs hover:scale-105 transition-transform" title="Hapus">
+                        <i data-lucide="trash-2" class="w-3 h-3"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            });
+            rowHtml += `</div>`;
+          }
+        });
+
+        row.innerHTML = rowHtml;
+        container.appendChild(row);
+      });
+    }
+
+    function renderSimulationCards() {
+      const grid = document.getElementById('simulation-cards-grid');
+      const emptyState = document.getElementById('simulation-empty-state');
+      if (!grid || !emptyState) return;
+
+      grid.innerHTML = '';
+      const currentSem = Number(appState.activeSimulationSemester) || 1;
+      const semCourses = appState.simulations.filter(c => Number(c.semester) === currentSem);
+      const clashSet = calculateSimulationClashes(currentSem);
+
+      if (semCourses.length === 0) {
+        emptyState.classList.remove('hidden');
+        document.getElementById('sim-empty-sem-title').innerText = `Belum Ada Rencana Mata Kuliah di Semester ${currentSem}`;
+        return;
+      } else {
+        emptyState.classList.add('hidden');
+      }
+
+      const sorted = [...semCourses].sort((a, b) => {
+        if (a.name === b.name) {
+          return (b.isActive !== false ? 1 : 0) - (a.isActive !== false ? 1 : 0);
+        }
+        return a.name.localeCompare(b.name);
+      });
+
+      sorted.forEach((course) => {
+        const isSelected = course.isActive !== false;
+        const isClash = isSelected && clashSet.has(course.id);
+        const card = document.createElement('div');
+
+        if (isSelected) {
+          card.className = `neo-card neo-card-interactive p-5 rounded-2xl relative flex flex-col justify-between ${
+            isClash ? 'bg-red-50 border-red-600 ring-2 ring-red-500' : 'bg-white'
+          }`;
+        } else {
+          card.className = 'neo-card p-5 rounded-2xl relative flex flex-col justify-between bg-zinc-50 border-2 border-dashed border-zinc-400 hover:border-black transition-all';
+        }
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="sticker-badge bg-black text-white px-2 py-0.5 rounded-lg text-xs">
+                  Sem ${course.semester}
+                </span>
+                <span class="sticker-badge ${isSelected ? (isClash ? 'bg-brand-red text-black' : 'bg-brand-yellow') : 'bg-zinc-200 text-zinc-800'} px-2 py-0.5 rounded-lg text-xs">
+                  ${escapeHTML(course.day)}
+                </span>
+                <span class="sticker-badge ${isSelected ? 'bg-brand-green text-black' : 'bg-zinc-300 text-zinc-800'} px-2 py-0.5 rounded-lg text-xs font-black">
+                  ${escapeHTML(course.classCode || 'Kelas A')} ${isSelected ? '(UTAMA)' : '(CADANGAN)'}
+                </span>
+              </div>
+              <span class="sticker-badge bg-black text-white px-2 py-0.5 rounded-lg text-xs font-black">
+                ${course.sks} SKS
+              </span>
+            </div>
+
+            ${isClash ? `
+              <div class="mb-3 p-2 bg-brand-red rounded-xl neo-border text-xs font-black flex items-center gap-1.5 text-black">
+                <i data-lucide="alert-octagon" class="w-4 h-4 shrink-0"></i>
+                <span>Jadwal bentrok di semester ini!</span>
+              </div>
+            ` : ''}
+
+            <h3 class="font-heading font-black text-base sm:text-lg leading-snug tracking-tight ${isSelected ? 'text-black' : 'text-zinc-700'}">
+              ${escapeHTML(course.name)}
+            </h3>
+            
+            <div class="mt-3.5 space-y-1.5 text-xs font-semibold text-zinc-700">
+              <div class="flex items-center gap-2">
+                <i data-lucide="clock" class="w-4 h-4 text-zinc-500 shrink-0"></i>
+                <span>${escapeHTML(course.startTime)} - ${escapeHTML(course.endTime)} ${course.isCustomTime ? '(Jam Kustom)' : ''}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="user" class="w-4 h-4 text-zinc-500 shrink-0"></i>
+                <span class="truncate">${escapeHTML(course.lecturer || 'Dosen Pengampu Belum Diatur')}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 pt-3.5 border-t-2 border-dashed border-zinc-200 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              ${isSelected ? `
+                <button onclick="openAddSimulationOptionModal('${course.id}')" class="neo-btn px-2.5 py-1.5 bg-brand-blue rounded-xl text-xs font-bold flex items-center gap-1" title="Tambah pilihan kelas alternatif">
+                  <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> + Opsi Kelas
+                </button>
+              ` : `
+                <button onclick="activateSimulationCourse('${course.id}')" class="neo-btn px-3 py-1.5 bg-brand-green rounded-xl text-xs font-black flex items-center gap-1.5 shadow-neo-sm">
+                  <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Jadikan Pilihan Utama
+                </button>
+              `}
+            </div>
+
+            <div class="flex items-center gap-2 ml-auto">
+              <button onclick="openEditSimulationCourseModal('${course.id}')" class="neo-btn px-3 py-1.5 bg-brand-yellow rounded-xl text-xs flex items-center gap-1.5">
+                <i data-lucide="edit" class="w-3.5 h-3.5"></i> Edit
+              </button>
+              <button onclick="deleteSimulationCourse('${course.id}')" class="neo-btn px-3 py-1.5 bg-brand-red text-white rounded-xl text-xs flex items-center gap-1.5">
+                <i data-lucide="trash" class="w-3.5 h-3.5"></i> Hapus
+              </button>
+            </div>
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+    function switchSimulationSemester(sem) {
+      appState.activeSimulationSemester = Number(sem);
+      renderSimulationView();
+      if (window.gsap) {
+        gsap.from('#simulation-content-panel', { opacity: 0, y: 8, duration: 0.2, ease: 'power2.out' });
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function toggleSimulationViewMode(mode) {
+      appState.simulationViewMode = mode;
+      const matrix = document.getElementById('sim-matrix-container');
+      const list = document.getElementById('sim-list-container');
+      const btnMatrix = document.getElementById('sim-btn-view-matrix');
+      const btnList = document.getElementById('sim-btn-view-list');
+
+      if (mode === 'matrix') {
+        matrix.classList.remove('hidden');
+        list.classList.add('hidden');
+        btnMatrix.className = 'px-3.5 py-1.5 text-xs font-extrabold rounded-lg bg-brand-yellow neo-border';
+        btnList.className = 'px-3.5 py-1.5 text-xs font-bold rounded-lg hover:bg-zinc-200 transition-colors';
+      } else {
+        matrix.classList.add('hidden');
+        list.classList.remove('hidden');
+        btnList.className = 'px-3.5 py-1.5 text-xs font-extrabold rounded-lg bg-brand-yellow neo-border';
+        btnMatrix.className = 'px-3.5 py-1.5 text-xs font-bold rounded-lg hover:bg-zinc-200 transition-colors';
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function clearCurrentSemesterCourses() {
+      const currentSem = Number(appState.activeSimulationSemester) || 1;
+      const count = appState.simulations.filter(c => Number(c.semester) === currentSem).length;
+
+      if (count === 0) {
+        showToast(`Semester ${currentSem} sudah dalam keadaan kosong.`, 'info');
+        return;
+      }
+
+      if (confirm(`Apakah Anda yakin ingin MENGHAPUS SEMUA (${count}) mata kuliah di SEMESTER ${currentSem}?\n\nSemester lainnya tidak akan terpengaruh.`)) {
+        appState.simulations = appState.simulations.filter(c => Number(c.semester) !== currentSem);
+        saveToStorage(STORAGE_KEYS.SIMULATIONS, appState.simulations);
+        renderSimulationView();
+        showToast(`🧹 Seluruh mata kuliah di Semester ${currentSem} berhasil dibersihkan!`, 'info');
+      }
+    }
+
+    function applySimulationToKrs() {
+      const currentSem = Number(appState.activeSimulationSemester) || 1;
+      const semCourses = appState.simulations.filter(
+        c => Number(c.semester) === currentSem && c.isActive !== false
+      );
+
+      if (semCourses.length === 0) {
+        showToast(`Tidak ada mata kuliah aktif di Semester ${currentSem} untuk disalin.`, 'error');
+        return;
+      }
+
+      if (confirm(`Terapkan ${semCourses.length} mata kuliah pilihan utama dari Semester ${currentSem} ke Jadwal KRS Utama?\n\nJadwal KRS aktif sebelumnya akan digantikan.`)) {
+        appState.courses = semCourses.map((c, i) => ({
+          id: `crs-${Date.now()}-${i}`,
+          name: c.classCode ? `${c.name} (${c.classCode})` : c.name,
+          sks: typeof c.sks === 'number' ? c.sks : (Number(c.sks) >= 0 ? Number(c.sks) : 0),
+          day: c.day,
+          lecturer: c.lecturer,
+          isCustomTime: c.isCustomTime,
+          sessionId: c.sessionId,
+          startTime: c.startTime,
+          endTime: c.endTime
+        }));
+
+        saveToStorage(STORAGE_KEYS.COURSES, appState.courses);
+        renderAll();
+        switchTab('krs-view');
+        showToast(`✅ Berhasil menyalin rencana Semester ${currentSem} ke Jadwal KRS Utama!`, 'success');
+      }
+    }
+
+    function deleteSimulationCourse(id) {
+      if (confirm('Hapus mata kuliah ini dari simulasi?')) {
+        appState.simulations = appState.simulations.filter(c => c.id !== id);
+        saveToStorage(STORAGE_KEYS.SIMULATIONS, appState.simulations);
+        renderSimulationView();
+        showToast('Mata kuliah simulasi dihapus.', 'info');
+      }
+    }
+
+    /* ==========================================================
+       7. PDF / PRINT REPORT GENERATOR (MULTI-SEMESTER & LANDSCAPE A4)
+       ========================================================== */
+
+    function toggleExportSemester(sem) {
+      sem = Number(sem);
+      if (!appState.exportSemesters) {
+        appState.exportSemesters = [Number(appState.activeSimulationSemester) || 1];
+      }
+
+      if (appState.exportSemesters.includes(sem)) {
+        appState.exportSemesters = appState.exportSemesters.filter(s => s !== sem);
+      } else {
+        appState.exportSemesters.push(sem);
+        appState.exportSemesters.sort((a, b) => a - b);
+      }
+
+      renderSimulationPrintDocument();
+    }
+
+    function setExportSemestersQuick(mode) {
+      if (!appState.exportSemesters) {
+        appState.exportSemesters = [];
+      }
+
+      if (mode === 'current') {
+        appState.exportSemesters = [Number(appState.activeSimulationSemester) || 1];
+      } else if (mode === 'with-courses') {
+        const withCourses = [...new Set(appState.simulations.map(c => Number(c.semester)))].sort((a, b) => a - b);
+        appState.exportSemesters = withCourses.length > 0 ? withCourses : [Number(appState.activeSimulationSemester) || 1];
+      } else if (mode === 'all') {
+        appState.exportSemesters = [1, 2, 3, 4, 5, 6, 7, 8];
+      } else if (mode === 'clear') {
+        appState.exportSemesters = [];
+      }
+
+      renderSimulationPrintDocument();
+    }
+
+    function openSimulationPrintPreview() {
+      const currentSem = Number(appState.activeSimulationSemester) || 1;
+      
+      // Default to active semester if not set
+      if (!appState.exportSemesters || appState.exportSemesters.length === 0) {
+        appState.exportSemesters = [currentSem];
+      }
+
+      renderSimulationPrintDocument();
+      openModal('modal-sim-print');
+    }
+
+    function renderSimulationPrintDocument() {
+      const previewContainer = document.getElementById('sim-print-preview-content');
+      const chipsContainer = document.getElementById('sim-print-semester-chips');
+      const summaryLabel = document.getElementById('sim-print-selected-summary');
+      if (!previewContainer) return;
+
+      const selected = (appState.exportSemesters || []).sort((a, b) => a - b);
+
+      // 1. Update interactive chips in modal toolbar
+      if (chipsContainer) {
+        let chipsHtml = '';
+        AVAILABLE_SEMESTERS.forEach(sem => {
+          const count = appState.simulations.filter(c => Number(c.semester) === sem).length;
+          const isSelected = selected.includes(sem);
+          chipsHtml += `
+            <label class="flex items-center justify-between p-2 rounded-xl border-2 border-black cursor-pointer select-none transition-all ${isSelected ? 'bg-yellow-300 font-black shadow-neo-xs scale-[1.02]' : 'bg-white font-bold opacity-80 hover:opacity-100 hover:bg-zinc-50'}">
+              <div class="flex items-center gap-1.5">
+                <input type="checkbox" ${isSelected ? 'checked' : ''} onchange="toggleExportSemester(${sem})" class="accent-black w-3.5 h-3.5">
+                <span class="text-xs">Sem ${sem}</span>
+              </div>
+              <span class="text-[10px] px-1.5 py-0.5 rounded-md ${count > 0 ? (isSelected ? 'bg-black text-white font-black' : 'bg-zinc-800 text-white font-bold') : 'bg-zinc-200 text-zinc-600 font-semibold'}">
+                ${count}
+              </span>
+            </label>
+          `;
+        });
+        chipsContainer.innerHTML = chipsHtml;
+      }
+
+      // Update summary label
+      if (summaryLabel) {
+        summaryLabel.innerText = `${selected.length} Semester Terpilih (${selected.map(s => 'Sem ' + s).join(', ') || 'Belum ada'})`;
+      }
+
+      // 2. If no semester selected
+      if (selected.length === 0) {
+        previewContainer.innerHTML = `
+          <div class="p-12 text-center bg-zinc-50 rounded-2xl border-2 border-dashed border-zinc-300 my-4 space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-yellow-300 border-2 border-black flex items-center justify-center mx-auto shadow-neo-sm">
+              <i data-lucide="layers" class="w-6 h-6 text-black"></i>
+            </div>
+            <h3 class="font-heading font-black text-base uppercase text-zinc-800">Tidak Ada Semester yang Dipilih</h3>
+            <p class="text-xs text-zinc-600 font-semibold max-w-md mx-auto">
+              Silakan centang satu atau beberapa semester pada bilah pilihan di atas untuk menampilkan dan mencetak laporan jadwal.
+            </p>
+            <button type="button" onclick="setExportSemestersQuick('current')" class="neo-btn px-4 py-2 bg-yellow-300 rounded-xl text-xs font-black mt-2">
+              Pilih Semester Aktif
+            </button>
+          </div>
+        `;
+        if (window.lucide) lucide.createIcons();
+        return;
+      }
+
+      const dateFormatted = new Date().toLocaleDateString('id-ID', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+
+      const PRINT_DAYS = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
+
+      // 3. Render content per selected semester
+      let fullDocHtml = '';
+
+      selected.forEach((sem, semIdx) => {
+        const semCourses = appState.simulations.filter(c => Number(c.semester) === sem);
+        const { clashPairs, activeClashPairs, backupClashPairs, clashCourseIds, activeClashesCount } = getSimulationClashDetails(sem);
+        const activeCourses = semCourses.filter(c => c.isActive !== false);
+        const totalSks = activeCourses.reduce((acc, c) => acc + (Number(c.sks) || 0), 0);
+
+        // Sort courses by name then active choice first
+        const sortedCourses = [...semCourses].sort((a, b) => {
+          if (a.name === b.name) {
+            return (b.isActive !== false ? 1 : 0) - (a.isActive !== false ? 1 : 0);
+          }
+          return a.name.localeCompare(b.name);
+        });
+
+        let tableRowsHtml = '';
+        sortedCourses.forEach((c, idx) => {
+          const isSelected = c.isActive !== false;
+          const isClash = clashCourseIds.has(c.id);
+          const sessionText = getSessionLabel(c);
+
+          tableRowsHtml += `
+            <tr class="${isClash ? (isSelected ? 'bg-red-50' : 'bg-orange-50/70') : (isSelected ? 'bg-white' : 'bg-zinc-50/80')} border-b border-black text-xs">
+              <td class="py-2.5 px-2.5 text-center font-bold text-zinc-500 align-middle">${idx + 1}</td>
+              <td class="py-2.5 px-3 font-bold ${isClash ? (isSelected ? 'text-red-700' : 'text-orange-900 font-extrabold') : 'text-black'} align-middle">
+                ${escapeHTML(c.name)}
+              </td>
+              <td class="py-2.5 px-2.5 text-center align-middle whitespace-nowrap">
+                <span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded text-xs font-black border border-black ${isSelected ? 'bg-yellow-300 text-black' : (isClash ? 'bg-orange-200 text-orange-900 border-orange-600' : 'bg-zinc-200 text-zinc-700')}">
+                  ${escapeHTML(c.classCode || 'Kelas A')}
+                </span>
+              </td>
+              <td class="py-2.5 px-2.5 text-center font-black align-middle whitespace-nowrap">${c.sks} SKS</td>
+              <td class="py-2.5 px-2.5 text-center font-bold align-middle whitespace-nowrap">${escapeHTML(c.day)}</td>
+              <td class="py-2.5 px-2.5 text-center font-extrabold text-zinc-900 align-middle whitespace-nowrap">${escapeHTML(sessionText)}</td>
+              <td class="py-2.5 px-3 text-zinc-700 font-medium text-xs align-middle">${escapeHTML(c.lecturer || '-')}</td>
+              <td class="py-2.5 px-2.5 text-center align-middle whitespace-nowrap">
+                <span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded text-[11px] font-bold border ${isSelected ? 'bg-green-100 text-green-900 border-green-700' : 'bg-zinc-100 text-zinc-600 border-zinc-400'}">
+                  ${isSelected ? 'Pilihan Utama' : 'Opsi Cadangan'}
+                </span>
+              </td>
+              <td class="py-2.5 px-2.5 text-center align-middle whitespace-nowrap">
+                ${isClash ? `
+                  <span class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-0.5 rounded ${isSelected ? 'bg-red-600 text-white' : 'bg-orange-500 text-white'} font-black text-[11px] border ${isSelected ? 'border-red-800' : 'border-orange-700'}">
+                    ⚠️ Bentrok
+                  </span>
+                ` : `
+                  <span class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-0.5 rounded bg-zinc-100 text-zinc-800 font-bold text-[11px] border border-zinc-300">
+                    ✅ Aman
+                  </span>
+                `}
+              </td>
+            </tr>
+          `;
+        });
+
+        // Clash summary box: Only display warning if active (pilihan utama) courses clash
+        let clashBoxHtml = '';
+        if (activeClashesCount > 0) {
+          let clashListItems = '';
+          activeClashPairs.forEach((pair) => {
+            clashListItems += `
+              <li class="p-2 rounded-lg bg-white border border-red-400 text-xs text-zinc-900 font-medium">
+                <div class="font-bold text-red-700">
+                  • ${pair.day}: <span class="text-black font-extrabold">${escapeHTML(pair.course1.name)} (${escapeHTML(pair.course1.classCode || 'Kelas A')})</span> [${pair.session1}] bertabrakan dengan <span class="text-black font-extrabold">${escapeHTML(pair.course2.name)} (${escapeHTML(pair.course2.classCode || 'Kelas A')})</span> [${pair.session2}]
+                </div>
+              </li>
+            `;
+          });
+
+          clashBoxHtml = `
+            <div class="p-3 rounded-xl border-2 border-red-600 bg-red-50 space-y-1.5 my-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-red-600 text-white font-black text-xs">⚠️ PERINGATAN BENTROK</span>
+                <h4 class="font-heading font-black text-sm text-red-950 uppercase tracking-tight">Detail Bentrok Jadwal Semester ${sem} (${activeClashesCount} Kasus Terdeteksi)</h4>
+              </div>
+              <p class="text-xs text-red-900 font-medium">
+                Mata kuliah pilihan utama berikut memiliki hari dan sesi yang saling bertabrakan:
+              </p>
+              <ul class="grid grid-cols-1 md:grid-cols-2 gap-2 mt-1">
+                ${clashListItems}
+              </ul>
+            </div>
+          `;
+        } else if (semCourses.length > 0) {
+          clashBoxHtml = `
+            <div class="p-2.5 rounded-xl border-2 border-green-600 bg-green-50 text-green-900 flex items-center gap-2.5 my-3 text-xs font-bold">
+              <span class="px-2 py-0.5 rounded bg-green-600 text-white font-black text-xs">STATUS JADWAL</span>
+              <span>Seluruh mata kuliah pilihan utama pada <strong>Semester ${sem}</strong> bebas dari bentrok jadwal.</span>
+            </div>
+          `;
+        }
+
+        // Timetable Matrix for this semester (5 Workdays: Senin - Jumat)
+        let matrixRowsHtml = '';
+        appState.sessions.forEach((sess) => {
+          matrixRowsHtml += `<tr class="border-b border-black text-xs"><td class="p-2.5 font-black bg-zinc-100 border-r border-black text-center align-middle whitespace-nowrap w-24">${escapeHTML(sess.name)}</td>`;
+
+          const sessStartMin = timeToMinutes(sess.start);
+          const sessEndMin = timeToMinutes(sess.end);
+
+          PRINT_DAYS.forEach((day) => {
+            const match = semCourses.filter((c) => {
+              if (c.day !== day) return false;
+              const cStart = timeToMinutes(c.startTime);
+              const cEnd = timeToMinutes(c.endTime);
+              return (cStart < sessEndMin && cEnd > sessStartMin);
+            });
+
+            if (match.length === 0) {
+              matrixRowsHtml += `<td class="p-2 border-r border-black text-center text-zinc-300 text-[10px] font-medium align-middle">-</td>`;
+            } else {
+              let cellContent = '';
+              match.forEach((c) => {
+                const isSelected = c.isActive !== false;
+                const isClash = clashCourseIds.has(c.id);
+                cellContent += `
+                  <div class="p-2 rounded border border-black text-left mb-1.5 ${isClash ? (isSelected ? 'bg-red-200 text-red-900 font-bold border-red-600' : 'bg-orange-100 text-orange-950 font-bold border-dashed border-orange-500') : (isSelected ? 'bg-yellow-100 text-black font-bold' : 'bg-zinc-100 text-zinc-600')}">
+                    <div class="text-[11px] leading-tight font-extrabold flex items-center justify-between gap-1">
+                      <span>${escapeHTML(c.name)}</span>
+                      ${isClash ? `<span class="text-[9px] text-red-700 font-black shrink-0">⚠️ BENTROK</span>` : ''}
+                    </div>
+                    <div class="text-[10px] font-black text-zinc-700 mt-0.5">${escapeHTML(c.classCode || 'Kelas A')} • ${c.sks} SKS ${!isSelected ? '(Cadangan)' : ''}</div>
+                  </div>
+                `;
+              });
+              matrixRowsHtml += `<td class="p-1.5 border-r border-black align-top">${cellContent}</td>`;
+            }
+          });
+
+          matrixRowsHtml += `</tr>`;
+        });
+
+        // 2-Page Structure per Semester
+        fullDocHtml += `
+          <!-- ==========================================
+               PAGE 1: REKAPITULASI RENCANA MATAKULIAH (SEMESTER ${sem})
+               ========================================== -->
+          <div class="semester-print-page print-page-table ${semIdx > 0 ? 'page-break-before-print pt-6' : ''}">
+            <!-- ON-SCREEN PREVIEW DIVIDER FOR SEMESTER BOUNDARY -->
+            ${semIdx > 0 ? `
+              <div class="no-print my-6 py-2.5 px-4 bg-zinc-100 border-2 border-dashed border-zinc-400 rounded-xl text-center">
+                <span class="text-xs font-black text-zinc-700 uppercase tracking-wider">
+                  📄 --- PEMBATAS SEMESTER: AWAL SEMESTER ${sem} (HALAMAN 1 DARI 2) --- 📄
+                </span>
+              </div>
+            ` : ''}
+
+            <!-- HEADER -->
+            <div class="border-b-2 border-black pb-3 flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="px-2.5 py-0.5 rounded bg-yellow-300 border border-black font-heading font-black text-xs uppercase tracking-wide">
+                    Semester ${sem}
+                  </span>
+                  <span class="text-[11px] font-bold text-zinc-600">Dokumen Rencana Studi Mandiri (Hal. 1/2)</span>
+                </div>
+                <h2 class="font-heading font-black text-xl text-black tracking-tight uppercase">
+                  Laporan Rencana & Simulasi Jadwal Kuliah
+                </h2>
+                <p class="text-xs text-zinc-600 font-semibold mt-0.5">Rekapitulasi rencana mata kuliah, opsi kelas paralel, dan analisis bentrok jadwal.</p>
+              </div>
+
+              <div class="text-right text-xs font-semibold text-zinc-800 bg-zinc-100 p-2 rounded-lg border border-black shrink-0">
+                <div><strong>Target Semester:</strong> <span class="font-black text-black">Semester ${sem}</span></div>
+                <div><strong>Tanggal Cetak:</strong> ${dateFormatted}</div>
+              </div>
+            </div>
+
+            <!-- META INFO BAR (4-COLUMNS WIDE) -->
+            <div class="grid grid-cols-4 gap-3 my-3 p-2.5 bg-zinc-50 rounded-xl border border-black text-xs font-bold">
+              <div>
+                <span class="text-[10px] text-zinc-500 uppercase block">Total SKS Utama</span>
+                <span class="text-base font-black text-black">${totalSks} SKS</span>
+              </div>
+              <div>
+                <span class="text-[10px] text-zinc-500 uppercase block">Mata Kuliah Utama</span>
+                <span class="text-base font-black text-black">${activeCourses.length} Matkul</span>
+              </div>
+              <div>
+                <span class="text-[10px] text-zinc-500 uppercase block">Total Pilihan Paralel</span>
+                <span class="text-base font-black text-black">${semCourses.length} Opsi</span>
+              </div>
+              <div>
+                <span class="text-[10px] text-zinc-500 uppercase block">Status Kelayakan</span>
+                <span class="text-xs font-black ${activeClashesCount > 0 ? 'text-red-600' : 'text-green-700'}">
+                  ${activeClashesCount > 0 ? `⚠️ ${activeClashesCount} Bentrok Jadwal` : (semCourses.length > 0 ? '✅ Jadwal Aman' : '-')}
+                </span>
+              </div>
+            </div>
+
+            ${clashBoxHtml}
+
+            ${semCourses.length === 0 ? `
+              <div class="p-8 text-center bg-zinc-50 rounded-xl border-2 border-dashed border-zinc-300 my-4 text-xs font-bold text-zinc-500">
+                Belum ada mata kuliah yang didaftarkan pada simulasi Semester ${sem}.
+              </div>
+            ` : `
+              <!-- COMPREHENSIVE COURSE & OPTIONS TABLE -->
+              <div class="my-3">
+                <h4 class="font-heading font-black text-xs sm:text-sm uppercase tracking-tight mb-2 text-zinc-900">
+                  1. Tabel Rekapitulasi Rencana Mata Kuliah & Opsi Kelas (Semester ${sem})
+                </h4>
+                <div class="overflow-x-auto border-2 border-black rounded-xl">
+                  <table class="w-full text-left border-collapse table-auto">
+                    <thead class="bg-yellow-300 border-b-2 border-black font-heading font-black text-xs uppercase tracking-wider text-black">
+                      <tr>
+                        <th class="py-2.5 px-2.5 text-center w-10">#</th>
+                        <th class="py-2.5 px-3 min-w-[200px]">Mata Kuliah</th>
+                        <th class="py-2.5 px-2.5 text-center whitespace-nowrap">Kelas</th>
+                        <th class="py-2.5 px-2.5 text-center whitespace-nowrap">SKS</th>
+                        <th class="py-2.5 px-2.5 text-center whitespace-nowrap">Hari</th>
+                        <th class="py-2.5 px-2.5 text-center whitespace-nowrap">Sesi</th>
+                        <th class="py-2.5 px-3 min-w-[180px]">Dosen Pengampu</th>
+                        <th class="py-2.5 px-2.5 text-center whitespace-nowrap">Prioritas</th>
+                        <th class="py-2.5 px-2.5 text-center whitespace-nowrap">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${tableRowsHtml}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            `}
+          </div>
+
+          <!-- ON-SCREEN PREVIEW DIVIDER FOR PAGE 2 -->
+          <div class="no-print my-6 py-2 px-4 bg-zinc-100 border-2 border-dashed border-zinc-400 rounded-xl text-center">
+            <span class="text-xs font-black text-zinc-700 uppercase tracking-wider">
+              📄 --- PEMBATAS HALAMAN PDF: AWAL HALAMAN 2 (MATRIKS KALENDER JADWAL SENIN - JUMAT) --- 📄
+            </span>
+          </div>
+
+          <!-- ==========================================
+               PAGE 2: MATRIKS KALENDER JADWAL PERKULIAHAN (SENIN - JUMAT)
+               ========================================== -->
+          <div class="semester-print-page print-page-matrix page-break-before-print pt-2">
+            <!-- HEADER PAGE 2 -->
+            <div class="border-b-2 border-black pb-2.5 mb-3 flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="px-2.5 py-0.5 rounded bg-blue-300 border border-black font-heading font-black text-xs uppercase tracking-wide">
+                    Semester ${sem}
+                  </span>
+                  <span class="text-[11px] font-bold text-zinc-600">Jadwal Kuliah Mingguan (Hal. 2/2)</span>
+                </div>
+                <h2 class="font-heading font-black text-lg sm:text-xl text-black tracking-tight uppercase">
+                  2. Matriks Kalender Jadwal Perkuliahan (Sesi vs Hari)
+                </h2>
+                <p class="text-xs text-zinc-600 font-semibold mt-0.5">Distribusi visual sesi perkuliahan mingguan (Senin s/d Jumat).</p>
+              </div>
+
+              <div class="flex items-center gap-2.5 text-xs font-bold bg-zinc-100 p-2 rounded-lg border border-black shrink-0">
+                <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-yellow-300 border border-black inline-block"></span> Pilihan Utama</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-zinc-200 border border-zinc-400 inline-block"></span> Opsi Cadangan</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-red-500 border border-red-800 inline-block"></span> Bentrok</span>
+              </div>
+            </div>
+
+            <!-- TIMETABLE MATRIX TABLE (5 WORKDAYS: SENIN - JUMAT FULL WIDTH) -->
+            <div class="my-2">
+              <div class="overflow-x-auto border-2 border-black rounded-xl">
+                <table class="w-full text-left border-collapse table-auto">
+                  <thead class="bg-zinc-200 border-b-2 border-black font-heading font-black text-[11px] text-center uppercase tracking-wider">
+                    <tr>
+                      <th class="p-2.5 w-24 border-r border-black">SESI / JAM</th>
+                      <th class="p-2.5 border-r border-black bg-yellow-100 w-[18%]">SENIN</th>
+                      <th class="p-2.5 border-r border-black bg-blue-100 w-[18%]">SELASA</th>
+                      <th class="p-2.5 border-r border-black bg-green-100 w-[18%]">RABU</th>
+                      <th class="p-2.5 border-r border-black bg-purple-100 w-[18%]">KAMIS</th>
+                      <th class="p-2.5 bg-orange-100 w-[18%]">JUMAT</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${matrixRowsHtml}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      previewContainer.innerHTML = fullDocHtml;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function triggerSimulationPrint() {
+      const selected = (appState.exportSemesters && appState.exportSemesters.length > 0)
+        ? [...appState.exportSemesters].sort((a, b) => a - b)
+        : [Number(appState.activeSimulationSemester) || 1];
+
+      if (selected.length === 0) {
+        showToast('Pilih minimal 1 semester untuk dicetak!', 'error');
+        return;
+      }
+
+      const originalTitle = document.title;
+      let titleSemText = '';
+      if (selected.length === 8) {
+        titleSemText = 'Semua_Semester_1-8';
+      } else if (selected.length === 1) {
+        titleSemText = `Semester_${selected[0]}`;
+      } else {
+        titleSemText = `Semester_${selected.join('_')}`;
+      }
+
+      document.title = `Laporan_Simulasi_KRS_${titleSemText}`;
+      window.print();
+      setTimeout(() => {
+        document.title = originalTitle;
+      }, 1000);
+    }
+
+
+
+
+    /* ==========================================================
+       8. TRANSCRIPT & MASTER SESSIONS RENDERING
+       ========================================================== */
+    function getGradeBadgeClass(grade) {
+      switch (grade) {
+        case 'A':
+          return 'bg-[#4ade80] text-black border border-black'; // Emerald Green
+        case 'A-':
+          return 'bg-[#38bdf8] text-black border border-black'; // Sky / Cyan Blue
+        case 'B+':
+          return 'bg-[#fde047] text-black border border-black'; // Bright Golden Yellow
+        case 'B':
+          return 'bg-[#fb923c] text-black border border-black'; // Vibrant Orange
+        case 'B-':
+          return 'bg-[#c084fc] text-black border border-black'; // Lavender / Purple
+        default:
+          return 'bg-zinc-200 text-black border border-black';
+      }
+    }
+
+    function changeTranscriptPage(newPage) {
+      const totalItems = appState.history.length;
+      const pageSize = appState.transcriptPageSize === 'all' ? totalItems : (Number(appState.transcriptPageSize) || 5);
+      const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+
+      if (newPage < 1) newPage = 1;
+      if (newPage > totalPages) newPage = totalPages;
+
+      appState.transcriptPage = newPage;
+      renderTranscriptTable();
+    }
+
+    function changeTranscriptPageSize(newSize) {
+      appState.transcriptPageSize = newSize === 'all' ? 'all' : Number(newSize);
+      appState.transcriptPage = 1;
+      renderTranscriptTable();
+    }
+
+    function renderTranscriptTable() {
+      const tbody = document.getElementById('transcript-table-body');
+      const emptyState = document.getElementById('transcript-empty-state');
+      const countLabel = document.getElementById('transcript-count-label');
+      const paginationBar = document.getElementById('transcript-pagination-bar');
+      const paginationInfo = document.getElementById('transcript-pagination-info');
+      const paginationBtns = document.getElementById('transcript-pagination-btns');
+      const sizeSelect = document.getElementById('transcript-page-size-select');
+      if (!tbody) return;
+
+      tbody.innerHTML = '';
+      const totalItems = appState.history.length;
+
+      if (countLabel) {
+        countLabel.innerText = `${totalItems} Mata Kuliah Selesai`;
+      }
+
+      if (sizeSelect) {
+        sizeSelect.value = String(appState.transcriptPageSize || 5);
+      }
+
+      if (totalItems === 0) {
+        if (emptyState) emptyState.classList.remove('hidden');
+        if (paginationBar) paginationBar.classList.add('hidden');
+        return;
+      } else {
+        if (emptyState) emptyState.classList.add('hidden');
+        if (paginationBar) paginationBar.classList.remove('hidden');
+      }
+
+      const pageSize = appState.transcriptPageSize === 'all' ? totalItems : (Number(appState.transcriptPageSize) || 5);
+      const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+
+      if (!appState.transcriptPage || appState.transcriptPage < 1) {
+        appState.transcriptPage = 1;
+      } else if (appState.transcriptPage > totalPages) {
+        appState.transcriptPage = totalPages;
+      }
+
+      const currentPage = appState.transcriptPage;
+      const startIndex = (currentPage - 1) * pageSize;
+      const endIndex = appState.transcriptPageSize === 'all' ? totalItems : Math.min(startIndex + pageSize, totalItems);
+      const pageItems = appState.history.slice(startIndex, endIndex);
+
+      pageItems.forEach((item, indexInPage) => {
+        const globalIdx = startIndex + indexInPage;
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-brand-bg/60 transition-colors';
+
+        const point = typeof GRADE_POINTS[item.grade] === 'number' ? GRADE_POINTS[item.grade] : (typeof item.point === 'number' ? item.point : 4.0);
+        const totalPoint = (point * (Number(item.sks) || 0)).toFixed(1);
+
+        tr.innerHTML = `
+          <td class="p-4 font-bold text-zinc-400 text-xs">${globalIdx + 1}</td>
+          <td class="p-4 font-bold text-black text-sm">${escapeHTML(item.name)}</td>
+          <td class="p-4 text-center font-extrabold text-sm">${item.sks} SKS</td>
+          <td class="p-4 text-center">
+            <span class="sticker-badge ${getGradeBadgeClass(item.grade)} px-2.5 py-1 rounded-md text-xs font-black shadow-xs">${escapeHTML(item.grade)}</span>
+          </td>
+          <td class="p-4 text-center font-extrabold text-zinc-800 text-sm">${totalPoint}</td>
+          <td class="p-4 text-right space-x-1.5 whitespace-nowrap">
+            <button onclick="openEditHistoryModal('${item.id}')" class="p-2 rounded-xl bg-brand-blue neo-border hover:scale-105 inline-flex transition-transform" title="Edit">
+              <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
+            </button>
+            <button onclick="deleteHistory('${item.id}')" class="p-2 rounded-xl bg-brand-red text-white neo-border hover:scale-105 inline-flex transition-transform" title="Hapus">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      // Render pagination info & buttons
+      if (paginationInfo) {
+        paginationInfo.innerHTML = `Menampilkan <span class="text-black font-black">${startIndex + 1}–${endIndex}</span> dari <span class="text-black font-black">${totalItems}</span> mata kuliah`;
+      }
+
+      if (paginationBtns) {
+        paginationBtns.innerHTML = '';
+
+        // Prev Button
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = `neo-btn px-3 py-1.5 rounded-lg text-xs font-bold ${currentPage <= 1 ? 'opacity-40 cursor-not-allowed bg-zinc-100 text-zinc-400 border-zinc-300' : 'bg-white hover:bg-zinc-100 text-black'}`;
+        prevBtn.innerHTML = `← Sebelumnya`;
+        prevBtn.disabled = currentPage <= 1;
+        prevBtn.onclick = () => changeTranscriptPage(currentPage - 1);
+        paginationBtns.appendChild(prevBtn);
+
+        // Numeric page buttons
+        for (let p = 1; p <= totalPages; p++) {
+          const pageBtn = document.createElement('button');
+          pageBtn.type = 'button';
+          const isCurrent = p === currentPage;
+          pageBtn.className = `neo-btn w-8 h-8 rounded-lg text-xs flex items-center justify-center font-black ${isCurrent ? 'bg-brand-yellow text-black border-2 border-black shadow-neo-xs' : 'bg-white hover:bg-zinc-100 text-zinc-700'}`;
+          pageBtn.innerText = String(p);
+          pageBtn.onclick = () => changeTranscriptPage(p);
+          paginationBtns.appendChild(pageBtn);
+        }
+
+        // Next Button
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = `neo-btn px-3 py-1.5 rounded-lg text-xs font-bold ${currentPage >= totalPages ? 'opacity-40 cursor-not-allowed bg-zinc-100 text-zinc-400 border-zinc-300' : 'bg-white hover:bg-zinc-100 text-black'}`;
+        nextBtn.innerHTML = `Selanjutnya →`;
+        nextBtn.disabled = currentPage >= totalPages;
+        nextBtn.onclick = () => changeTranscriptPage(currentPage + 1);
+        paginationBtns.appendChild(nextBtn);
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderMasterSessions() {
+      const grid = document.getElementById('sessions-grid');
+      const selectDropdown = document.getElementById('course-session-id');
+      const simSelectDropdown = document.getElementById('sim-course-session-id');
+      grid.innerHTML = '';
+      selectDropdown.innerHTML = '<option value="">-- Pilih Sesi Standar --</option>';
+      if (simSelectDropdown) simSelectDropdown.innerHTML = '<option value="">-- Pilih Sesi Standar --</option>';
+
+      appState.sessions.forEach((sess) => {
+        const opt = document.createElement('option');
+        opt.value = sess.id;
+        opt.innerText = `${sess.name} (${sess.start} - ${sess.end})`;
+        selectDropdown.appendChild(opt);
+
+        if (simSelectDropdown) {
+          const optSim = document.createElement('option');
+          optSim.value = sess.id;
+          optSim.innerText = `${sess.name} (${sess.start} - ${sess.end})`;
+          simSelectDropdown.appendChild(optSim);
+        }
+
+        const card = document.createElement('div');
+        card.className = 'neo-card p-5 rounded-2xl bg-white flex flex-col justify-between shadow-neo-sm';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="sticker-badge bg-brand-yellow px-2.5 py-1 rounded-lg text-xs font-black">${escapeHTML(sess.name)}</span>
+              <i data-lucide="clock" class="w-4 h-4 text-zinc-400"></i>
+            </div>
+            <h4 class="font-heading font-black text-xl sm:text-2xl text-black tracking-tight mt-1 mb-1">${escapeHTML(sess.start)} — ${escapeHTML(sess.end)}</h4>
+          </div>
+          <div class="flex items-center justify-end gap-2 mt-5 pt-3 border-t-2 border-dashed border-zinc-200">
+            <button onclick="openEditSessionModal('${sess.id}')" class="neo-btn px-3 py-1.5 bg-white rounded-xl text-xs font-bold flex items-center gap-1.5">
+              <i data-lucide="edit-2" class="w-3.5 h-3.5"></i> Edit
+            </button>
+            <button onclick="deleteSession('${sess.id}')" class="neo-btn px-3 py-1.5 bg-brand-red text-white rounded-xl text-xs font-bold flex items-center gap-1.5">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Hapus
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    /* ==========================================================
+       9. CHART.JS ANALYTICS ENGINE
+       ========================================================== */
+    function initGradeChart() {
+      const ctx = document.getElementById('gradeChart').getContext('2d');
+      gradeChartInstance = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: ['A (4.0)', 'A- (3.7)', 'B+ (3.3)', 'B (3.0)', 'B- (2.7)'],
+          datasets: [{
+            data: [0, 0, 0, 0, 0],
+            backgroundColor: ['#4ADE80', '#38BDF8', '#FDE047', '#FB923C', '#C084FC'],
+            borderColor: '#000000',
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                boxWidth: 12,
+                font: { family: 'Plus Jakarta Sans', weight: 'bold', size: 11 }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function updateGradeChart() {
+      if (!gradeChartInstance) return;
+
+      let countA = 0, countAminus = 0, countBplus = 0, countB = 0, countBminus = 0;
+      appState.history.forEach(h => {
+        const sks = Number(h.sks) || 0;
+        const grade = (h.grade || '').trim();
+        if (grade === 'A') countA += sks;
+        else if (grade === 'A-') countAminus += sks;
+        else if (grade === 'B+') countBplus += sks;
+        else if (grade === 'B') countB += sks;
+        else if (grade === 'B-') countBminus += sks;
+        else if (grade.startsWith('A')) countA += sks;
+        else if (grade.startsWith('B')) countB += sks;
+      });
+
+      gradeChartInstance.data.datasets[0].data = [countA, countAminus, countBplus, countB, countBminus];
+      gradeChartInstance.update();
+    }
+
+    /* ==========================================================
+       10. NAVIGATION & TABS
+       ========================================================== */
+    function switchTab(tabId) {
+      document.getElementById('tab-krs-view').classList.add('hidden');
+      document.getElementById('tab-simulation-view').classList.add('hidden');
+      document.getElementById('tab-transcript-view').classList.add('hidden');
+      document.getElementById('tab-sessions-view').classList.add('hidden');
+
+      const defaultBtnClass = 'neo-btn px-3 py-2 rounded-xl text-xs sm:text-sm bg-white flex items-center gap-1.5 font-bold whitespace-nowrap';
+
+      document.getElementById('nav-krs').className = defaultBtnClass;
+      document.getElementById('nav-simulation').className = defaultBtnClass;
+      document.getElementById('nav-transcript').className = defaultBtnClass;
+      document.getElementById('nav-sessions').className = defaultBtnClass;
+
+      if (tabId === 'krs-view') {
+        document.getElementById('tab-krs-view').classList.remove('hidden');
+        document.getElementById('nav-krs').className = 'neo-btn px-3 py-2 rounded-xl text-xs sm:text-sm bg-brand-yellow flex items-center gap-1.5 font-extrabold whitespace-nowrap shadow-neo';
+      } else if (tabId === 'simulation-view') {
+        document.getElementById('tab-simulation-view').classList.remove('hidden');
+        document.getElementById('nav-simulation').className = 'neo-btn px-3 py-2 rounded-xl text-xs sm:text-sm bg-brand-blue flex items-center gap-1.5 font-extrabold whitespace-nowrap shadow-neo';
+        renderSimulationView();
+      } else if (tabId === 'transcript-view') {
+        document.getElementById('tab-transcript-view').classList.remove('hidden');
+        document.getElementById('nav-transcript').className = 'neo-btn px-3 py-2 rounded-xl text-xs sm:text-sm bg-brand-purple text-white flex items-center gap-1.5 font-extrabold whitespace-nowrap shadow-neo';
+        updateGradeChart();
+      } else if (tabId === 'sessions-view') {
+        document.getElementById('tab-sessions-view').classList.remove('hidden');
+        document.getElementById('nav-sessions').className = 'neo-btn px-3 py-2 rounded-xl text-xs sm:text-sm bg-brand-orange text-black flex items-center gap-1.5 font-extrabold whitespace-nowrap shadow-neo';
+      }
+
+      if (window.gsap) {
+        gsap.from(`#tab-${tabId}`, { opacity: 0, y: 10, duration: 0.2, ease: 'power2.out' });
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function toggleKrsViewMode(mode) {
+      appState.viewMode = mode;
+      const matrixContainer = document.getElementById('krs-matrix-container');
+      const listContainer = document.getElementById('krs-list-container');
+      const btnMatrix = document.getElementById('btn-view-matrix');
+      const btnList = document.getElementById('btn-view-list');
+
+      if (mode === 'matrix') {
+        matrixContainer.classList.remove('hidden');
+        listContainer.classList.add('hidden');
+        btnMatrix.className = 'px-3.5 py-1.5 text-xs font-extrabold rounded-lg bg-brand-yellow neo-border';
+        btnList.className = 'px-3.5 py-1.5 text-xs font-bold rounded-lg hover:bg-zinc-200 transition-colors';
+      } else {
+        matrixContainer.classList.add('hidden');
+        listContainer.classList.remove('hidden');
+        btnList.className = 'px-3.5 py-1.5 text-xs font-extrabold rounded-lg bg-brand-yellow neo-border';
+        btnMatrix.className = 'px-3.5 py-1.5 text-xs font-bold rounded-lg hover:bg-zinc-200 transition-colors';
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function filterDayList(day) {
+      appState.activeDayFilter = day;
+      document.querySelectorAll('.day-filter-btn').forEach(btn => {
+        if (btn.dataset.day === day) {
+          btn.className = 'day-filter-btn neo-btn px-3.5 py-2 rounded-xl text-xs bg-brand-yellow font-extrabold';
+        } else {
+          btn.className = 'day-filter-btn neo-btn px-3.5 py-2 rounded-xl text-xs bg-white font-bold';
+        }
+      });
+      renderCoursesCards();
+    }
+
+    /* ==========================================================
+       11. MODALS & FORMS HANDLERS
+       ========================================================== */
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      if (window.gsap) {
+        gsap.from(modal.querySelector('.neo-card'), { scale: 0.9, y: 15, duration: 0.2, ease: 'back.out(1.7)' });
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Modal Course (KRS Aktif)
+    function openAddCourseModal() {
+      document.getElementById('form-course').reset();
+      document.getElementById('course-id').value = '';
+      document.getElementById('course-sks').value = '3';
+      document.getElementById('modal-course-title').innerText = 'Tambah Mata Kuliah';
+      toggleCustomTimeFields(false);
+      openModal('modal-course');
+    }
+
+    function openEditCourseModal(id) {
+      const course = appState.courses.find(c => c.id === id);
+      if (!course) return;
+
+      document.getElementById('course-id').value = course.id;
+      document.getElementById('course-name').value = course.name;
+      document.getElementById('course-sks').value = course.sks;
+      document.getElementById('course-day').value = course.day;
+      document.getElementById('course-lecturer').value = course.lecturer || '';
+      document.getElementById('toggle-custom-time').checked = course.isCustomTime;
+      document.getElementById('course-session-id').value = course.sessionId || '';
+      document.getElementById('course-start-time').value = course.startTime;
+      document.getElementById('course-end-time').value = course.endTime;
+
+      document.getElementById('modal-course-title').innerText = 'Edit Mata Kuliah';
+      toggleCustomTimeFields(course.isCustomTime);
+      openModal('modal-course');
+    }
+
+    function toggleCustomTimeFields(isCustom) {
+      const sessionWrap = document.getElementById('session-select-wrapper');
+      const customWrap = document.getElementById('custom-time-wrapper');
+      if (isCustom) {
+        sessionWrap.classList.add('hidden');
+        customWrap.classList.remove('hidden');
+        customWrap.classList.add('grid');
+      } else {
+        sessionWrap.classList.remove('hidden');
+        customWrap.classList.add('hidden');
+        customWrap.classList.remove('grid');
+      }
+    }
+
+    function onSessionDropdownChange(sessionId) {
+      if (!sessionId) return;
+      const sess = appState.sessions.find(s => s.id === sessionId);
+      if (sess) {
+        document.getElementById('course-start-time').value = sess.start;
+        document.getElementById('course-end-time').value = sess.end;
+      }
+    }
+
+    function handleCourseSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('course-id').value;
+      const name = document.getElementById('course-name').value.trim();
+      const sksInput = document.getElementById('course-sks').value;
+      const sks = sksInput === '' || isNaN(Number(sksInput)) ? 0 : Math.max(0, Number(sksInput));
+      const day = document.getElementById('course-day').value;
+      const lecturer = document.getElementById('course-lecturer').value.trim();
+      const isCustomTime = document.getElementById('toggle-custom-time').checked;
+      let sessionId = document.getElementById('course-session-id').value;
+      let startTime = document.getElementById('course-start-time').value;
+      let endTime = document.getElementById('course-end-time').value;
+
+      if (!isCustomTime && sessionId) {
+        const sess = appState.sessions.find(s => s.id === sessionId);
+        if (sess) {
+          startTime = sess.start;
+          endTime = sess.end;
+        }
+      }
+
+      if (!startTime || !endTime) {
+        showToast('Waktu kuliah wajib diisi dengan benar!', 'error');
+        return;
+      }
+
+      if (!isValidTimeRange(startTime, endTime)) {
+        showToast('Jam selesai kuliah harus lebih akhir dari jam mulai!', 'error');
+        return;
+      }
+
+      if (id) {
+        const idx = appState.courses.findIndex(c => c.id === id);
+        if (idx !== -1) {
+          appState.courses[idx] = { id, name, sks, day, lecturer, isCustomTime, sessionId: isCustomTime ? '' : sessionId, startTime, endTime };
+          showToast('Mata kuliah berhasil diperbarui!');
+        }
+      } else {
+        const newCourse = {
+          id: 'crs-' + Date.now(),
+          name, sks, day, lecturer, isCustomTime,
+          sessionId: isCustomTime ? '' : sessionId,
+          startTime, endTime
+        };
+        appState.courses.push(newCourse);
+        showToast('Mata kuliah berhasil ditambahkan ke jadwal!');
+      }
+
+      saveToStorage(STORAGE_KEYS.COURSES, appState.courses);
+      closeModal('modal-course');
+      renderAll();
+    }
+
+    function deleteCourse(id) {
+      if (confirm('Hapus mata kuliah ini dari jadwal?')) {
+        appState.courses = appState.courses.filter(c => c.id !== id);
+        saveToStorage(STORAGE_KEYS.COURSES, appState.courses);
+        renderAll();
+        showToast('Mata kuliah dihapus dari jadwal.', 'info');
+      }
+    }
+
+    // Modal Simulation Course
+    function openAddSimulationCourseModal() {
+      document.getElementById('form-sim-course').reset();
+      document.getElementById('sim-course-id').value = '';
+      document.getElementById('sim-course-semester').value = appState.activeSimulationSemester || 1;
+      document.getElementById('sim-course-class').value = 'Kelas A';
+      document.getElementById('sim-course-sks').value = '3';
+      document.getElementById('sim-course-is-active').checked = true;
+      document.getElementById('modal-sim-course-title').innerText = 'Tambah Matkul Simulasi';
+      toggleCustomSimulationTimeFields(false);
+      openModal('modal-sim-course');
+    }
+
+    function openAddSimulationOptionModal(courseId) {
+      const course = appState.simulations.find(c => c.id === courseId);
+      if (!course) return;
+
+      document.getElementById('form-sim-course').reset();
+      document.getElementById('sim-course-id').value = '';
+      document.getElementById('sim-course-semester').value = course.semester || 1;
+      document.getElementById('sim-course-name').value = course.name;
+      document.getElementById('sim-course-sks').value = course.sks;
+      document.getElementById('sim-course-lecturer').value = course.lecturer || '';
+
+      const siblings = appState.simulations.filter(
+        c => Number(c.semester) === Number(course.semester) && c.name.trim().toLowerCase() === course.name.trim().toLowerCase()
+      );
+      const nextLetter = String.fromCharCode(65 + siblings.length);
+      document.getElementById('sim-course-class').value = `Kelas ${nextLetter}`;
+      document.getElementById('sim-course-is-active').checked = false;
+
+      document.getElementById('modal-sim-course-title').innerText = `Tambah Opsi Kelas Baru: ${course.name}`;
+      toggleCustomSimulationTimeFields(false);
+      openModal('modal-sim-course');
+    }
+
+    function openEditSimulationCourseModal(id) {
+      const course = appState.simulations.find(c => c.id === id);
+      if (!course) return;
+
+      document.getElementById('sim-course-id').value = course.id;
+      document.getElementById('sim-course-semester').value = course.semester || 1;
+      document.getElementById('sim-course-name').value = course.name;
+      document.getElementById('sim-course-class').value = course.classCode || 'Kelas A';
+      document.getElementById('sim-course-is-active').checked = course.isActive !== false;
+      document.getElementById('sim-course-sks').value = course.sks;
+      document.getElementById('sim-course-day').value = course.day;
+      document.getElementById('sim-course-lecturer').value = course.lecturer || '';
+      document.getElementById('sim-toggle-custom-time').checked = course.isCustomTime;
+      document.getElementById('sim-course-session-id').value = course.sessionId || '';
+      document.getElementById('sim-course-start-time').value = course.startTime;
+      document.getElementById('sim-course-end-time').value = course.endTime;
+
+      document.getElementById('modal-sim-course-title').innerText = 'Edit Matkul Simulasi';
+      toggleCustomSimulationTimeFields(course.isCustomTime);
+      openModal('modal-sim-course');
+    }
+
+    function toggleCustomSimulationTimeFields(isCustom) {
+      const sessionWrap = document.getElementById('sim-session-select-wrapper');
+      const customWrap = document.getElementById('sim-custom-time-wrapper');
+      if (isCustom) {
+        sessionWrap.classList.add('hidden');
+        customWrap.classList.remove('hidden');
+        customWrap.classList.add('grid');
+      } else {
+        sessionWrap.classList.remove('hidden');
+        customWrap.classList.add('hidden');
+        customWrap.classList.remove('grid');
+      }
+    }
+
+    function onSimulationSessionDropdownChange(sessionId) {
+      if (!sessionId) return;
+      const sess = appState.sessions.find(s => s.id === sessionId);
+      if (sess) {
+        document.getElementById('sim-course-start-time').value = sess.start;
+        document.getElementById('sim-course-end-time').value = sess.end;
+      }
+    }
+
+    function handleSimulationCourseSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('sim-course-id').value;
+      const semester = Number(document.getElementById('sim-course-semester').value) || 1;
+      const name = document.getElementById('sim-course-name').value.trim();
+      const classCode = (document.getElementById('sim-course-class')?.value || 'Kelas A').trim();
+      const isActive = Boolean(document.getElementById('sim-course-is-active')?.checked);
+      const sksInput = document.getElementById('sim-course-sks').value;
+      const sks = sksInput === '' || isNaN(Number(sksInput)) ? 0 : Math.max(0, Number(sksInput));
+      const day = document.getElementById('sim-course-day').value;
+      const lecturer = document.getElementById('sim-course-lecturer').value.trim();
+      const isCustomTime = document.getElementById('sim-toggle-custom-time').checked;
+      let sessionId = document.getElementById('sim-course-session-id').value;
+      let startTime = document.getElementById('sim-course-start-time').value;
+      let endTime = document.getElementById('sim-course-end-time').value;
+
+      if (!isCustomTime && sessionId) {
+        const sess = appState.sessions.find(s => s.id === sessionId);
+        if (sess) {
+          startTime = sess.start;
+          endTime = sess.end;
+        }
+      }
+
+      if (!startTime || !endTime) {
+        showToast('Waktu kuliah simulasi wajib diisi!', 'error');
+        return;
+      }
+
+      if (!isValidTimeRange(startTime, endTime)) {
+        showToast('Jam selesai harus lebih akhir dari jam mulai!', 'error');
+        return;
+      }
+
+      if (isActive) {
+        const nameNorm = name.toLowerCase();
+        appState.simulations.forEach(c => {
+          if (Number(c.semester) === semester && c.name.trim().toLowerCase() === nameNorm && c.id !== id) {
+            c.isActive = false;
+          }
+        });
+      }
+
+      if (id) {
+        const idx = appState.simulations.findIndex(c => c.id === id);
+        if (idx !== -1) {
+          appState.simulations[idx] = { id, semester, name, classCode, isActive, sks, day, lecturer, isCustomTime, sessionId: isCustomTime ? '' : sessionId, startTime, endTime };
+          showToast(`Matkul simulasi Semester ${semester} (${classCode}) diperbarui!`);
+        }
+      } else {
+        const newSim = {
+          id: 'sim-' + Date.now(),
+          semester, name, classCode, isActive, sks, day, lecturer, isCustomTime,
+          sessionId: isCustomTime ? '' : sessionId,
+          startTime, endTime
+        };
+        appState.simulations.push(newSim);
+        showToast(`Matkul ${name} (${classCode}) berhasil ditambahkan ke Semester ${semester}!`);
+      }
+
+      appState.activeSimulationSemester = semester;
+      saveToStorage(STORAGE_KEYS.SIMULATIONS, appState.simulations);
+      closeModal('modal-sim-course');
+      renderAll();
+    }
+
+    // Modal Transkrip History
+    function openAddHistoryModal() {
+      document.getElementById('form-history').reset();
+      document.getElementById('history-id').value = '';
+      document.getElementById('history-sks').value = '3';
+      document.getElementById('modal-history-title').innerText = 'Input Nilai Matkul';
+      openModal('modal-history');
+    }
+
+    function openEditHistoryModal(id) {
+      const item = appState.history.find(h => h.id === id);
+      if (!item) return;
+      document.getElementById('history-id').value = item.id;
+      document.getElementById('history-name').value = item.name;
+      document.getElementById('history-sks').value = item.sks;
+      document.getElementById('history-grade').value = item.grade;
+      document.getElementById('modal-history-title').innerText = 'Edit Nilai Matkul';
+      openModal('modal-history');
+    }
+
+    function handleHistorySubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('history-id').value;
+      const name = document.getElementById('history-name').value.trim();
+      const sksInput = document.getElementById('history-sks').value;
+      const sks = sksInput === '' || isNaN(Number(sksInput)) ? 0 : Math.max(0, Number(sksInput));
+      const grade = document.getElementById('history-grade').value;
+      const point = GRADE_POINTS[grade] ?? 4.0;
+
+      if (!name) {
+        showToast('Nama mata kuliah riwayat wajib diisi!', 'error');
+        return;
+      }
+
+      if (id) {
+        const idx = appState.history.findIndex(h => h.id === id);
+        if (idx !== -1) {
+          appState.history[idx] = { id, name, sks, grade, point };
+          showToast('Data riwayat nilai diperbarui!');
+        }
+      } else {
+        const newHist = { id: 'his-' + Date.now(), name, sks, grade, point };
+        appState.history.push(newHist);
+        showToast('Nilai mata kuliah ditambahkan ke transkrip!');
+      }
+
+      saveToStorage(STORAGE_KEYS.HISTORY, appState.history);
+      closeModal('modal-history');
+      renderAll();
+    }
+
+    function deleteHistory(id) {
+      if (confirm('Hapus mata kuliah ini dari transkrip?')) {
+        appState.history = appState.history.filter(h => h.id !== id);
+        saveToStorage(STORAGE_KEYS.HISTORY, appState.history);
+        renderAll();
+        showToast('Nilai dihapus dari transkrip.', 'info');
+      }
+    }
+
+    // Modal Sessions
+    function openAddSessionModal() {
+      document.getElementById('form-session').reset();
+      document.getElementById('session-id').value = '';
+      document.getElementById('modal-session-title').innerText = 'Tambah Sesi Baru';
+      openModal('modal-session');
+    }
+
+    function openEditSessionModal(id) {
+      const sess = appState.sessions.find(s => s.id === id);
+      if (!sess) return;
+      document.getElementById('session-id').value = sess.id;
+      document.getElementById('session-name').value = sess.name;
+      document.getElementById('session-start').value = sess.start;
+      document.getElementById('session-end').value = sess.end;
+      document.getElementById('modal-session-title').innerText = 'Edit Jam Sesi';
+      openModal('modal-session');
+    }
+
+    function handleSessionSubmit(e) {
+      e.preventDefault();
+      const id = document.getElementById('session-id').value;
+      const name = document.getElementById('session-name').value.trim();
+      const start = document.getElementById('session-start').value;
+      const end = document.getElementById('session-end').value;
+
+      if (!name || !start || !end) {
+        showToast('Semua field sesi wajib diisi!', 'error');
+        return;
+      }
+
+      if (!isValidTimeRange(start, end)) {
+        showToast('Jam selesai sesi harus lebih akhir dari jam mulai!', 'error');
+        return;
+      }
+
+      let syncCount = 0;
+
+      if (id) {
+        const idx = appState.sessions.findIndex(s => s.id === id);
+        if (idx !== -1) {
+          appState.sessions[idx] = { id, name, start, end };
+
+          // Cascade sync to active KRS courses
+          let coursesUpdated = false;
+          appState.courses = appState.courses.map(course => {
+            if (course.sessionId === id && !course.isCustomTime) {
+              syncCount++;
+              coursesUpdated = true;
+              return { ...course, startTime: start, endTime: end };
+            }
+            return course;
+          });
+          if (coursesUpdated) {
+            saveToStorage(STORAGE_KEYS.COURSES, appState.courses);
+          }
+
+          // Cascade sync to all simulation courses across all semesters
+          let simulationsUpdated = false;
+          appState.simulations = appState.simulations.map(sim => {
+            if (sim.sessionId === id && !sim.isCustomTime) {
+              syncCount++;
+              simulationsUpdated = true;
+              return { ...sim, startTime: start, endTime: end };
+            }
+            return sim;
+          });
+          if (simulationsUpdated) {
+            saveToStorage(STORAGE_KEYS.SIMULATIONS, appState.simulations);
+          }
+
+          if (syncCount > 0) {
+            showToast(`Master sesi diperbarui! ${syncCount} jadwal mata kuliah otomatis disinkronkan ke jam baru.`, 'success');
+          } else {
+            showToast('Master sesi berhasil diperbarui!', 'success');
+          }
+        }
+      } else {
+        const newSess = { id: 'sess-' + Date.now(), name, start, end };
+        appState.sessions.push(newSess);
+        showToast('Sesi baru berhasil ditambahkan!', 'success');
+      }
+
+      saveToStorage(STORAGE_KEYS.SESSIONS, appState.sessions);
+      closeModal('modal-session');
+      renderAll();
+    }
+
+
+    function deleteSession(id) {
+      if (confirm('Hapus sesi ini? Jadwal yang menggunakan sesi ini akan otomatis dialihkan ke jam kustom mandiri.')) {
+        appState.sessions = appState.sessions.filter(s => s.id !== id);
+        saveToStorage(STORAGE_KEYS.SESSIONS, appState.sessions);
+
+        let affected = 0;
+        appState.courses = appState.courses.map(course => {
+          if (course.sessionId === id) {
+            affected++;
+            return { ...course, sessionId: '', isCustomTime: true };
+          }
+          return course;
+        });
+
+        appState.simulations = appState.simulations.map(sim => {
+          if (sim.sessionId === id) {
+            return { ...sim, sessionId: '', isCustomTime: true };
+          }
+          return sim;
+        });
+        saveToStorage(STORAGE_KEYS.SIMULATIONS, appState.simulations);
+
+        if (affected > 0) {
+          saveToStorage(STORAGE_KEYS.COURSES, appState.courses);
+          showToast(`Sesi dihapus. ${affected} jadwal dialihkan ke jam kustom.`, 'info');
+        } else {
+          showToast('Sesi dihapus.', 'info');
+        }
+
+        renderAll();
+      }
+    }
+
+    /* ==========================================================
+       12. SEMESTER MIGRATION
+       ========================================================== */
+    function openSemesterMigrationModal() {
+      if (appState.courses.length === 0) {
+        showToast('Tidak ada mata kuliah di jadwal KRS saat ini untuk dipindahkan.', 'info');
+        return;
+      }
+
+      const container = document.getElementById('migration-courses-list');
+      container.innerHTML = '';
+
+      appState.courses.forEach((course, idx) => {
+        const row = document.createElement('div');
+        row.className = 'p-3 bg-brand-bg rounded-xl neo-border flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-neo-sm';
+
+        let optionsHtml = '';
+        Object.keys(GRADE_POINTS).forEach(grade => {
+          const point = GRADE_POINTS[grade].toFixed(2);
+          optionsHtml += `<option value="${grade}">${grade} (Bobot ${point})</option>`;
+        });
+
+        row.innerHTML = `
+          <div class="flex items-center gap-3">
+            <span class="w-7 h-7 rounded-lg bg-black text-white font-extrabold text-xs flex items-center justify-center shrink-0">
+              ${idx + 1}
+            </span>
+            <div>
+              <h4 class="font-bold text-sm text-black leading-snug">${escapeHTML(course.name)}</h4>
+              <p class="text-xs text-zinc-600 font-semibold">${course.sks} SKS • ${escapeHTML(course.day)} (${escapeHTML(course.startTime)}-${escapeHTML(course.endTime)})</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <label class="text-xs font-black uppercase text-zinc-700">Nilai:</label>
+            <select data-course-id="${course.id}" class="migration-grade-select p-2 bg-brand-yellow neo-border rounded-xl font-extrabold text-xs focus:outline-hidden">
+              ${optionsHtml}
+            </select>
+          </div>
+        `;
+
+        container.appendChild(row);
+      });
+
+      openModal('modal-migration');
+    }
+
+    function handleSemesterMigrationSubmit(e) {
+      if (e) e.preventDefault();
+      const gradeSelects = document.querySelectorAll('.migration-grade-select');
+      if (gradeSelects.length === 0) return;
+
+      const clearKrs = document.getElementById('migration-clear-krs').checked;
+      let migratedCount = 0;
+
+      gradeSelects.forEach(sel => {
+        const courseId = sel.dataset.courseId;
+        const grade = sel.value;
+        const point = GRADE_POINTS[grade] ?? 4.0;
+        const course = appState.courses.find(c => c.id === courseId);
+
+        if (course) {
+          migratedCount++;
+          appState.history.push({
+            id: `his-${Date.now()}-${migratedCount}`,
+            name: course.name,
+            sks: course.sks,
+            grade: grade,
+            point: point
+          });
+        }
+      });
+
+      if (clearKrs) {
+        appState.courses = [];
+        saveToStorage(STORAGE_KEYS.COURSES, appState.courses);
+      }
+
+      saveToStorage(STORAGE_KEYS.HISTORY, appState.history);
+      closeModal('modal-migration');
+      renderAll();
+      switchTab('transcript-view');
+      showToast(`🎉 Berhasil memindahkan ${migratedCount} mata kuliah ke transkrip nilai!`, 'success');
+    }
+
+    /* ==========================================================
+       13. DATA PORTABILITY
+       ========================================================== */
+    function exportDataJSON() {
+      const exportObject = {
+        app: 'ScheduleFlow',
+        version: '2.5',
+        timestamp: new Date().toISOString(),
+        data: {
+          sessions: appState.sessions,
+          courses: appState.courses,
+          history: appState.history,
+          simulations: appState.simulations
+        }
+      };
+
+      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(exportObject, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute('href', dataStr);
+      downloadAnchor.setAttribute('download', `ScheduleFlow_Backup_${new Date().toISOString().slice(0,10)}.json`);
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+
+      showToast('File backup JSON berhasil didownload!');
+    }
+
+    function handleImportJSON() {
+      const fileInput = document.getElementById('import-file-input');
+      if (!fileInput.files || fileInput.files.length === 0) {
+        showToast('Pilih file .json cadangan terlebih dahulu!', 'error');
+        return;
+      }
+
+      const file = fileInput.files[0];
+      const reader = new FileReader();
+
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || typeof parsed !== 'object') {
+            throw new Error('Format root JSON tidak valid!');
+          }
+
+          const payload = parsed.data || parsed;
+          if (!payload || typeof payload !== 'object') {
+            throw new Error('Payload data tidak ditemukan dalam file backup!');
+          }
+
+          if (!Array.isArray(payload.courses)) {
+            throw new Error('Data courses harus berbentuk Array!');
+          }
+
+          appState.sessions = Array.isArray(payload.sessions) ? payload.sessions : [...DEFAULT_SESSIONS];
+          appState.courses = payload.courses.map((c, i) => ({
+            id: c.id || `crs-imp-${Date.now()}-${i}`,
+            name: String(c.name || 'Mata Kuliah').trim(),
+            sks: typeof c.sks === 'number' ? c.sks : (Number(c.sks) >= 0 ? Number(c.sks) : 0),
+            day: c.day || 'Senin',
+            lecturer: String(c.lecturer || ''),
+            isCustomTime: Boolean(c.isCustomTime),
+            sessionId: String(c.sessionId || ''),
+            startTime: String(c.startTime || '07:00'),
+            endTime: String(c.endTime || '08:40')
+          }));
+
+          appState.history = Array.isArray(payload.history)
+            ? payload.history.map((h, i) => ({
+                id: h.id || `his-imp-${Date.now()}-${i}`,
+                name: String(h.name || 'Mata Kuliah Terdahulu').trim(),
+                sks: typeof h.sks === 'number' ? h.sks : (Number(h.sks) >= 0 ? Number(h.sks) : 0),
+                grade: String(h.grade || 'A'),
+                point: typeof h.point === 'number' ? h.point : (GRADE_POINTS[h.grade] ?? 4.0)
+              }))
+            : [];
+
+          appState.simulations = Array.isArray(payload.simulations)
+            ? payload.simulations.map((s, i) => ({
+                id: s.id || `sim-imp-${Date.now()}-${i}`,
+                semester: Number(s.semester) || 1,
+                name: String(s.name || 'Mata Kuliah Simulasi').trim(),
+                classCode: String(s.classCode || 'Kelas A').trim(),
+                isActive: s.isActive !== false,
+                sks: typeof s.sks === 'number' ? s.sks : (Number(s.sks) >= 0 ? Number(s.sks) : 0),
+                day: s.day || 'Senin',
+                lecturer: String(s.lecturer || ''),
+                isCustomTime: Boolean(s.isCustomTime),
+                sessionId: String(s.sessionId || ''),
+                startTime: String(s.startTime || '07:00'),
+                endTime: String(s.endTime || '08:40')
+              }))
+            : [];
+
+          saveToStorage(STORAGE_KEYS.SESSIONS, appState.sessions);
+          saveToStorage(STORAGE_KEYS.COURSES, appState.courses);
+          saveToStorage(STORAGE_KEYS.HISTORY, appState.history);
+          saveToStorage(STORAGE_KEYS.SIMULATIONS, appState.simulations);
+
+          closeModal('modal-backup');
+          renderAll();
+          showToast(`Data berhasil dipulihkan: ${appState.courses.length} jadwal, ${appState.simulations.length} simulasi, ${appState.history.length} transkrip!`);
+        } catch (err) {
+          showToast('Gagal memproses file JSON: ' + err.message, 'error');
+        }
+      };
+
+      reader.readAsText(file);
+    }
+
+    /* ==========================================================
+       14. MOCK BACKEND SIMULATION & TOAST FEEDBACK
+       ========================================================== */
+    function mockCloudSync() {
+      showToast('Sinkronisasi Cloud Berhasil Disimulasikan (Local Storage Aktif)', 'info');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      
+      let bgClass = 'bg-brand-green text-black';
+      let iconName = 'check-circle';
+
+      if (type === 'error') {
+        bgClass = 'bg-brand-red text-white';
+        iconName = 'alert-circle';
+      } else if (type === 'info') {
+        bgClass = 'bg-brand-yellow text-black';
+        iconName = 'info';
+      }
+
+      toast.className = `pointer-events-auto neo-card ${bgClass} px-4 py-3 rounded-xl flex items-center gap-3 text-xs font-black shadow-neo`;
+      toast.innerHTML = `
+        <i data-lucide="${iconName}" class="w-4 h-4 shrink-0"></i>
+        <span>${escapeHTML(message)}</span>
+      `;
+
+      container.appendChild(toast);
+      if (window.lucide) lucide.createIcons();
+
+      if (window.gsap) {
+        gsap.from(toast, { x: 50, opacity: 0, duration: 0.2, ease: 'back.out(1.7)' });
+      }
+
+      setTimeout(() => {
+        if (window.gsap) {
+          gsap.to(toast, {
+            x: 50, opacity: 0, duration: 0.2, onComplete: () => toast.remove()
+          });
+        } else {
+          toast.remove();
+        }
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
