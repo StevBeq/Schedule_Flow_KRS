@@ -17,7 +17,7 @@ import {
   openSimulationPrintPreview,
   triggerSimulationPrint,
   setCurrentStudentSemester,
-  togglePastSemestersExpansion
+  scrollSemesterTabs
 } from './modules/krsSimulation.js';
 import { initGradeDistributionChart, updateGradeDistributionChart, getGradeBadgeClass } from './modules/transcript.js';
 import { GRADE_POINTS } from './config/constants.js';
@@ -67,6 +67,76 @@ export function renderAll() {
 }
 
 /**
+ * Update visual indicator on transcript table headers
+ */
+export function updateTranscriptSortHeaders() {
+  const col = appState.transcriptSortColumn || 'none';
+  const order = appState.transcriptSortOrder || 'asc';
+
+  const map = {
+    name: document.getElementById('sort-icon-name'),
+    grade: document.getElementById('sort-icon-grade'),
+    sks: document.getElementById('sort-icon-sks'),
+    point: document.getElementById('sort-icon-point')
+  };
+
+  Object.keys(map).forEach((k) => {
+    const el = map[k];
+    if (!el) return;
+    if (col === k) {
+      if (k === 'name') {
+        el.innerHTML = order === 'asc' ? '▲ A-Z' : '▼ Z-A';
+      } else if (k === 'grade') {
+        el.innerHTML = order === 'desc' ? '▼ A→E' : '▲ E→A';
+      } else {
+        el.innerHTML = order === 'desc' ? '▼' : '▲';
+      }
+      el.className = 'text-[10px] font-black text-black bg-brand-yellow px-1.5 py-0.5 rounded border border-black shadow-neo-xs';
+    } else {
+      el.innerHTML = '⇅';
+      el.className = 'text-xs font-bold text-zinc-400 group-hover:text-black transition-colors';
+    }
+  });
+}
+
+/**
+ * Sort transcript by column
+ * @param {'name'|'grade'|'sks'|'point'|'none'} column
+ */
+export function sortTranscriptTable(column) {
+  if (column === 'none') {
+    appState.transcriptSortColumn = 'none';
+    appState.transcriptSortOrder = 'asc';
+  } else if (appState.transcriptSortColumn === column) {
+    if (appState.transcriptSortOrder === 'asc') {
+      appState.transcriptSortOrder = 'desc';
+    } else {
+      appState.transcriptSortColumn = 'none';
+      appState.transcriptSortOrder = 'asc';
+    }
+  } else {
+    appState.transcriptSortColumn = column;
+    appState.transcriptSortOrder = (column === 'name') ? 'asc' : 'desc';
+  }
+
+  appState.transcriptPage = 1;
+  renderTranscriptTable();
+
+  // Feedback Toast
+  if (appState.transcriptSortColumn === 'name') {
+    showToast(`Urutkan Mata Kuliah: ${appState.transcriptSortOrder === 'asc' ? 'A → Z' : 'Z → A'}`, 'info');
+  } else if (appState.transcriptSortColumn === 'grade') {
+    showToast(`Urutkan Nilai: ${appState.transcriptSortOrder === 'desc' ? 'Tertinggi (A → E)' : 'Terendah (E → A)'}`, 'info');
+  } else if (appState.transcriptSortColumn === 'sks') {
+    showToast(`Urutkan SKS: ${appState.transcriptSortOrder === 'desc' ? 'Terbanyak → Tersedikit' : 'Tersedikit → Terbanyak'}`, 'info');
+  } else if (appState.transcriptSortColumn === 'point') {
+    showToast(`Urutkan Bobot Mutu: ${appState.transcriptSortOrder === 'desc' ? 'Tertinggi → Terendah' : 'Terendah → Tertinggi'}`, 'info');
+  } else {
+    showToast('Urutan transkrip direset ke semula.', 'info');
+  }
+}
+
+/**
  * Pagination Handlers for Transcript Table
  */
 export function changeTranscriptPage(newPage) {
@@ -88,7 +158,7 @@ export function changeTranscriptPageSize(newSize) {
 }
 
 /**
- * Transcript Table Renderer with Dynamic Pagination
+ * Transcript Table Renderer with Dynamic Pagination & Sorting
  */
 export function renderTranscriptTable() {
   const tbody = document.getElementById('transcript-table-body');
@@ -111,6 +181,8 @@ export function renderTranscriptTable() {
     sizeSelect.value = String(appState.transcriptPageSize || 5);
   }
 
+  updateTranscriptSortHeaders();
+
   if (totalItems === 0) {
     if (emptyState) emptyState.classList.remove('hidden');
     if (paginationBar) paginationBar.classList.add('hidden');
@@ -118,6 +190,36 @@ export function renderTranscriptTable() {
   } else {
     if (emptyState) emptyState.classList.add('hidden');
     if (paginationBar) paginationBar.classList.remove('hidden');
+  }
+
+  // Clone and sort history data
+  let sortedList = [...appState.history];
+
+  if (appState.transcriptSortColumn === 'name') {
+    sortedList.sort((a, b) => {
+      const comp = (a.name || '').localeCompare(b.name || '', 'id', { sensitivity: 'base' });
+      return appState.transcriptSortOrder === 'asc' ? comp : -comp;
+    });
+  } else if (appState.transcriptSortColumn === 'grade') {
+    sortedList.sort((a, b) => {
+      const ptA = typeof GRADE_POINTS[a.grade] === 'number' ? GRADE_POINTS[a.grade] : (Number(a.point) || 0);
+      const ptB = typeof GRADE_POINTS[b.grade] === 'number' ? GRADE_POINTS[b.grade] : (Number(b.point) || 0);
+      return appState.transcriptSortOrder === 'desc' ? (ptB - ptA) : (ptA - ptB);
+    });
+  } else if (appState.transcriptSortColumn === 'sks') {
+    sortedList.sort((a, b) => {
+      const sksA = Number(a.sks) || 0;
+      const sksB = Number(b.sks) || 0;
+      return appState.transcriptSortOrder === 'desc' ? (sksB - sksA) : (sksA - sksB);
+    });
+  } else if (appState.transcriptSortColumn === 'point') {
+    sortedList.sort((a, b) => {
+      const ptA = typeof GRADE_POINTS[a.grade] === 'number' ? GRADE_POINTS[a.grade] : (Number(a.point) || 0);
+      const ptB = typeof GRADE_POINTS[b.grade] === 'number' ? GRADE_POINTS[b.grade] : (Number(b.point) || 0);
+      const totA = (Number(a.sks) || 0) * ptA;
+      const totB = (Number(b.sks) || 0) * ptB;
+      return appState.transcriptSortOrder === 'desc' ? (totB - totA) : (totA - totB);
+    });
   }
 
   const pageSize = appState.transcriptPageSize === 'all' ? totalItems : (Number(appState.transcriptPageSize) || 5);
@@ -132,7 +234,7 @@ export function renderTranscriptTable() {
   const currentPage = appState.transcriptPage;
   const startIndex = (currentPage - 1) * pageSize;
   const endIndex = appState.transcriptPageSize === 'all' ? totalItems : Math.min(startIndex + pageSize, totalItems);
-  const pageItems = appState.history.slice(startIndex, endIndex);
+  const pageItems = sortedList.slice(startIndex, endIndex);
 
   pageItems.forEach((item, indexInPage) => {
     const globalIdx = startIndex + indexInPage;
@@ -204,6 +306,7 @@ export function renderTranscriptTable() {
   if (window.lucide && typeof window.lucide.createIcons === 'function') {
     window.lucide.createIcons();
   }
+}
 }
 
 /**
@@ -440,7 +543,7 @@ window.appHandler = {
   toggleSimulationViewMode,
   clearCurrentSemesterCourses,
   setCurrentStudentSemester,
-  togglePastSemestersExpansion,
+  scrollSemesterTabs,
   applySimulationToKrs: () => {
     applySimulationToKrs();
     renderAll();
@@ -457,6 +560,7 @@ window.appHandler = {
   toggleCustomSimulationTimeFields,
   changeTranscriptPage,
   changeTranscriptPageSize,
+  sortTranscriptTable,
   mockCloudSync
 };
 

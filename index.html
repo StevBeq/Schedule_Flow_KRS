@@ -487,16 +487,28 @@
             </select>
           </div>
 
-          <div class="flex items-center gap-2">
-            <button id="btn-toggle-past-semesters" onclick="togglePastSemestersExpansion()" class="text-[11px] font-bold text-zinc-700 hover:text-black bg-zinc-100 hover:bg-zinc-200 px-3 py-1.5 rounded-lg neo-border flex items-center gap-1.5 transition-colors">
-              <i data-lucide="minimize-2" class="w-3.5 h-3.5" id="icon-toggle-past-sem"></i>
-              <span id="label-toggle-past-sem">Minimalkan Semester Lampau</span>
-            </button>
+          <div class="flex items-center gap-1.5 text-xs font-bold text-zinc-500">
+            <i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5 text-zinc-400"></i>
+            <span>Pilih semester untuk melihat jadwal</span>
           </div>
         </div>
 
-        <div id="simulation-semester-tabs" class="flex flex-wrap items-center gap-2">
-          <!-- Populated by JS -->
+        <!-- 1 Single Line Horizontal Container with Prev / Next Navigation -->
+        <div class="relative flex items-center gap-2">
+          <!-- Scroll Left Button -->
+          <button type="button" onclick="scrollSemesterTabs('left')" class="neo-btn p-2 sm:p-2.5 rounded-xl bg-white hover:bg-zinc-100 neo-border shrink-0 flex items-center justify-center shadow-neo-xs hover:scale-105 transition-transform" title="Geser ke kiri">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          </button>
+
+          <!-- Horizontal Scroll Ribbon (1 line only, flex-nowrap) -->
+          <div id="simulation-semester-tabs" class="flex items-center gap-2 overflow-x-auto scroll-smooth no-scrollbar flex-nowrap py-1 flex-1">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Scroll Right Button -->
+          <button type="button" onclick="scrollSemesterTabs('right')" class="neo-btn p-2 sm:p-2.5 rounded-xl bg-brand-yellow hover:bg-yellow-300 neo-border shrink-0 flex items-center justify-center shadow-neo-xs hover:scale-105 transition-transform" title="Geser ke kanan">
+            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+          </button>
         </div>
       </div>
 
@@ -708,13 +720,35 @@
 
         <div class="overflow-x-auto">
           <table class="w-full text-left text-xs sm:text-sm">
-            <thead class="bg-brand-bg border-b-2 border-black font-heading font-black uppercase text-zinc-800 tracking-wider">
+            <thead class="bg-brand-bg border-b-2 border-black font-heading font-black uppercase text-zinc-800 tracking-wider select-none">
               <tr>
-                <th class="p-4">#</th>
-                <th class="p-4">Mata Kuliah</th>
-                <th class="p-4 text-center">SKS</th>
-                <th class="p-4 text-center">Nilai Huruf</th>
-                <th class="p-4 text-center">Bobot Mutu</th>
+                <th onclick="sortTranscriptTable('none')" class="p-4 cursor-pointer hover:bg-zinc-200 transition-colors" title="Klik untuk reset urutan default">
+                  <span>#</span>
+                </th>
+                <th onclick="sortTranscriptTable('name')" class="p-4 cursor-pointer hover:bg-yellow-200 transition-colors group" title="Klik untuk urutkan Nama Mata Kuliah (A-Z / Z-A)">
+                  <div class="flex items-center gap-1.5">
+                    <span>Mata Kuliah</span>
+                    <span id="sort-icon-name" class="text-xs font-bold text-zinc-400 group-hover:text-black">⇅</span>
+                  </div>
+                </th>
+                <th onclick="sortTranscriptTable('sks')" class="p-4 text-center cursor-pointer hover:bg-yellow-200 transition-colors group" title="Klik untuk urutkan berdasarkan SKS">
+                  <div class="flex items-center justify-center gap-1.5">
+                    <span>SKS</span>
+                    <span id="sort-icon-sks" class="text-xs font-bold text-zinc-400 group-hover:text-black">⇅</span>
+                  </div>
+                </th>
+                <th onclick="sortTranscriptTable('grade')" class="p-4 text-center cursor-pointer hover:bg-yellow-200 transition-colors group" title="Klik untuk urutkan Nilai Huruf (A-E / E-A)">
+                  <div class="flex items-center justify-center gap-1.5">
+                    <span>Nilai Huruf</span>
+                    <span id="sort-icon-grade" class="text-xs font-bold text-zinc-400 group-hover:text-black">⇅</span>
+                  </div>
+                </th>
+                <th onclick="sortTranscriptTable('point')" class="p-4 text-center cursor-pointer hover:bg-yellow-200 transition-colors group" title="Klik untuk urutkan Bobot Mutu">
+                  <div class="flex items-center justify-center gap-1.5">
+                    <span>Bobot Mutu</span>
+                    <span id="sort-icon-point" class="text-xs font-bold text-zinc-400 group-hover:text-black">⇅</span>
+                  </div>
+                </th>
                 <th class="p-4 text-right">Aksi</th>
               </tr>
             </thead>
@@ -1246,7 +1280,9 @@
       isPastSemestersExpanded: false,
       simulationViewMode: 'matrix',
       transcriptPage: 1,
-      transcriptPageSize: 5
+      transcriptPageSize: 5,
+      transcriptSortColumn: 'none',
+      transcriptSortOrder: 'asc'
     };
 
     let gradeChartInstance = null;
@@ -1892,10 +1928,12 @@
       showToast(`🎓 Semester saat ini berhasil diatur ke Semester ${parsed}!`, 'success');
     }
 
-    function togglePastSemestersExpansion() {
-      appState.isPastSemestersExpanded = !appState.isPastSemestersExpanded;
-      renderSemesterTabs();
-      if (window.lucide) lucide.createIcons();
+    function scrollSemesterTabs(direction) {
+      const container = document.getElementById('simulation-semester-tabs');
+      if (container) {
+        const scrollAmount = direction === 'left' ? -220 : 220;
+        container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+      }
     }
 
     function renderSemesterTabs() {
@@ -1905,7 +1943,6 @@
 
       const currentStudentSem = Number(appState.currentStudentSemester) || 5;
       const currentSimSem = Number(appState.activeSimulationSemester) || currentStudentSem;
-      const isExpanded = appState.isPastSemestersExpanded || false;
 
       // Sync selector
       const studentSemSelect = document.getElementById('sim-current-student-sem-select');
@@ -1913,139 +1950,55 @@
         studentSemSelect.value = String(currentStudentSem);
       }
 
-      const pastSemesters = AVAILABLE_SEMESTERS.filter(s => s < currentStudentSem);
-      const currentAndFutureSemesters = AVAILABLE_SEMESTERS.filter(s => s >= currentStudentSem);
-
-      // Sync toggle button
-      const toggleBtn = document.getElementById('btn-toggle-past-semesters');
-      const toggleIcon = document.getElementById('icon-toggle-past-sem');
-      const toggleLabel = document.getElementById('label-toggle-past-sem');
-
-      if (toggleBtn) {
-        if (pastSemesters.length === 0) {
-          toggleBtn.classList.add('hidden');
-        } else {
-          toggleBtn.classList.remove('hidden');
-          if (isExpanded) {
-            if (toggleLabel) toggleLabel.innerText = `Minimalkan Sem 1–${pastSemesters.length}`;
-            if (toggleIcon) toggleIcon.setAttribute('data-lucide', 'minimize-2');
-          } else {
-            if (toggleLabel) toggleLabel.innerText = `Buka Sem 1–${pastSemesters.length} (${pastSemesters.length} Lampau)`;
-            if (toggleIcon) toggleIcon.setAttribute('data-lucide', 'maximize-2');
-          }
-        }
-      }
-
-      // 1. Render Past Semesters (Minimized or Expanded)
-      if (pastSemesters.length > 0) {
-        if (!isExpanded) {
-          // Minimized group
-          const pastGroup = document.createElement('div');
-          pastGroup.className = 'flex items-center gap-1.5 p-1.5 bg-zinc-100 rounded-xl border-2 border-dashed border-zinc-300 shrink-0';
-
-          const pastLabel = document.createElement('span');
-          pastLabel.className = 'text-[10px] font-black text-zinc-500 uppercase px-1 flex items-center gap-1';
-          pastLabel.innerHTML = `<i data-lucide="history" class="w-3 h-3 text-zinc-400"></i> <span class="hidden sm:inline">Lampau:</span>`;
-          pastGroup.appendChild(pastLabel);
-
-          pastSemesters.forEach(sem => {
-            const semCourses = appState.simulations.filter(c => Number(c.semester) === sem);
-            const activeCourses = semCourses.filter(c => c.isActive !== false);
-            const totalSks = activeCourses.reduce((acc, c) => acc + (Number(c.sks) || 0), 0);
-            const isActive = (sem === currentSimSem);
-
-            const miniBtn = document.createElement('button');
-            miniBtn.type = 'button';
-            miniBtn.onclick = () => switchSimulationSemester(sem);
-
-            if (isActive) {
-              miniBtn.className = 'neo-btn px-2.5 py-1 rounded-lg text-xs bg-brand-yellow font-black border-2 border-black flex items-center gap-1 shadow-neo-xs';
-              miniBtn.innerHTML = `
-                <span>Sem ${sem}</span>
-                <span class="text-[9px] bg-black text-white px-1 py-0.2 rounded font-black">${totalSks} SKS</span>
-              `;
-              miniBtn.title = `Semester ${sem} (Lampau - ${totalSks} SKS)`;
-            } else {
-              miniBtn.className = 'px-2 py-1 rounded-lg text-xs font-bold bg-white text-zinc-700 hover:text-black hover:bg-zinc-200 border border-zinc-300 hover:border-black flex items-center gap-1 transition-all';
-              miniBtn.innerHTML = `
-                <span class="text-zinc-400 text-[10px]">✓</span>
-                <span>${sem}</span>
-                ${totalSks > 0 ? `<span class="w-1.5 h-1.5 rounded-full bg-brand-blue" title="${totalSks} SKS terdaftar"></span>` : ''}
-              `;
-              miniBtn.title = `Semester ${sem} (Lampau - ${totalSks} SKS) • Klik untuk membuka`;
-            }
-
-            pastGroup.appendChild(miniBtn);
-          });
-
-          container.appendChild(pastGroup);
-
-          const divider = document.createElement('div');
-          divider.className = 'h-7 w-0.5 bg-zinc-300 mx-0.5 hidden sm:block shrink-0';
-          container.appendChild(divider);
-        } else {
-          // Expanded Past Semesters
-          pastSemesters.forEach(sem => {
-            const semCourses = appState.simulations.filter(c => Number(c.semester) === sem);
-            const activeCourses = semCourses.filter(c => c.isActive !== false);
-            const totalSks = activeCourses.reduce((acc, c) => acc + (Number(c.sks) || 0), 0);
-            const isActive = (sem === currentSimSem);
-
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.onclick = () => switchSimulationSemester(sem);
-
-            if (isActive) {
-              btn.className = 'neo-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm bg-brand-yellow font-black whitespace-nowrap shadow-neo flex items-center gap-1.5 border-2 border-black';
-            } else {
-              btn.className = 'neo-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm bg-zinc-50 font-bold whitespace-nowrap flex items-center gap-1.5 border-2 border-zinc-400 hover:border-black hover:bg-zinc-100 text-zinc-700';
-            }
-
-            btn.innerHTML = `
-              <span class="sticker-badge bg-zinc-300 text-zinc-800 text-[8px] px-1 py-0.2 rounded font-black">LAMPAU</span>
-              <span>Sem ${sem}</span>
-              <span class="sticker-badge ${isActive ? 'bg-black text-white' : 'bg-zinc-200 text-zinc-800'} px-2 py-0.5 rounded-md text-[10px]">
-                ${totalSks} SKS
-              </span>
-            `;
-            container.appendChild(btn);
-          });
-
-          const divider = document.createElement('div');
-          divider.className = 'h-7 w-0.5 bg-zinc-300 mx-0.5 hidden sm:block shrink-0';
-          container.appendChild(divider);
-        }
-      }
-
-      // 2. Render Current & Future Semesters
-      currentAndFutureSemesters.forEach(sem => {
+      AVAILABLE_SEMESTERS.forEach(sem => {
         const semCourses = appState.simulations.filter(c => Number(c.semester) === sem);
         const activeCourses = semCourses.filter(c => c.isActive !== false);
         const totalSks = activeCourses.reduce((acc, c) => acc + (Number(c.sks) || 0), 0);
         const isActive = (sem === currentSimSem);
+        const isPast = (sem < currentStudentSem);
         const isCurrentActiveSem = (sem === currentStudentSem);
 
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.onclick = () => switchSimulationSemester(sem);
 
-        if (isActive) {
-          btn.className = 'neo-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm bg-brand-yellow font-black whitespace-nowrap shadow-neo flex items-center gap-2 border-2 border-black';
+        if (isPast) {
+          // Past semester: compact button without "LAMPAU" badge
+          if (isActive) {
+            btn.className = 'neo-btn px-3 py-2 rounded-xl text-xs bg-brand-yellow font-black border-2 border-black flex items-center gap-1.5 shrink-0 shadow-neo-xs whitespace-nowrap';
+            btn.innerHTML = `
+              <span>Sem ${sem}</span>
+              <span class="text-[9px] bg-black text-white px-1.5 py-0.5 rounded font-black">${totalSks} SKS</span>
+            `;
+          } else {
+            btn.className = 'neo-btn px-2.5 py-2 rounded-xl text-xs font-bold bg-zinc-100 text-zinc-700 hover:text-black hover:bg-zinc-200 border-2 border-zinc-400 hover:border-black flex items-center gap-1 shrink-0 transition-all whitespace-nowrap';
+            btn.innerHTML = `
+              <span class="text-[10px] text-zinc-400 font-bold">✓</span>
+              <span>Sem ${sem}</span>
+              ${totalSks > 0 ? `<span class="text-[9px] bg-zinc-200 text-zinc-800 px-1 py-0.2 rounded font-semibold">${totalSks}</span>` : ''}
+            `;
+          }
+          btn.title = `Semester ${sem} (Selesai - ${totalSks} SKS) • Klik untuk membuka`;
         } else {
-          btn.className = 'neo-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm bg-white font-bold whitespace-nowrap flex items-center gap-2 border-2 border-black hover:bg-zinc-100';
+          // Current or Future semester: full pill
+          if (isActive) {
+            btn.className = 'neo-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm bg-brand-yellow font-black whitespace-nowrap shadow-neo flex items-center gap-2 border-2 border-black shrink-0';
+          } else {
+            btn.className = 'neo-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm bg-white font-bold whitespace-nowrap flex items-center gap-2 border-2 border-black hover:bg-zinc-100 shrink-0';
+          }
+
+          let activeBadge = isCurrentActiveSem
+            ? `<span class="sticker-badge bg-black text-brand-yellow px-1.5 py-0.5 rounded-md text-[9px] font-black">⭐ AKTIF</span>`
+            : '';
+
+          btn.innerHTML = `
+            ${activeBadge}
+            <span>Semester ${sem}</span>
+            <span class="sticker-badge ${isActive ? 'bg-black text-white' : 'bg-zinc-200 text-zinc-800'} px-2 py-0.5 rounded-md text-[10px]">
+              ${totalSks} SKS
+            </span>
+          `;
         }
-
-        let activeBadge = isCurrentActiveSem
-          ? `<span class="sticker-badge bg-black text-brand-yellow px-1.5 py-0.5 rounded-md text-[9px] font-black">⭐ AKTIF</span>`
-          : '';
-
-        btn.innerHTML = `
-          ${activeBadge}
-          <span>Semester ${sem}</span>
-          <span class="sticker-badge ${isActive ? 'bg-black text-white' : 'bg-zinc-200 text-zinc-800'} px-2 py-0.5 rounded-md text-[10px]">
-            ${totalSks} SKS
-          </span>
-        `;
 
         container.appendChild(btn);
       });
@@ -2886,6 +2839,68 @@
       renderTranscriptTable();
     }
 
+    function updateTranscriptSortHeaders() {
+      const col = appState.transcriptSortColumn || 'none';
+      const order = appState.transcriptSortOrder || 'asc';
+
+      const map = {
+        name: document.getElementById('sort-icon-name'),
+        grade: document.getElementById('sort-icon-grade'),
+        sks: document.getElementById('sort-icon-sks'),
+        point: document.getElementById('sort-icon-point')
+      };
+
+      Object.keys(map).forEach((k) => {
+        const el = map[k];
+        if (!el) return;
+        if (col === k) {
+          if (k === 'name') {
+            el.innerHTML = order === 'asc' ? '▲ A-Z' : '▼ Z-A';
+          } else if (k === 'grade') {
+            el.innerHTML = order === 'desc' ? '▼ A→E' : '▲ E→A';
+          } else {
+            el.innerHTML = order === 'desc' ? '▼' : '▲';
+          }
+          el.className = 'text-[10px] font-black text-black bg-brand-yellow px-1.5 py-0.5 rounded border border-black shadow-neo-xs';
+        } else {
+          el.innerHTML = '⇅';
+          el.className = 'text-xs font-bold text-zinc-400 group-hover:text-black transition-colors';
+        }
+      });
+    }
+
+    function sortTranscriptTable(column) {
+      if (column === 'none') {
+        appState.transcriptSortColumn = 'none';
+        appState.transcriptSortOrder = 'asc';
+      } else if (appState.transcriptSortColumn === column) {
+        if (appState.transcriptSortOrder === 'asc') {
+          appState.transcriptSortOrder = 'desc';
+        } else {
+          appState.transcriptSortColumn = 'none';
+          appState.transcriptSortOrder = 'asc';
+        }
+      } else {
+        appState.transcriptSortColumn = column;
+        appState.transcriptSortOrder = (column === 'name') ? 'asc' : 'desc';
+      }
+
+      appState.transcriptPage = 1;
+      renderTranscriptTable();
+
+      if (appState.transcriptSortColumn === 'name') {
+        showToast(`Urutkan Mata Kuliah: ${appState.transcriptSortOrder === 'asc' ? 'A → Z' : 'Z → A'}`, 'info');
+      } else if (appState.transcriptSortColumn === 'grade') {
+        showToast(`Urutkan Nilai: ${appState.transcriptSortOrder === 'desc' ? 'Tertinggi (A → E)' : 'Terendah (E → A)'}`, 'info');
+      } else if (appState.transcriptSortColumn === 'sks') {
+        showToast(`Urutkan SKS: ${appState.transcriptSortOrder === 'desc' ? 'Terbanyak → Tersedikit' : 'Tersedikit → Terbanyak'}`, 'info');
+      } else if (appState.transcriptSortColumn === 'point') {
+        showToast(`Urutkan Bobot Mutu: ${appState.transcriptSortOrder === 'desc' ? 'Tertinggi → Terendah' : 'Terendah → Tertinggi'}`, 'info');
+      } else {
+        showToast('Urutan transkrip direset ke semula.', 'info');
+      }
+    }
+
     function renderTranscriptTable() {
       const tbody = document.getElementById('transcript-table-body');
       const emptyState = document.getElementById('transcript-empty-state');
@@ -2907,6 +2922,8 @@
         sizeSelect.value = String(appState.transcriptPageSize || 5);
       }
 
+      updateTranscriptSortHeaders();
+
       if (totalItems === 0) {
         if (emptyState) emptyState.classList.remove('hidden');
         if (paginationBar) paginationBar.classList.add('hidden');
@@ -2914,6 +2931,36 @@
       } else {
         if (emptyState) emptyState.classList.add('hidden');
         if (paginationBar) paginationBar.classList.remove('hidden');
+      }
+
+      // Clone and sort history data
+      let sortedList = [...appState.history];
+
+      if (appState.transcriptSortColumn === 'name') {
+        sortedList.sort((a, b) => {
+          const comp = (a.name || '').localeCompare(b.name || '', 'id', { sensitivity: 'base' });
+          return appState.transcriptSortOrder === 'asc' ? comp : -comp;
+        });
+      } else if (appState.transcriptSortColumn === 'grade') {
+        sortedList.sort((a, b) => {
+          const ptA = typeof GRADE_POINTS[a.grade] === 'number' ? GRADE_POINTS[a.grade] : (Number(a.point) || 0);
+          const ptB = typeof GRADE_POINTS[b.grade] === 'number' ? GRADE_POINTS[b.grade] : (Number(b.point) || 0);
+          return appState.transcriptSortOrder === 'desc' ? (ptB - ptA) : (ptA - ptB);
+        });
+      } else if (appState.transcriptSortColumn === 'sks') {
+        sortedList.sort((a, b) => {
+          const sksA = Number(a.sks) || 0;
+          const sksB = Number(b.sks) || 0;
+          return appState.transcriptSortOrder === 'desc' ? (sksB - sksA) : (sksA - sksB);
+        });
+      } else if (appState.transcriptSortColumn === 'point') {
+        sortedList.sort((a, b) => {
+          const ptA = typeof GRADE_POINTS[a.grade] === 'number' ? GRADE_POINTS[a.grade] : (Number(a.point) || 0);
+          const ptB = typeof GRADE_POINTS[b.grade] === 'number' ? GRADE_POINTS[b.grade] : (Number(b.point) || 0);
+          const totA = (Number(a.sks) || 0) * ptA;
+          const totB = (Number(b.sks) || 0) * ptB;
+          return appState.transcriptSortOrder === 'desc' ? (totB - totA) : (totA - totB);
+        });
       }
 
       const pageSize = appState.transcriptPageSize === 'all' ? totalItems : (Number(appState.transcriptPageSize) || 5);
@@ -2928,7 +2975,7 @@
       const currentPage = appState.transcriptPage;
       const startIndex = (currentPage - 1) * pageSize;
       const endIndex = appState.transcriptPageSize === 'all' ? totalItems : Math.min(startIndex + pageSize, totalItems);
-      const pageItems = appState.history.slice(startIndex, endIndex);
+      const pageItems = sortedList.slice(startIndex, endIndex);
 
       pageItems.forEach((item, indexInPage) => {
         const globalIdx = startIndex + indexInPage;

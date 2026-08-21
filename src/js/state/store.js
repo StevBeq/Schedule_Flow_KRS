@@ -17,7 +17,9 @@ export const appState = {
   isPastSemestersExpanded: false,
   simulationViewMode: 'matrix',
   transcriptPage: 1,
-  transcriptPageSize: 5
+  transcriptPageSize: 5,
+  transcriptSortColumn: 'none', // 'none' | 'name' | 'grade' | 'sks' | 'point'
+  transcriptSortOrder: 'asc' // 'asc' | 'desc'
 };
 
 const subscribers = new Set();
