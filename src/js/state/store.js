@@ -239,6 +239,11 @@ export function loadStorageData() {
       ];
       saveToStorage(STORAGE_KEYS.SIMULATIONS, appState.simulations);
     }
+  } catch (err) {
+    console.warn('Corrupted simulations in localStorage, resetting:', err);
+    appState.simulations = [];
+  }
+
   // 5. Current Student Semester
   try {
     const rawCurrentSem = localStorage.getItem(STORAGE_KEYS.CURRENT_SEMESTER);
@@ -252,4 +257,5 @@ export function loadStorageData() {
     appState.currentStudentSemester = 5;
   }
 }
+
 

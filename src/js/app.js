@@ -307,7 +307,6 @@ export function renderTranscriptTable() {
     window.lucide.createIcons();
   }
 }
-}
 
 /**
  * Master Sessions List & Select Dropdown Renderer
