@@ -15,7 +15,7 @@ export function timeToMinutes(timeStr) {
   const hours = parseInt(parts[0], 10) || 0;
   const minutes = parseInt(parts[1], 10) || 0;
   return hours * 60 + minutes;
-}
+} 
 
 /**
  * Validates that startTime is strictly before endTime.

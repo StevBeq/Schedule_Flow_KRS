@@ -17,7 +17,7 @@ export function animateTabEnter(selector) {
     });
   }
 }
-
+ 
 /**
  * Staggers in course card items.
  * @param {string} selector

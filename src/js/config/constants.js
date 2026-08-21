@@ -22,7 +22,7 @@ export const DAYS_OF_WEEK = [
   'Selasa',
   'Rabu',
   'Kamis',
-  'Jumat'
+  'Jumat' 
 ];
 
 export const AVAILABLE_SEMESTERS = [1, 2, 3, 4, 5, 6, 7, 8];
@@ -43,4 +43,4 @@ export const GRADE_POINTS = {
   'B': 3.0,
   'B-': 2.7
 };
-
+ 

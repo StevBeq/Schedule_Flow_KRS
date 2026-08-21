@@ -52,7 +52,7 @@ export function showToast(message, type = 'success', duration = 3000) {
   if (window.lucide && typeof window.lucide.createIcons === 'function') {
     window.lucide.createIcons();
   }
-
+   
   // GSAP Entrance
   if (window.gsap) {
     window.gsap.from(toast, { x: 50, opacity: 0, duration: 0.2, ease: 'back.out(1.7)' });

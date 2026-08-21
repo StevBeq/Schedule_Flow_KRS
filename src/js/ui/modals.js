@@ -273,7 +273,7 @@ export function openSemesterMigrationModal() {
       const point = GRADE_POINTS[grade].toFixed(2);
       optionsHtml += `<option value="${grade}">${grade} (Bobot ${point})</option>`;
     });
-
+ 
     row.innerHTML = `
       <div class="flex items-center gap-3">
         <span class="w-7 h-7 rounded-lg bg-black text-white font-extrabold text-xs flex items-center justify-center shrink-0">

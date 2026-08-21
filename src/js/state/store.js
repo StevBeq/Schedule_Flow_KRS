@@ -256,6 +256,6 @@ export function loadStorageData() {
   } catch (err) {
     appState.currentStudentSemester = 5;
   }
-}
+} 
 
 

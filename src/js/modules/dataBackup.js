@@ -92,7 +92,7 @@ export function parseAndRestoreJSON(jsonText) {
           point: typeof h.point === 'number' ? h.point : 4.0
         }))
       : [];
-
+ 
     const newSimulations = Array.isArray(payload.simulations)
       ? payload.simulations.map((s, idx) => ({
           id: s.id || `sim-imported-${Date.now()}-${idx}`,

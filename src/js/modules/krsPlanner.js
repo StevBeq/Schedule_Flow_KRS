@@ -117,7 +117,7 @@ export function renderMatrixTimetable() {
           const isClash = clashSet.has(c.id);
           const cardBg = isClash ? 'bg-brand-red text-black' : 'bg-white text-black';
           const borderCls = isClash ? 'border-2 border-black ring-2 ring-red-500' : 'neo-border';
-
+ 
           rowHtml += `
             <div class="${cardBg} ${borderCls} p-3 rounded-xl text-left shadow-neo-sm relative group flex flex-col justify-between">
               ${isClash ? `<span class="sticker-badge bg-black text-brand-yellow text-[10px] px-1.5 py-0.5 rounded absolute -top-2.5 -right-1 rotate-2 animate-pulse">⚠️ BENTROK</span>` : ''}

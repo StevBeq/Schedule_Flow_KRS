@@ -79,7 +79,7 @@ export function getGradeBadgeClass(grade) {
     default:
       return 'bg-zinc-200 text-black border border-black';
   }
-}
+} 
 
 /**
  * Initializes the Chart.js doughnut chart instance.

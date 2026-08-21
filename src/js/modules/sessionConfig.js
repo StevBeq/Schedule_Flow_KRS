@@ -6,7 +6,7 @@
 import { STORAGE_KEYS, DEFAULT_SESSIONS } from '../config/constants.js';
 import { appState, saveToStorage } from '../state/store.js';
 import { isValidTimeRange } from './clashDetector.js';
-
+ 
 /**
  * Creates or updates a master session.
  * Automatically synchronizes startTime and endTime for all courses & simulations using this session.

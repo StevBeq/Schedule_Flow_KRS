@@ -338,7 +338,7 @@ export function renderSimulationMatrix() {
   if (appState.sessions.length === 0) {
     container.innerHTML = `<div class="p-8 text-center text-sm font-bold text-zinc-500 bg-zinc-50 rounded-2xl neo-border">Belum ada master sesi kuliah.</div>`;
     return;
-  }
+  } 
 
   appState.sessions.forEach((sess) => {
     const row = document.createElement('div');
