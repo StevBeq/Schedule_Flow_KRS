@@ -13,7 +13,8 @@ export const STORAGE_KEYS = {
   SESSIONS: 'sched_master_sessions',
   COURSES: 'sched_planned_courses',
   HISTORY: 'sched_history_courses',
-  SIMULATIONS: 'sched_simulation_courses'
+  SIMULATIONS: 'sched_simulation_courses',
+  CURRENT_SEMESTER: 'sched_current_student_semester'
 };
 
 export const DAYS_OF_WEEK = [
@@ -24,7 +25,7 @@ export const DAYS_OF_WEEK = [
   'Jumat'
 ];
 
-export const AVAILABLE_SEMESTERS = [5, 6, 7, 8];
+export const AVAILABLE_SEMESTERS = [1, 2, 3, 4, 5, 6, 7, 8];
 
 export const DEFAULT_SESSIONS = [
   { id: 'sess-1', name: 'Sesi 1', start: '07:00', end: '08:40' },

@@ -157,32 +157,180 @@ export function renderSimulationView() {
 }
 
 /**
- * Renders Semester Switcher Pills (Semester 1 s/d 8)
+ * Changes current student semester (e.g. Sem 5)
+ * @param {number|string} sem
+ */
+export function setCurrentStudentSemester(sem) {
+  const parsed = Math.max(1, Math.min(8, parseInt(sem, 10) || 1));
+  appState.currentStudentSemester = parsed;
+  saveToStorage(STORAGE_KEYS.CURRENT_SEMESTER, parsed);
+
+  // Switch simulation view to current student semester if currently viewing an earlier semester
+  if (appState.activeSimulationSemester < parsed) {
+    appState.activeSimulationSemester = parsed;
+  }
+
+  renderSimulationView();
+  showToast(`🎓 Semester saat ini berhasil diatur ke Semester ${parsed}!`, 'success');
+}
+
+/**
+ * Toggle past semesters expansion (minimized compact vs full pills)
+ */
+export function togglePastSemestersExpansion() {
+  appState.isPastSemestersExpanded = !appState.isPastSemestersExpanded;
+  renderSemesterTabs();
+  if (window.lucide && typeof window.lucide.createIcons === 'function') {
+    window.lucide.createIcons();
+  }
+}
+
+/**
+ * Renders Semester Switcher Pills (Semester 1 s/d 8) with past semester minimization
  */
 export function renderSemesterTabs() {
   const container = document.getElementById('simulation-semester-tabs');
   if (!container) return;
 
   container.innerHTML = '';
-  const currentSem = Number(appState.activeSimulationSemester) || 1;
+  const currentStudentSem = Number(appState.currentStudentSemester) || 5;
+  const currentSimSem = Number(appState.activeSimulationSemester) || currentStudentSem;
+  const isExpanded = appState.isPastSemestersExpanded || false;
 
-  AVAILABLE_SEMESTERS.forEach((sem) => {
+  // Sync the current student semester select dropdown
+  const studentSemSelect = document.getElementById('sim-current-student-sem-select');
+  if (studentSemSelect) {
+    studentSemSelect.value = String(currentStudentSem);
+  }
+
+  const pastSemesters = AVAILABLE_SEMESTERS.filter((s) => s < currentStudentSem);
+  const currentAndFutureSemesters = AVAILABLE_SEMESTERS.filter((s) => s >= currentStudentSem);
+
+  // Sync toggle past semesters button state
+  const toggleBtn = document.getElementById('btn-toggle-past-semesters');
+  const toggleIcon = document.getElementById('icon-toggle-past-sem');
+  const toggleLabel = document.getElementById('label-toggle-past-sem');
+
+  if (toggleBtn) {
+    if (pastSemesters.length === 0) {
+      toggleBtn.classList.add('hidden');
+    } else {
+      toggleBtn.classList.remove('hidden');
+      if (isExpanded) {
+        if (toggleLabel) toggleLabel.innerText = `Minimalkan Sem 1–${pastSemesters.length}`;
+        if (toggleIcon) toggleIcon.setAttribute('data-lucide', 'minimize-2');
+      } else {
+        if (toggleLabel) toggleLabel.innerText = `Buka Sem 1–${pastSemesters.length} (${pastSemesters.length} Lampau)`;
+        if (toggleIcon) toggleIcon.setAttribute('data-lucide', 'maximize-2');
+      }
+    }
+  }
+
+  // 1. Render Past Semesters (Minimized or Expanded)
+  if (pastSemesters.length > 0) {
+    if (!isExpanded) {
+      // Minimized / Compact Group
+      const pastGroup = document.createElement('div');
+      pastGroup.className = 'flex items-center gap-1.5 p-1.5 bg-zinc-100 rounded-xl border-2 border-dashed border-zinc-300 shrink-0';
+
+      const pastLabel = document.createElement('span');
+      pastLabel.className = 'text-[10px] font-black text-zinc-500 uppercase px-1 flex items-center gap-1';
+      pastLabel.innerHTML = `<i data-lucide="history" class="w-3 h-3 text-zinc-400"></i> <span class="hidden sm:inline">Lampau:</span>`;
+      pastGroup.appendChild(pastLabel);
+
+      pastSemesters.forEach((sem) => {
+        const semCourses = appState.simulations.filter((c) => Number(c.semester) === sem);
+        const activeCourses = semCourses.filter((c) => c.isActive !== false);
+        const totalSks = activeCourses.reduce((acc, c) => acc + (Number(c.sks) || 0), 0);
+        const isActive = (sem === currentSimSem);
+
+        const miniBtn = document.createElement('button');
+        miniBtn.type = 'button';
+        miniBtn.onclick = () => switchSimulationSemester(sem);
+
+        if (isActive) {
+          miniBtn.className = 'neo-btn px-2.5 py-1 rounded-lg text-xs bg-brand-yellow font-black border-2 border-black flex items-center gap-1 shadow-neo-xs';
+          miniBtn.innerHTML = `
+            <span>Sem ${sem}</span>
+            <span class="text-[9px] bg-black text-white px-1 py-0.2 rounded font-black">${totalSks} SKS</span>
+          `;
+          miniBtn.title = `Semester ${sem} (Lampau - ${totalSks} SKS)`;
+        } else {
+          miniBtn.className = 'px-2 py-1 rounded-lg text-xs font-bold bg-white text-zinc-700 hover:text-black hover:bg-zinc-200 border border-zinc-300 hover:border-black flex items-center gap-1 transition-all';
+          miniBtn.innerHTML = `
+            <span class="text-zinc-400 text-[10px]">✓</span>
+            <span>${sem}</span>
+            ${totalSks > 0 ? `<span class="w-1.5 h-1.5 rounded-full bg-brand-blue" title="${totalSks} SKS terdaftar"></span>` : ''}
+          `;
+          miniBtn.title = `Semester ${sem} (Lampau - ${totalSks} SKS) • Klik untuk membuka`;
+        }
+
+        pastGroup.appendChild(miniBtn);
+      });
+
+      container.appendChild(pastGroup);
+
+      const divider = document.createElement('div');
+      divider.className = 'h-7 w-0.5 bg-zinc-300 mx-0.5 hidden sm:block shrink-0';
+      container.appendChild(divider);
+    } else {
+      // Expanded Past Semesters
+      pastSemesters.forEach((sem) => {
+        const semCourses = appState.simulations.filter((c) => Number(c.semester) === sem);
+        const activeCourses = semCourses.filter((c) => c.isActive !== false);
+        const totalSks = activeCourses.reduce((acc, c) => acc + (Number(c.sks) || 0), 0);
+        const isActive = (sem === currentSimSem);
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => switchSimulationSemester(sem);
+
+        if (isActive) {
+          btn.className = 'neo-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm bg-brand-yellow font-black whitespace-nowrap shadow-neo flex items-center gap-1.5 border-2 border-black';
+        } else {
+          btn.className = 'neo-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm bg-zinc-50 font-bold whitespace-nowrap flex items-center gap-1.5 border-2 border-zinc-400 hover:border-black hover:bg-zinc-100 text-zinc-700';
+        }
+
+        btn.innerHTML = `
+          <span class="sticker-badge bg-zinc-300 text-zinc-800 text-[8px] px-1 py-0.2 rounded font-black">LAMPAU</span>
+          <span>Sem ${sem}</span>
+          <span class="sticker-badge ${isActive ? 'bg-black text-white' : 'bg-zinc-200 text-zinc-800'} px-2 py-0.5 rounded-md text-[10px]">
+            ${totalSks} SKS
+          </span>
+        `;
+        container.appendChild(btn);
+      });
+
+      const divider = document.createElement('div');
+      divider.className = 'h-7 w-0.5 bg-zinc-300 mx-0.5 hidden sm:block shrink-0';
+      container.appendChild(divider);
+    }
+  }
+
+  // 2. Render Current & Future Semesters
+  currentAndFutureSemesters.forEach((sem) => {
     const semCourses = appState.simulations.filter((c) => Number(c.semester) === sem);
-    // Count SKS only for active options
     const activeCourses = semCourses.filter((c) => c.isActive !== false);
     const totalSks = activeCourses.reduce((acc, c) => acc + (Number(c.sks) || 0), 0);
-    const isActive = sem === currentSem;
+    const isActive = (sem === currentSimSem);
+    const isCurrentActiveSem = (sem === currentStudentSem);
 
     const btn = document.createElement('button');
+    btn.type = 'button';
     btn.onclick = () => switchSimulationSemester(sem);
 
     if (isActive) {
-      btn.className = 'neo-btn px-4 py-2 rounded-xl text-xs sm:text-sm bg-brand-yellow font-black whitespace-nowrap shadow-neo flex items-center gap-2 border-2 border-black';
+      btn.className = 'neo-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm bg-brand-yellow font-black whitespace-nowrap shadow-neo flex items-center gap-2 border-2 border-black';
     } else {
-      btn.className = 'neo-btn px-4 py-2 rounded-xl text-xs sm:text-sm bg-white font-bold whitespace-nowrap flex items-center gap-2 border-2 border-black hover:bg-zinc-100';
+      btn.className = 'neo-btn px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm bg-white font-bold whitespace-nowrap flex items-center gap-2 border-2 border-black hover:bg-zinc-100';
     }
 
+    let activeBadge = isCurrentActiveSem
+      ? `<span class="sticker-badge bg-black text-brand-yellow px-1.5 py-0.5 rounded-md text-[9px] font-black">⭐ AKTIF</span>`
+      : '';
+
     btn.innerHTML = `
+      ${activeBadge}
       <span>Semester ${sem}</span>
       <span class="sticker-badge ${isActive ? 'bg-black text-white' : 'bg-zinc-200 text-zinc-800'} px-2 py-0.5 rounded-md text-[10px]">
         ${totalSks} SKS

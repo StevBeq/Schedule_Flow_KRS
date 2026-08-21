@@ -12,7 +12,9 @@ export const appState = {
   simulations: [],
   activeDayFilter: 'ALL',
   viewMode: 'matrix', // 'matrix' | 'list'
+  currentStudentSemester: 5,
   activeSimulationSemester: 5,
+  isPastSemestersExpanded: false,
   simulationViewMode: 'matrix',
   transcriptPage: 1,
   transcriptPageSize: 5
@@ -235,8 +237,17 @@ export function loadStorageData() {
       ];
       saveToStorage(STORAGE_KEYS.SIMULATIONS, appState.simulations);
     }
+  // 5. Current Student Semester
+  try {
+    const rawCurrentSem = localStorage.getItem(STORAGE_KEYS.CURRENT_SEMESTER);
+    if (rawCurrentSem) {
+      appState.currentStudentSemester = Math.max(1, Math.min(8, parseInt(rawCurrentSem, 10) || 5));
+    } else {
+      appState.currentStudentSemester = 5;
+      saveToStorage(STORAGE_KEYS.CURRENT_SEMESTER, 5);
+    }
   } catch (err) {
-    console.warn('Corrupted simulations in localStorage, resetting:', err);
-    appState.simulations = [];
+    appState.currentStudentSemester = 5;
   }
 }
+

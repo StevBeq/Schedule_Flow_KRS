@@ -15,7 +15,9 @@ import {
   deleteSimulationCourse,
   activateSimulationCourse,
   openSimulationPrintPreview,
-  triggerSimulationPrint
+  triggerSimulationPrint,
+  setCurrentStudentSemester,
+  togglePastSemestersExpansion
 } from './modules/krsSimulation.js';
 import { initGradeDistributionChart, updateGradeDistributionChart, getGradeBadgeClass } from './modules/transcript.js';
 import { GRADE_POINTS } from './config/constants.js';
@@ -437,6 +439,8 @@ window.appHandler = {
   switchSimulationSemester,
   toggleSimulationViewMode,
   clearCurrentSemesterCourses,
+  setCurrentStudentSemester,
+  togglePastSemestersExpansion,
   applySimulationToKrs: () => {
     applySimulationToKrs();
     renderAll();
