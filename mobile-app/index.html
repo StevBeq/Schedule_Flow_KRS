@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#FBF8EF">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>ScheduleFlow Mobile - Perencana KRS Neo-Brutalist</title>
+
+  <!-- Tailwind CSS CDN for mobile utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              yellow: '#FDE047',
+              green: '#4ADE80',
+              blue: '#38BDF8',
+              purple: '#C084FC',
+              orange: '#FB923C',
+              red: '#F87171',
+              surface: '#FFFFFF',
+              bg: '#FBF8EF'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- GSAP Animation Engine -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+  <!-- Mobile Stylesheet -->
+  <link rel="stylesheet" href="./src/css/mobile.css">
+</head>
+
+<body class="selection:bg-brand-yellow selection:text-black">
+
+  <!-- Toast Notification Hub -->
+  <div id="toast-container" class="fixed top-4 left-4 right-4 z-[120] flex flex-col gap-2 pointer-events-none max-w-md mx-auto"></div>
+
+  <!-- ==========================================================
+       0. FULL-SCREEN AUTHENTICATION GATE (E-CLASS UKDW GATEWAY)
+       ========================================================== -->
+  <div id="app-auth-gate-view" class="min-h-screen flex flex-col justify-center px-4 py-8 max-w-md mx-auto">
+    <div class="neo-card p-6 rounded-3xl bg-white border-2 border-black space-y-4 shadow-neo">
+      <div class="text-center space-y-1.5">
+        <div class="w-14 h-14 rounded-2xl bg-brand-yellow neo-border mx-auto flex items-center justify-center font-heading font-black text-xl shadow-neo-sm">
+          SF
+        </div>
+        <h1 class="font-heading font-black text-2xl tracking-tight text-black">SCHEDULEFLOW</h1>
+        <div class="flex items-center justify-center gap-1.5">
+          <span class="sticker-badge bg-brand-blue text-black px-2.5 py-0.5 rounded text-[10px] font-black">
+            PORTAL E-CLASS UKDW
+          </span>
+          <span class="sticker-badge bg-zinc-200 text-zinc-700 px-2 py-0.5 rounded text-[10px] font-bold">
+            2026/2027
+          </span>
+        </div>
+        <p class="text-xs font-bold text-zinc-600 max-w-xs mx-auto pt-1 leading-relaxed">
+          Silakan masuk dengan akun resmi E-CLASS UKDW Anda untuk memuat jadwal kuliah, pengumuman dosen, dan presensi otomatis.
+        </p>
+      </div>
+
+      <!-- Primary Action: In-App WebView Login -->
+      <div class="space-y-2 pt-2 border-t-2 border-black/10">
+        <button 
+          type="button" 
+          onclick="window.openEclassLoginWebView()" 
+          class="neo-btn w-full py-3.5 px-4 rounded-2xl bg-brand-yellow text-sm font-black text-black flex items-center justify-center gap-2 shadow-neo">
+          <i data-lucide="globe" class="w-4 h-4"></i>
+          <span>Masuk via WebView E-Class Resmi</span>
+        </button>
+        <p class="text-[10px] text-center font-extrabold text-zinc-500">
+          ⚡ 100% Lolos Cloudflare &amp; Otomatis Menutup Setelah Login
+        </p>
+      </div>
+
+      <!-- Secondary Divider: Manual Input Fallback -->
+      <div class="relative flex items-center justify-center my-1">
+        <div class="w-full border-t border-black/15"></div>
+        <span class="bg-white px-2 text-[10px] font-black uppercase text-zinc-400 absolute">Atau Masuk Manual</span>
+      </div>
+
+      <form id="form-auth-gate" onsubmit="event.preventDefault(); window.handleGateLogin();" class="space-y-3">
+        <div>
+          <label class="block text-xs font-black uppercase text-zinc-700 mb-1">NIM Mahasiswa UKDW</label>
+          <input 
+            type="text" 
+            id="gate-input-nim" 
+            placeholder="Contoh: 72260806" 
+            maxlength="8" 
+            required 
+            class="neo-input w-full px-3.5 py-2 rounded-xl text-sm font-bold bg-zinc-50 border-2 border-black" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-black uppercase text-zinc-700 mb-1">Password E-Class</label>
+          <div class="relative">
+            <input 
+              type="password" 
+              id="gate-input-password" 
+              placeholder="••••••••" 
+              required 
+              class="neo-input w-full px-3.5 py-2 pr-10 rounded-xl text-sm font-bold bg-zinc-50 border-2 border-black" />
+            <button 
+              type="button" 
+              onclick="window.toggleGatePasswordVisibility()" 
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-black">
+              <i data-lucide="eye" id="gate-pwd-icon" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="gate-error-message" class="hidden p-2.5 rounded-xl bg-rose-50 border-2 border-brand-red text-rose-950 text-xs font-black"></div>
+
+        <button 
+          type="submit" 
+          id="gate-btn-submit"
+          class="neo-btn w-full py-2.5 px-4 rounded-xl bg-brand-green text-xs font-black text-black flex items-center justify-center gap-2 shadow-neo-sm">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          <span>Verifikasi &amp; Simpan Kredensial</span>
+        </button>
+      </form>
+    </div>
+
+    <div class="text-center mt-4">
+      <p class="text-[11px] font-extrabold text-zinc-400">
+        Data Anda diproses lokal di perangkat &amp; 100% aman • ScheduleFlow v2.5
+      </p>
+    </div>
+  </div>
+
+  <!-- ==========================================================
+       AUTHENTICATED APPLICATION WRAPPER
+       ========================================================== -->
+  <div id="app-authenticated-view" class="hidden">
+
+  <!-- STICKY TOP APP HEADER -->
+  <header class="sticky top-0 z-40 bg-[#FBF8EF]/95 backdrop-blur-md px-4 py-2.5 border-b-2 border-black flex items-center justify-between">
+    <div class="flex items-center gap-2 min-w-0">
+      <div class="w-8 h-8 rounded-xl bg-brand-yellow neo-border flex items-center justify-center font-heading font-black text-xs shadow-neo-sm shrink-0">
+        SF
+      </div>
+      <div class="min-w-0">
+        <h1 class="font-heading font-black text-sm tracking-tight leading-none truncate" id="header-user-display">SCHEDULEFLOW</h1>
+        <span class="text-[9px] font-extrabold text-zinc-500 uppercase tracking-wider block" id="header-user-sub">KRS Mobile Planner</span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button 
+        onclick="window.openAnnouncementModal()" 
+        class="neo-btn h-8 px-2.5 rounded-xl bg-brand-orange text-[11px] font-black flex items-center gap-1.5 shadow-neo-sm relative"
+        title="Pengumuman Dosen E-Class">
+        <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+        <span>Pengumuman</span>
+        <span id="header-announcement-badge" class="hidden"></span>
+      </button>
+
+      <button 
+        onclick="window.openAgendaModal()" 
+        class="neo-btn h-8 px-2.5 rounded-xl bg-brand-yellow text-[11px] font-black flex items-center gap-1 shadow-neo-sm"
+        title="Agenda Akademik UKDW">
+        <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+        <span>Agenda</span>
+      </button>
+
+      <button 
+        onclick="window.handleGateLogout()" 
+        class="neo-btn h-8 px-2 rounded-xl bg-zinc-100 text-[11px] font-black flex items-center justify-center text-zinc-700 shadow-neo-sm hover:bg-rose-100 hover:text-brand-red transition-colors"
+        title="Keluar / Logout Akun">
+        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+  <!-- MAIN MOBILE CONTENT CONTAINER -->
+  <main class="w-full max-w-lg mx-auto px-3.5 pt-3.5">
+
+    <!-- ==========================================================
+         TAB 1: JADWAL KRS UTAMA (ACTIVE TIMETABLE)
+         ========================================================== -->
+    <section id="tab-krs-view" class="space-y-3.5">
+      
+      <!-- Top Metrics Banner (Mobile 3-column Grid) -->
+      <div class="grid grid-cols-3 gap-2">
+        <div class="neo-card p-2.5 rounded-xl bg-brand-yellow flex flex-col justify-between min-h-[72px]">
+          <span class="text-[9px] font-black uppercase text-zinc-800">Total SKS</span>
+          <div class="text-xl font-heading font-black text-black leading-none" id="stat-total-sks">0</div>
+          <span class="text-[8px] font-bold text-zinc-600">Maks: 24 SKS</span>
+        </div>
+
+        <div class="neo-card p-2.5 rounded-xl bg-brand-green flex flex-col justify-between min-h-[72px]">
+          <span class="text-[9px] font-black uppercase text-zinc-800">SKS Valid</span>
+          <div class="text-xl font-heading font-black text-black leading-none" id="stat-valid-sks">0</div>
+          <span class="text-[8px] font-bold text-zinc-700">Siap KRS</span>
+        </div>
+
+        <div id="metric-card-clash" class="neo-card p-2.5 rounded-xl bg-zinc-100 flex flex-col justify-between min-h-[72px]">
+          <span class="text-[9px] font-black uppercase">Bentrok</span>
+          <div class="text-xl font-heading font-black leading-none" id="stat-clash-count">0</div>
+          <span class="text-[8px] font-bold"><span id="stat-clash-sks">0</span> SKS bentrok</span>
+        </div>
+      </div>
+
+      <!-- Academic Phase Banner (Countdown to Lecture Week 1) -->
+      <div id="academic-phase-pill" onclick="window.openAgendaModal()" class="neo-card p-2.5 rounded-2xl bg-amber-50 border-2 border-black flex items-center justify-between gap-2 cursor-pointer shadow-neo-sm hover:bg-amber-100 transition-colors">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-brand-yellow neo-border flex items-center justify-center text-sm shrink-0">
+            📅
+          </div>
+          <div class="min-w-0">
+            <span class="text-[11px] font-black text-black block truncate" id="academic-phase-title">Masa Perwalian & Registrasi KRS</span>
+            <span class="text-[9px] font-bold text-zinc-600 block truncate" id="academic-phase-desc">Perkuliahan Minggu ke-1 dimulai 31 Agustus (H-10)</span>
+          </div>
+        </div>
+        <span class="sticker-badge bg-black text-white text-[9px] font-black px-2 py-1 rounded-lg shrink-0 flex items-center gap-1">
+          <span>Agenda</span>
+          <i data-lucide="chevron-right" class="w-3 h-3"></i>
+        </span>
+      </div>
+
+      <!-- Smart Banner: Active Ongoing Class & 1-Click Absen -->
+      <div id="ongoing-course-banner-container" class="hidden"></div>
+
+      <!-- Action Bar & Day Selector -->
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="font-heading font-black text-base text-black">Jadwal Kuliah</h2>
+        <button 
+          onclick="window.openAddCourseModal()" 
+          class="neo-btn px-3 py-1.5 rounded-xl bg-brand-yellow text-xs font-black flex items-center gap-1 shadow-neo-sm">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>Tambah Matkul</span>
+        </button>
+      </div>
+
+      <!-- Horizontal Day Selector Pills -->
+      <div class="overflow-x-auto py-1 -mx-3.5 px-3.5 flex items-center gap-1.5 no-scrollbar" id="day-selector-pills">
+        <!-- Injected by krsPlanner.js -->
+      </div>
+
+      <!-- Vertical Cards List Container -->
+      <div id="krs-cards-list" class="space-y-3 pb-4">
+        <!-- Injected by krsPlanner.js -->
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         TAB 2: PENGUMUMAN DOSEN (E-CLASS FEED)
+         ========================================================== -->
+    <section id="tab-announcements-view" class="space-y-4 hidden">
+      <!-- Injected dynamically by renderAnnouncementsTab() -->
+    </section>
+
+    <!-- ==========================================================
+         TAB 3: PRESENSI & KEHADIRAN (14 SESI PER MATKUL)
+         ========================================================== -->
+    <section id="tab-attendance-view" class="space-y-4 hidden">
+      <!-- Injected dynamically by renderAttendanceTab() -->
+    </section>
+
+    <!-- ==========================================================
+         TAB 4: AKUN & SESI MAHASISWA
+         ========================================================== -->
+    <section id="tab-account-view" class="space-y-4 hidden">
+      <!-- Injected dynamically by renderAccountTab() -->
+    </section>
+
+  </main>
+
+  <!-- ==========================================================
+       BOTTOM NAVIGATION BAR (4 FOCUSED TABS)
+       ========================================================== -->
+  <nav class="bottom-nav-bar">
+    <div class="bottom-nav-container">
+      <button id="nav-btn-krs" onclick="window.switchTab('krs')" class="bottom-nav-item active flex flex-col items-center justify-center gap-1 py-1.5 px-3 rounded-2xl bg-brand-yellow neo-border text-black font-black shadow-neo-sm transform -translate-y-1">
+        <i data-lucide="calendar" class="w-4 h-4"></i>
+        <span>Jadwal</span>
+      </button>
+
+      <button id="nav-btn-announcements" onclick="window.switchTab('announcements')" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 px-3 rounded-xl text-zinc-600 font-bold">
+        <i data-lucide="bell" class="w-4 h-4"></i>
+        <span>Pengumuman</span>
+      </button>
+
+      <button id="nav-btn-attendance" onclick="window.switchTab('attendance')" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 px-3 rounded-xl text-zinc-600 font-bold">
+        <i data-lucide="user-check" class="w-4 h-4"></i>
+        <span>Presensi</span>
+      </button>
+
+      <button id="nav-btn-account" onclick="window.switchTab('account')" class="bottom-nav-item flex flex-col items-center justify-center gap-1 py-1.5 px-3 rounded-xl text-zinc-600 font-bold">
+        <i data-lucide="user" class="w-4 h-4"></i>
+        <span>Akun</span>
+      </button>
+    </div>
+  </nav>
+  </div>
+
+  <!-- ==========================================================
+       BOTTOM SHEET OVERLAY & DRAWERS
+       ========================================================== -->
+  <div id="sheet-overlay" class="sheet-overlay hidden" onclick="window.closeAllBottomSheets()"></div>
+
+  <!-- 1. Bottom Sheet: Form Tambah/Edit Jadwal Matkul -->
+  <div id="sheet-course" class="bottom-sheet hidden">
+    <div class="sheet-content">
+      <div class="sheet-handle-bar"></div>
+      <div class="sheet-body">
+        <div class="flex items-center justify-between mb-3">
+          <h3 id="sheet-course-title" class="font-heading font-black text-base">Tambah Jadwal Kuliah</h3>
+          <button onclick="window.closeBottomSheet()" class="p-1 rounded-lg neo-border bg-zinc-100">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <form id="form-course" class="space-y-3">
+          <input type="hidden" id="course-id">
+
+          <div>
+            <label class="block text-xs font-black mb-1">Nama Mata Kuliah</label>
+            <input type="text" id="course-name" class="neo-input" placeholder="Contoh: Pemrograman Web" required>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-black mb-1">Bobot SKS</label>
+              <input type="number" id="course-sks" class="neo-input" min="0" max="8" value="3" required>
+            </div>
+            <div>
+              <label class="block text-xs font-black mb-1">Hari</label>
+              <select id="course-day" class="neo-select">
+                <option value="Senin">Senin</option>
+                <option value="Selasa">Selasa</option>
+                <option value="Rabu">Rabu</option>
+                <option value="Kamis">Kamis</option>
+                <option value="Jumat">Jumat</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-black mb-1">Dosen Pengampu</label>
+              <input type="text" id="course-lecturer" class="neo-input" placeholder="Nama dosen">
+            </div>
+            <div>
+              <label class="block text-xs font-black mb-1">Ruangan</label>
+              <input type="text" id="course-room" class="neo-input" placeholder="Lab / Gedung">
+            </div>
+          </div>
+
+          <!-- Time Mode Selection -->
+          <div class="pt-2 border-t border-black/10">
+            <div class="flex items-center justify-between mb-2">
+              <label class="text-xs font-black">Mode Waktu</label>
+              <label class="flex items-center gap-1.5 text-xs font-bold cursor-pointer">
+                <input type="checkbox" id="course-custom-toggle" onchange="window.toggleCourseCustomTime(this.checked)" class="w-4 h-4 accent-brand-yellow">
+                <span>Jam Kustom</span>
+              </label>
+            </div>
+
+            <!-- Standard Session Dropdown -->
+            <div id="course-session-section">
+              <select id="course-session" class="neo-select">
+                <!-- Injected -->
+              </select>
+            </div>
+
+            <!-- Custom Time Inputs -->
+            <div id="course-custom-time-section" class="grid grid-cols-2 gap-2 hidden">
+              <div>
+                <label class="block text-[11px] font-bold mb-1">Jam Mulai</label>
+                <input type="time" id="course-start-time" class="neo-input" value="07:00">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold mb-1">Jam Selesai</label>
+                <input type="time" id="course-end-time" class="neo-input" value="08:40">
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3">
+            <button type="submit" class="neo-btn w-full py-3 rounded-xl bg-brand-yellow text-sm font-black shadow-neo">
+              Simpan Jadwal Kuliah
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Bottom Sheet: Form Tambah/Edit Simulasi Matkul & Opsi Paralel -->
+  <div id="sheet-sim-course" class="bottom-sheet hidden">
+    <div class="sheet-content">
+      <div class="sheet-handle-bar"></div>
+      <div class="sheet-body">
+        <div class="flex items-center justify-between mb-3">
+          <h3 id="sheet-sim-course-title" class="font-heading font-black text-base">Tambah Matkul Simulasi</h3>
+          <button onclick="window.closeBottomSheet()" class="p-1 rounded-lg neo-border bg-zinc-100">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <form id="form-sim-course" class="space-y-3">
+          <input type="hidden" id="sim-course-id">
+          <input type="hidden" id="sim-course-sem" value="5">
+
+          <div>
+            <label class="block text-xs font-black mb-1">Nama Mata Kuliah</label>
+            <input type="text" id="sim-course-name" class="neo-input" placeholder="Contoh: Kecerdasan Buatan" required>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-black mb-1">Kode Opsi / Kelas</label>
+              <input type="text" id="sim-course-code" class="neo-input" placeholder="Kelas A / Opsi 1" required>
+            </div>
+            <div>
+              <label class="block text-xs font-black mb-1">Bobot SKS</label>
+              <input type="number" id="sim-course-sks" class="neo-input" min="0" max="8" value="3" required>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-black mb-1">Hari</label>
+              <select id="sim-course-day" class="neo-select">
+                <option value="Senin">Senin</option>
+                <option value="Selasa">Selasa</option>
+                <option value="Rabu">Rabu</option>
+                <option value="Kamis">Kamis</option>
+                <option value="Jumat">Jumat</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-black mb-1">Ruangan</label>
+              <input type="text" id="sim-course-room" class="neo-input" placeholder="Lab / R.401">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-black mb-1">Dosen Pengampu</label>
+            <input type="text" id="sim-course-lecturer" class="neo-input" placeholder="Nama dosen">
+          </div>
+
+          <!-- Time Mode Selection -->
+          <div class="pt-2 border-t border-black/10">
+            <div class="flex items-center justify-between mb-2">
+              <label class="text-xs font-black">Mode Waktu</label>
+              <label class="flex items-center gap-1.5 text-xs font-bold cursor-pointer">
+                <input type="checkbox" id="sim-custom-toggle" onchange="window.toggleSimCustomTime(this.checked)" class="w-4 h-4 accent-brand-yellow">
+                <span>Jam Kustom</span>
+              </label>
+            </div>
+
+            <div id="sim-session-section">
+              <select id="sim-course-session" class="neo-select">
+                <!-- Injected -->
+              </select>
+            </div>
+
+            <div id="sim-custom-time-section" class="grid grid-cols-2 gap-2 hidden">
+              <div>
+                <label class="block text-[11px] font-bold mb-1">Jam Mulai</label>
+                <input type="time" id="sim-start-time" class="neo-input" value="07:00">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold mb-1">Jam Selesai</label>
+                <input type="time" id="sim-end-time" class="neo-input" value="08:40">
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3">
+            <button type="submit" class="neo-btn w-full py-3 rounded-xl bg-brand-yellow text-sm font-black shadow-neo">
+              Simpan Matkul Simulasi
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Bottom Sheet: Form Input/Edit Nilai Transkrip -->
+  <div id="sheet-history" class="bottom-sheet hidden">
+    <div class="sheet-content">
+      <div class="sheet-handle-bar"></div>
+      <div class="sheet-body">
+        <div class="flex items-center justify-between mb-3">
+          <h3 id="sheet-history-title" class="font-heading font-black text-base">Input Nilai Transkrip</h3>
+          <button onclick="window.closeBottomSheet()" class="p-1 rounded-lg neo-border bg-zinc-100">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <form id="form-history" class="space-y-3">
+          <input type="hidden" id="history-id">
+
+          <div>
+            <label class="block text-xs font-black mb-1">Nama Mata Kuliah</label>
+            <input type="text" id="history-name" class="neo-input" placeholder="Contoh: Algoritma & Pemrograman" required>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-black mb-1">Bobot SKS</label>
+              <input type="number" id="history-sks" class="neo-input" min="0" max="8" value="3" required>
+            </div>
+            <div>
+              <label class="block text-xs font-black mb-1">Nilai Huruf</label>
+              <select id="history-grade" class="neo-select">
+                <option value="A">A (4.0)</option>
+                <option value="A-">A- (3.7)</option>
+                <option value="B+">B+ (3.3)</option>
+                <option value="B">B (3.0)</option>
+                <option value="B-">B- (2.7)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pt-3">
+            <button type="submit" class="neo-btn w-full py-3 rounded-xl bg-brand-yellow text-sm font-black shadow-neo">
+              Simpan Nilai Transkrip
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Bottom Sheet: Form Master Slot Sesi -->
+  <div id="sheet-session" class="bottom-sheet hidden">
+    <div class="sheet-content">
+      <div class="sheet-handle-bar"></div>
+      <div class="sheet-body">
+        <div class="flex items-center justify-between mb-3">
+          <h3 id="sheet-session-title" class="font-heading font-black text-base">Atur Slot Sesi</h3>
+          <button onclick="window.closeBottomSheet()" class="p-1 rounded-lg neo-border bg-zinc-100">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <form id="form-session" class="space-y-3">
+          <input type="hidden" id="session-id">
+
+          <div>
+            <label class="block text-xs font-black mb-1">Label Sesi</label>
+            <input type="text" id="session-name" class="neo-input" placeholder="Contoh: Sesi 1, Sesi Malam A" required>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-black mb-1">Jam Mulai</label>
+              <input type="time" id="session-start" class="neo-input" value="07:00" required>
+            </div>
+            <div>
+              <label class="block text-xs font-black mb-1">Jam Selesai</label>
+              <input type="time" id="session-end" class="neo-input" value="08:40" required>
+            </div>
+          </div>
+
+          <div class="pt-3">
+            <button type="submit" class="neo-btn w-full py-3 rounded-xl bg-brand-yellow text-sm font-black shadow-neo">
+              Simpan Slot Sesi
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Bottom Sheet: Attendance Tracker (14/16 Sesi & Syarat UAS) -->
+  <div id="sheet-attendance" class="bottom-sheet hidden">
+    <div class="sheet-content">
+      <div class="sheet-handle-bar"></div>
+      <div class="sheet-body space-y-3.5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="sticker-badge bg-brand-yellow px-2 py-0.5 rounded text-[10px] font-black">TRACKER PRESENSI</span>
+              <span id="sheet-attendance-status-badge" class="sticker-badge bg-brand-green text-black px-2 py-0.5 rounded text-[10px] font-black">
+                🟢 SYARAT UAS AMAN
+              </span>
+            </div>
+            <h3 id="sheet-attendance-course-name" class="font-heading font-black text-base mt-1 text-black">
+              Nama Mata Kuliah
+            </h3>
+            <p id="sheet-attendance-meta" class="text-[11px] text-zinc-500 font-bold mt-0.5">
+              Senin, 07:00 - 08:40 • 3 SKS
+            </p>
+          </div>
+          <button onclick="window.closeBottomSheet()" class="p-1 rounded-lg neo-border bg-zinc-100 shrink-0">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- E-Class Live Status Box -->
+        <div id="sheet-attendance-eclass-box" class="space-y-1.5">
+          <!-- Injected dynamically based on live status -->
+        </div>
+
+        <!-- Academic UAS Metric Box -->
+        <div class="neo-card p-3 rounded-2xl bg-amber-50/70 border-2 border-black flex items-center justify-between gap-3">
+          <div>
+            <span class="text-[9px] font-black uppercase text-zinc-600">Persentase Kehadiran</span>
+            <div class="text-2xl font-heading font-black text-black leading-none mt-0.5" id="sheet-attendance-percentage">100%</div>
+            <span class="text-[10px] font-bold text-zinc-700 mt-1 block" id="sheet-attendance-quota-detail">Sisa jatah bolos: 3x lagi</span>
+          </div>
+
+          <div class="text-right flex flex-col items-end gap-1">
+            <span class="text-[11px] font-black text-black bg-white px-2 py-1 rounded-lg neo-border shadow-neo-xs" id="sheet-attendance-hadir-count">
+              14/14 Sesi Hadir
+            </span>
+            <div class="flex items-center gap-1 mt-1">
+              <span class="text-[10px] font-bold text-zinc-500">Target:</span>
+              <select id="sheet-attendance-total-sessions" onchange="window.setCourseTotalSessions(this.value)" class="text-xs font-black bg-white neo-border rounded px-1.5 py-0.5">
+                <option value="14">14 Pertemuan</option>
+                <option value="16">16 Pertemuan</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real E-Class Verified Records Container -->
+        <div id="sheet-attendance-eclass-history" class="hidden">
+          <!-- Injected dynamically -->
+        </div>
+
+        <!-- Status Legend -->
+        <div class="flex items-center justify-between text-[10px] font-bold text-zinc-600 px-1">
+          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-brand-green border border-black"></span> Hadir (H)</span>
+          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-brand-blue border border-black"></span> Izin (I)</span>
+          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-brand-yellow border border-black"></span> Sakit (S)</span>
+          <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-brand-red border border-black"></span> Alpa (A)</span>
+        </div>
+
+        <!-- Interactive Grid 14/16 Pertemuan -->
+        <div id="attendance-sessions-grid" class="grid grid-cols-4 sm:grid-cols-7 gap-2 max-h-48 overflow-y-auto p-1">
+          <!-- Injected dynamically -->
+        </div>
+
+        <!-- Quick Action Buttons -->
+        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-black/10">
+          <button 
+            type="button" 
+            onclick="window.setAllAttendanceHadir()" 
+            class="neo-btn py-2 px-2.5 rounded-xl bg-brand-green text-[11px] font-black flex items-center justify-center gap-1 text-black shadow-neo-sm">
+            <i data-lucide="check-check" class="w-3.5 h-3.5"></i>
+            <span>Hadirkan Semua</span>
+          </button>
+          <button 
+            type="button" 
+            onclick="window.resetCourseAttendance()" 
+            class="neo-btn py-2 px-2.5 rounded-xl bg-zinc-100 text-[11px] font-bold flex items-center justify-center gap-1 text-zinc-700 shadow-neo-sm">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>Reset Presensi</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Bottom Sheet: Drawer Pengumuman E-Class -->
+  <div id="sheet-announcements" class="bottom-sheet hidden">
+    <div class="sheet-content">
+      <div class="sheet-handle-bar"></div>
+      <div class="sheet-body space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">📢</span>
+            <div>
+              <h3 class="font-heading font-black text-base text-black">Pengumuman Dosen E-Class</h3>
+              <p class="text-[10px] font-bold text-zinc-500">Pemberitahuan resmi perkuliahan & praktikum UKDW</p>
+            </div>
+          </div>
+          <button onclick="window.closeBottomSheet('sheet-announcements')" class="p-1 rounded-lg neo-border bg-zinc-100 shrink-0">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div id="announcements-container" class="space-y-3 max-h-[65vh] overflow-y-auto p-1">
+          <!-- Injected dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Bottom Sheet: UKDW Academic Agenda Calendar -->
+  <div id="sheet-agenda" class="bottom-sheet hidden">
+    <div class="sheet-content">
+      <div class="sheet-handle-bar"></div>
+      <div class="sheet-body space-y-3.5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="sticker-badge bg-brand-yellow px-2 py-0.5 rounded text-[10px] font-black">KALENDER AKADEMIK</span>
+              <span class="sticker-badge bg-brand-green text-black px-2 py-0.5 rounded text-[10px] font-black">UKDW 2026/2027</span>
+            </div>
+            <h3 class="font-heading font-black text-base mt-1 text-black">
+              Agenda Akademik Kampus
+            </h3>
+            <p class="text-[11px] text-zinc-500 font-bold mt-0.5">
+              Semester Gasal 2026/2027 • Universitas Kristen Duta Wacana
+            </p>
+          </div>
+          <button onclick="window.closeBottomSheet()" class="p-1 rounded-lg neo-border bg-zinc-100 shrink-0">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Academic Phase Status Box -->
+        <div class="neo-card p-3 rounded-2xl bg-amber-100 border-2 border-black flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[9px] font-black uppercase text-zinc-700">Fase Akademik Saat Ini</span>
+            <h4 class="font-heading font-black text-sm text-black" id="agenda-modal-current-phase">Masa Perwalian Mahasiswa</h4>
+            <p class="text-[10px] font-bold text-zinc-600 mt-0.5" id="agenda-modal-current-desc">Perkuliahan Minggu ke-1 dimulai 31 Agustus 2026</p>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-brand-yellow neo-border flex items-center justify-center text-lg shrink-0">
+            ⏳
+          </div>
+        </div>
+
+        <!-- Agenda List Container -->
+        <div id="agenda-items-container" class="space-y-2 max-h-60 overflow-y-auto p-1">
+          <!-- Injected dynamically -->
+        </div>
+
+        <button 
+          type="button" 
+          onclick="window.closeBottomSheet()" 
+          class="neo-btn w-full py-2.5 rounded-xl bg-zinc-200 text-xs font-black text-black">
+          Tutup Agenda
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Bottom Sheet: Custom Neo-Brutalist Confirmation Dialog -->
+  <div id="sheet-confirm" class="bottom-sheet hidden">
+    <div class="sheet-content">
+      <div class="sheet-handle-bar"></div>
+      <div class="sheet-body space-y-3">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-brand-yellow neo-border flex items-center justify-center text-xl shrink-0">
+            ⚠️
+          </div>
+          <div class="flex-grow">
+            <h3 id="confirm-modal-title" class="font-heading font-black text-base text-black">Konfirmasi Tindakan</h3>
+            <p id="confirm-modal-desc" class="text-xs text-zinc-600 font-medium mt-1 leading-relaxed">
+              Apakah Anda yakin ingin melanjutkan tindakan ini?
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-black/10">
+          <button 
+            type="button" 
+            onclick="window.closeBottomSheet('sheet-confirm')" 
+            class="neo-btn py-2.5 px-3 rounded-xl bg-zinc-200 text-xs font-black text-black">
+            Batal
+          </button>
+          <button 
+            type="button" 
+            id="confirm-modal-action-btn" 
+            class="neo-btn py-2.5 px-3 rounded-xl bg-brand-red text-xs font-black text-white shadow-neo">
+            Ya, Lanjutkan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================
+       MODAL: IN-APP WEBVIEW LOGIN E-CLASS UKDW
+       ========================================================== -->
+  <div id="modal-eclass-webview" class="fixed inset-0 z-[150] bg-black/80 backdrop-blur-sm flex flex-col items-center justify-center p-3 hidden">
+    <div class="w-full max-w-lg h-[90vh] bg-[#FBF8EF] rounded-3xl neo-border flex flex-col overflow-hidden shadow-neo-lg">
+      <!-- Modal Header Bar -->
+      <div class="px-4 py-3 bg-white border-b-2 border-black flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 rounded-xl bg-brand-yellow neo-border flex items-center justify-center font-black text-sm">
+            🌐
+          </div>
+          <div class="min-w-0">
+            <h3 class="font-heading font-black text-xs text-black truncate">Portal Login Resmi E-CLASS UKDW</h3>
+            <span class="text-[10px] font-bold text-zinc-500 block truncate">https://eclass.ukdw.ac.id</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <a 
+            href="https://eclass.ukdw.ac.id" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="p-1.5 rounded-xl neo-border bg-zinc-100 text-zinc-700 hover:bg-zinc-200 text-[10px] font-black flex items-center gap-1"
+            title="Buka di Browser Luar">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+          <button 
+            type="button" 
+            onclick="window.closeEclassLoginWebView()" 
+            class="p-1.5 rounded-xl neo-border bg-rose-100 text-brand-red hover:bg-rose-200"
+            title="Tutup WebView">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Iframe / WebView Area -->
+      <div class="flex-1 w-full bg-white relative">
+        <iframe 
+          id="eclass-webview-frame" 
+          src="https://eclass.ukdw.ac.id" 
+          class="w-full h-full border-none"
+          title="E-Class UKDW Login">
+        </iframe>
+      </div>
+
+      <!-- Helper Bottom Actions -->
+      <div class="p-3 bg-white border-t-2 border-black flex items-center justify-between gap-2">
+        <button 
+          type="button" 
+          onclick="window.syncKrsFromRealEclass(true); window.closeEclassLoginWebView();" 
+          class="neo-btn flex-1 py-2.5 px-3 rounded-xl bg-brand-green text-xs font-black text-black flex items-center justify-center gap-1.5 shadow-neo-sm">
+          <i data-lucide="check" class="w-3.5 h-3.5"></i>
+          <span>Sudah Login di WebView? Sinkronkan Data</span>
+        </button>
+        <button 
+          type="button" 
+          onclick="window.closeEclassLoginWebView()" 
+          class="neo-btn py-2.5 px-3 rounded-xl bg-zinc-100 text-xs font-bold text-zinc-600 shadow-neo-sm">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Bootstrap JS -->
+  <script type="module" src="./src/js/app.js"></script>
+</body>
+</html>

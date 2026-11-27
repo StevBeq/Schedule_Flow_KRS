@@ -125,6 +125,7 @@ export function renderMatrixTimetable() {
                 <div class="font-extrabold text-xs leading-snug line-clamp-2">${escapeHTML(c.name)}</div>
                 <div class="text-[11px] font-bold text-zinc-700 mt-1">${c.sks} SKS • ${escapeHTML(c.startTime)}-${escapeHTML(c.endTime)}</div>
                 <div class="text-[10px] text-zinc-600 font-medium truncate mt-0.5">${escapeHTML(c.lecturer || 'Dosen -')}</div>
+                ${c.room ? `<div class="text-[10px] text-zinc-800 font-bold truncate mt-0.5 flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3 text-zinc-600 shrink-0"></i><span>${escapeHTML(c.room)}</span></div>` : ''}
               </div>
               
               <div class="mt-2.5 pt-1.5 border-t border-black/20 flex items-center justify-end gap-1.5">
@@ -204,6 +205,10 @@ export function renderCoursesCards() {
           <div class="flex items-center gap-2">
             <i data-lucide="user" class="w-4 h-4 text-zinc-500 shrink-0"></i>
             <span class="truncate">${escapeHTML(course.lecturer || 'Dosen Pengampu Belum Diatur')}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="map-pin" class="w-4 h-4 text-zinc-500 shrink-0"></i>
+            <span class="truncate">${escapeHTML(course.room || 'Ruangan Belum Diatur')}</span>
           </div>
         </div>
       </div>

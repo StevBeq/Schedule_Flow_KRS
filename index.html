@@ -138,21 +138,25 @@
        PRINT / PDF EXPORT STYLING (LANDSCAPE A4 LAYOUT)
        ========================================================== */
     @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
       body {
         background-color: #FFFFFF !important;
         background-image: none !important;
         color: #000000 !important;
         padding: 0 !important;
         margin: 0 !important;
-        -webkit-print-color-adjust: exact !important;
-        print-color-adjust: exact !important;
       }
 
-      header, footer, #toast-container, .no-print, nav, #metric-banner, #tab-krs-view, #tab-simulation-view, #tab-transcript-view, #tab-sessions-view {
+      header, footer, #toast-container, .no-print, nav, #metric-banner, #tab-krs-view, #tab-simulation-view, #tab-transcript-view, #tab-sessions-view,
+      #modal-course, #modal-sim-course, #modal-history, #modal-session, #modal-backup, #modal-migration {
         display: none !important;
       }
 
-      #modal-sim-print {
+      #modal-sim-print:not(.hidden) {
         position: static !important;
         background: transparent !important;
         padding: 0 !important;
@@ -182,6 +186,8 @@
         padding: 0 !important;
         display: block !important;
         width: 100% !important;
+        border: none !important;
+        border-radius: 0 !important;
       }
 
       main {
@@ -204,6 +210,15 @@
         display: table-header-group;
       }
 
+      td, th {
+        overflow-wrap: anywhere;
+        break-inside: avoid;
+      }
+
+      h2, h4 {
+        break-after: avoid;
+      }
+
       .page-break-before-print {
         page-break-before: always !important;
         break-before: page !important;
@@ -216,7 +231,7 @@
 
       @page {
         size: A4 landscape;
-        margin: 8mm 10mm;
+        margin: 12mm 10mm 14mm 10mm;
       }
     }
   </style>
@@ -227,7 +242,7 @@
 <body class="min-h-screen font-sans flex flex-col justify-between selection:bg-brand-yellow selection:text-black">
 
   <!-- Toast Notification Hub -->
-  <div id="toast-container" class="fixed bottom-6 right-6 z-[120] flex flex-col gap-3 pointer-events-none"></div>
+  <div id="toast-container" aria-live="polite" role="status" class="fixed bottom-6 right-6 z-[120] flex flex-col gap-3 pointer-events-none"></div>
 
   <!-- FLOATING NAVIGATION PILL -->
   <header class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-full max-w-5xl px-4">
@@ -279,7 +294,7 @@
       <section id="metric-banner" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         <div class="neo-card p-5 rounded-2xl bg-brand-yellow relative overflow-hidden flex flex-col justify-between min-h-[125px]">
           <div class="flex items-center justify-between">
-            <span class="sticker-badge bg-black text-white px-2.5 py-0.5 rounded-md">RENCANA</span>
+            <span class="sticker-badge bg-black text-white px-2.5 py-0.5 rounded-lg">RENCANA</span>
             <i data-lucide="calendar-check" class="w-5 h-5 text-black/40"></i>
           </div>
           <div class="mt-2">
@@ -293,7 +308,7 @@
 
         <div class="neo-card p-5 rounded-2xl bg-brand-green relative overflow-hidden flex flex-col justify-between min-h-[125px]">
           <div class="flex items-center justify-between">
-            <span class="sticker-badge bg-white text-black px-2.5 py-0.5 rounded-md">STATUS JADWAL</span>
+            <span class="sticker-badge bg-white text-black px-2.5 py-0.5 rounded-lg">STATUS JADWAL</span>
             <i data-lucide="check-circle" class="w-5 h-5 text-black/40"></i>
           </div>
           <div class="mt-2">
@@ -307,7 +322,7 @@
 
         <div id="metric-conflict-card" class="neo-card p-5 rounded-2xl bg-brand-red relative overflow-hidden flex flex-col justify-between min-h-[125px] transition-all">
           <div class="flex items-center justify-between">
-            <span class="sticker-badge bg-black text-white px-2.5 py-0.5 rounded-md">PERINGATAN</span>
+            <span class="sticker-badge bg-black text-white px-2.5 py-0.5 rounded-lg">PERINGATAN</span>
             <i data-lucide="alert-triangle" class="w-5 h-5 text-black/40"></i>
           </div>
           <div class="mt-2">
@@ -321,7 +336,7 @@
 
         <div class="neo-card p-5 rounded-2xl bg-brand-purple relative overflow-hidden flex flex-col justify-between min-h-[125px]">
           <div class="flex items-center justify-between">
-            <span class="sticker-badge bg-white text-black px-2.5 py-0.5 rounded-md">AKADEMIK</span>
+            <span class="sticker-badge bg-white text-black px-2.5 py-0.5 rounded-lg">AKADEMIK</span>
             <i data-lucide="graduation-cap" class="w-5 h-5 text-black/40"></i>
           </div>
           <div class="mt-2">
@@ -364,7 +379,7 @@
           </button>
 
           <!-- Selesaikan Semester & Pindahkan ke Transkrip -->
-          <button onclick="openSemesterMigrationModal()" class="neo-btn px-4 py-2.5 bg-brand-purple text-white rounded-xl flex items-center gap-2 text-xs sm:text-sm font-black hover:scale-105 shadow-neo-sm" title="Pindahkan seluruh jadwal saat ini menjadi riwayat nilai transkrip">
+          <button onclick="openSemesterMigrationModal()" class="neo-btn px-4 py-2.5 bg-brand-purple text-black rounded-xl flex items-center gap-2 text-xs sm:text-sm font-black hover:scale-105 shadow-neo-sm" title="Pindahkan seluruh jadwal saat ini menjadi riwayat nilai transkrip">
             <i data-lucide="graduation-cap" class="w-4 h-4"></i>
             <span>Selesaikan Semester</span>
           </button>
@@ -395,7 +410,7 @@
             <div class="h-10 flex items-center justify-center bg-brand-green neo-border rounded-xl shadow-neo-sm">RABU</div>
             <div class="h-10 flex items-center justify-center bg-brand-purple text-black neo-border rounded-xl shadow-neo-sm">KAMIS</div>
             <div class="h-10 flex items-center justify-center bg-brand-orange neo-border rounded-xl shadow-neo-sm">JUMAT</div>
-            <div class="h-10 flex items-center justify-center bg-brand-red text-white neo-border rounded-xl shadow-neo-sm">SABTU</div>
+            <div class="h-10 flex items-center justify-center bg-brand-red text-black neo-border rounded-xl shadow-neo-sm">SABTU</div>
           </div>
 
           <div id="timetable-matrix-body" class="divide-y-2 divide-dashed divide-zinc-200 mt-3"></div>
@@ -414,7 +429,7 @@
           <button onclick="filterDayList('Sabtu')" class="day-filter-btn neo-btn px-3.5 py-2 rounded-xl text-xs bg-white font-bold" data-day="Sabtu">Sabtu</button>
         </div>
 
-        <div id="courses-card-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        <div id="courses-card-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
 
         <div id="courses-empty-state" class="hidden neo-card p-12 text-center rounded-2xl bg-white shadow-neo">
           <div class="w-16 h-16 bg-brand-yellow rounded-2xl neo-border mx-auto flex items-center justify-center mb-4 rotate-[-4deg] shadow-neo-sm">
@@ -441,7 +456,7 @@
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <span class="sticker-badge bg-brand-blue px-2 py-0.5 rounded-md text-[10px]">MULTI-SEMESTER & KELAS PARALEL</span>
+              <span class="sticker-badge bg-brand-blue px-2 py-0.5 rounded-lg text-[10px]">MULTI-SEMESTER & KELAS PARALEL</span>
               <h2 class="text-lg sm:text-xl font-heading font-black tracking-tight">Simulasi Pengambilan KRS</h2>
             </div>
             <p class="text-xs sm:text-sm text-zinc-600 font-semibold mt-0.5">Rancang skenario rencana mata kuliah & pilihan kelas paralel (Kelas A/B) per semester secara terpisah.</p>
@@ -475,7 +490,7 @@
               <i data-lucide="graduation-cap" class="w-4 h-4 text-black"></i>
               <span>Semester Saat Ini:</span>
             </span>
-            <select id="sim-current-student-sem-select" onchange="setCurrentStudentSemester(this.value)" class="p-1.5 px-3 bg-brand-yellow neo-border rounded-xl font-black text-xs cursor-pointer focus:outline-hidden hover:scale-105 transition-transform">
+            <select id="sim-current-student-sem-select" onchange="setCurrentStudentSemester(this.value)" class="p-1.5 px-3 bg-brand-yellow neo-border rounded-xl font-black text-xs cursor-pointer focus:outline-none hover:scale-105 transition-transform">
               <option value="1">Semester 1</option>
               <option value="2">Semester 2</option>
               <option value="3">Semester 3</option>
@@ -496,7 +511,7 @@
         <!-- 1 Single Line Horizontal Container with Prev / Next Navigation -->
         <div class="relative flex items-center gap-2">
           <!-- Scroll Left Button -->
-          <button type="button" onclick="scrollSemesterTabs('left')" class="neo-btn p-2 sm:p-2.5 rounded-xl bg-white hover:bg-zinc-100 neo-border shrink-0 flex items-center justify-center shadow-neo-xs hover:scale-105 transition-transform" title="Geser ke kiri">
+          <button type="button" onclick="scrollSemesterTabs('left')" class="neo-btn p-2 sm:p-2.5 rounded-xl bg-white hover:bg-zinc-100 neo-border shrink-0 flex items-center justify-center shadow-neo-sm hover:scale-105 transition-transform" title="Geser ke kiri">
             <i data-lucide="chevron-left" class="w-4 h-4"></i>
           </button>
 
@@ -506,7 +521,7 @@
           </div>
 
           <!-- Scroll Right Button -->
-          <button type="button" onclick="scrollSemesterTabs('right')" class="neo-btn p-2 sm:p-2.5 rounded-xl bg-brand-yellow hover:bg-yellow-300 neo-border shrink-0 flex items-center justify-center shadow-neo-xs hover:scale-105 transition-transform" title="Geser ke kanan">
+          <button type="button" onclick="scrollSemesterTabs('right')" class="neo-btn p-2 sm:p-2.5 rounded-xl bg-brand-yellow hover:bg-brand-yellow neo-border shrink-0 flex items-center justify-center shadow-neo-sm hover:scale-105 transition-transform" title="Geser ke kanan">
             <i data-lucide="chevron-right" class="w-4 h-4"></i>
           </button>
         </div>
@@ -515,48 +530,48 @@
       <!-- ACTIVE SEMESTER METRICS & CONTROLS RIBBON -->
       <div id="simulation-content-panel" class="space-y-6">
         
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="neo-card p-4 rounded-2xl bg-brand-yellow flex flex-col justify-between shadow-neo-sm">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          <div class="neo-card p-5 rounded-2xl min-h-[125px] bg-brand-yellow flex flex-col justify-between">
             <div class="flex items-center justify-between">
-              <span class="sticker-badge bg-black text-white px-2.5 py-0.5 rounded-md text-[10px]" id="sim-active-semester-label">Semester 5</span>
+              <span class="sticker-badge bg-black text-white px-2.5 py-0.5 rounded-lg text-[10px]" id="sim-active-semester-label">Semester 5</span>
               <i data-lucide="book-open" class="w-4 h-4 text-black/50"></i>
             </div>
             <div class="mt-2">
-              <div class="text-2xl sm:text-3xl font-heading font-black" id="sim-stat-total-sks">0</div>
-              <div class="text-[11px] font-extrabold uppercase text-zinc-900 mt-0.5">Total SKS Pilihan Utama</div>
+              <div class="text-3xl sm:text-4xl font-heading font-black tracking-tight" id="sim-stat-total-sks">0</div>
+              <div class="text-xs font-extrabold uppercase text-zinc-900 mt-1">Total SKS Pilihan Utama</div>
             </div>
           </div>
 
-          <div class="neo-card p-4 rounded-2xl bg-brand-green flex flex-col justify-between shadow-neo-sm">
+          <div class="neo-card p-5 rounded-2xl min-h-[125px] bg-brand-green flex flex-col justify-between">
             <div class="flex items-center justify-between">
-              <span class="sticker-badge bg-white text-black px-2.5 py-0.5 rounded-md text-[10px]">VALID</span>
+              <span class="sticker-badge bg-white text-black px-2.5 py-0.5 rounded-lg text-[10px]">VALID</span>
               <i data-lucide="check" class="w-4 h-4 text-black/50"></i>
             </div>
             <div class="mt-2">
-              <div class="text-2xl sm:text-3xl font-heading font-black" id="sim-stat-valid-sks">0</div>
-              <div class="text-[11px] font-extrabold uppercase text-zinc-900 mt-0.5">SKS Jadwal Bebas Bentrok</div>
+              <div class="text-3xl sm:text-4xl font-heading font-black tracking-tight" id="sim-stat-valid-sks">0</div>
+              <div class="text-xs font-extrabold uppercase text-zinc-900 mt-1">SKS Jadwal Bebas Bentrok</div>
             </div>
           </div>
 
-          <div class="neo-card p-4 rounded-2xl bg-brand-red flex flex-col justify-between shadow-neo-sm">
+          <div class="neo-card p-5 rounded-2xl min-h-[125px] bg-brand-red flex flex-col justify-between">
             <div class="flex items-center justify-between">
-              <span class="sticker-badge bg-black text-white px-2.5 py-0.5 rounded-md text-[10px]">BENTROK</span>
+              <span class="sticker-badge bg-black text-white px-2.5 py-0.5 rounded-lg text-[10px]">BENTROK</span>
               <i data-lucide="alert-circle" class="w-4 h-4 text-black/50"></i>
             </div>
             <div class="mt-2">
-              <div class="text-2xl sm:text-3xl font-heading font-black" id="sim-stat-conflict-sks">0</div>
-              <div class="text-[11px] font-extrabold uppercase text-zinc-900 mt-0.5">SKS Tabrakan Jam</div>
+              <div class="text-3xl sm:text-4xl font-heading font-black tracking-tight" id="sim-stat-conflict-sks">0</div>
+              <div class="text-xs font-extrabold uppercase text-zinc-900 mt-1">SKS Tabrakan Jam</div>
             </div>
           </div>
 
-          <div class="neo-card p-4 rounded-2xl bg-brand-blue flex flex-col justify-between shadow-neo-sm">
+          <div class="neo-card p-5 rounded-2xl min-h-[125px] bg-brand-blue flex flex-col justify-between">
             <div class="flex items-center justify-between">
-              <span class="sticker-badge bg-white text-black px-2.5 py-0.5 rounded-md text-[10px]">MATKUL</span>
+              <span class="sticker-badge bg-white text-black px-2.5 py-0.5 rounded-lg text-[10px]">MATKUL</span>
               <i data-lucide="list" class="w-4 h-4 text-black/50"></i>
             </div>
             <div class="mt-2">
-              <div class="text-2xl sm:text-3xl font-heading font-black" id="sim-stat-course-count">0</div>
-              <div class="text-[11px] font-extrabold uppercase text-zinc-900 mt-0.5">Matkul Terpilih (Opsi)</div>
+              <div class="text-3xl sm:text-4xl font-heading font-black tracking-tight" id="sim-stat-course-count">0</div>
+              <div class="text-xs font-extrabold uppercase text-zinc-900 mt-1">Matkul Terpilih (Opsi)</div>
             </div>
           </div>
         </div>
@@ -569,7 +584,7 @@
 
           <div class="flex flex-wrap items-center gap-2.5">
             <!-- EXPORT PDF / CETAK LAPORAN -->
-            <button onclick="openSimulationPrintPreview()" class="neo-btn px-4 py-2 bg-brand-purple text-white rounded-xl text-xs font-black flex items-center gap-1.5 shadow-neo-sm hover:scale-105 transition-transform" title="Export Laporan Rencana & Bentrok Jadwal ke PDF">
+            <button onclick="openSimulationPrintPreview()" class="neo-btn px-4 py-2 bg-brand-purple text-black rounded-xl text-xs font-black flex items-center gap-1.5 shadow-neo-sm hover:scale-105 transition-transform" title="Export Laporan Rencana & Bentrok Jadwal ke PDF">
               <i data-lucide="printer" class="w-4 h-4"></i>
               <span>Cetak / Export PDF</span>
             </button>
@@ -581,7 +596,7 @@
             </button>
 
             <!-- CLEAR SEMESTER INI BUTTON (Direct Per-Semester Clear) -->
-            <button onclick="clearCurrentSemesterCourses()" class="neo-btn px-4 py-2 bg-brand-red text-white rounded-xl text-xs font-black flex items-center gap-1.5 shadow-neo-sm" title="Hapus semua matkul di semester ini saja">
+            <button onclick="clearCurrentSemesterCourses()" class="neo-btn px-4 py-2 bg-brand-red text-black rounded-xl text-xs font-black flex items-center gap-1.5 shadow-neo-sm" title="Hapus semua matkul di semester ini saja">
               <i data-lucide="trash-2" class="w-4 h-4"></i>
               <span>Kosongkan Semester Ini</span>
             </button>
@@ -613,7 +628,7 @@
               <div class="h-10 flex items-center justify-center bg-brand-green neo-border rounded-xl shadow-neo-sm">RABU</div>
               <div class="h-10 flex items-center justify-center bg-brand-purple text-black neo-border rounded-xl shadow-neo-sm">KAMIS</div>
               <div class="h-10 flex items-center justify-center bg-brand-orange neo-border rounded-xl shadow-neo-sm">JUMAT</div>
-              <div class="h-10 flex items-center justify-center bg-brand-red text-white neo-border rounded-xl shadow-neo-sm">SABTU</div>
+              <div class="h-10 flex items-center justify-center bg-brand-red text-black neo-border rounded-xl shadow-neo-sm">SABTU</div>
             </div>
 
             <div id="simulation-matrix-body" class="divide-y-2 divide-dashed divide-zinc-200 mt-3"></div>
@@ -622,7 +637,7 @@
 
         <!-- SIMULATION CARDS VIEW -->
         <div id="sim-list-container" class="hidden space-y-5">
-          <div id="simulation-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+          <div id="simulation-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
         </div>
 
         <!-- SIMULATION EMPTY STATE -->
@@ -651,7 +666,7 @@
         <div class="neo-card p-6 rounded-2xl bg-white lg:col-span-2 flex flex-col justify-between shadow-neo">
           <div class="flex items-start justify-between gap-4">
             <div>
-              <span class="sticker-badge bg-brand-purple text-white px-2.5 py-0.5 rounded-md text-xs font-black">TRANSKRIP AKADEMIK</span>
+              <span class="sticker-badge bg-brand-purple text-black px-2.5 py-0.5 rounded-lg text-xs font-black">TRANSKRIP AKADEMIK</span>
               <h2 class="font-heading font-black text-2xl sm:text-3xl mt-2 tracking-tight">Transkrip Nilai & IPK Sementara</h2>
               <p class="text-xs sm:text-sm font-semibold text-zinc-600 mt-1">Rekapitulasi seluruh mata kuliah yang telah diselesaikan beserta kalkulasi IPK (Indeks Prestasi Kumulatif) sementara.</p>
             </div>
@@ -663,22 +678,22 @@
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t-2 border-dashed border-zinc-200">
-            <div class="p-3 bg-brand-surface rounded-xl neo-border shadow-neo-xs">
+            <div class="p-3 bg-brand-surface rounded-xl neo-border shadow-neo-sm">
               <p class="text-[11px] font-extrabold text-zinc-600 uppercase tracking-wider">IPK Sementara</p>
               <h4 id="transcript-gpa-val" class="text-2xl sm:text-3xl font-heading font-black mt-0.5 text-black">0.00</h4>
-              <span id="transcript-honor-badge" class="sticker-badge bg-brand-green px-2 py-0.5 rounded text-[10px] font-black inline-block mt-1">Cum Laude</span>
+              <span id="transcript-honor-badge" class="sticker-badge bg-brand-green px-2 py-0.5 rounded-lg text-[10px] font-black inline-block mt-1">Cum Laude</span>
             </div>
-            <div class="p-3 bg-brand-surface rounded-xl neo-border shadow-neo-xs">
+            <div class="p-3 bg-brand-surface rounded-xl neo-border shadow-neo-sm">
               <p class="text-[11px] font-extrabold text-zinc-600 uppercase tracking-wider">Total SKS Lulus</p>
               <h4 id="transcript-total-sks" class="text-2xl sm:text-3xl font-heading font-black mt-0.5 text-black">0</h4>
               <span class="text-[10px] font-bold text-zinc-500 block mt-1">SKS yang sudah ditempuh</span>
             </div>
-            <div class="p-3 bg-brand-surface rounded-xl neo-border shadow-neo-xs">
+            <div class="p-3 bg-brand-surface rounded-xl neo-border shadow-neo-sm">
               <p class="text-[11px] font-extrabold text-zinc-600 uppercase tracking-wider">Total Matkul Selesai</p>
               <h4 id="transcript-course-count" class="text-2xl sm:text-3xl font-heading font-black mt-0.5 text-black">0</h4>
               <span class="text-[10px] font-bold text-zinc-500 block mt-1">Mata kuliah di transkrip</span>
             </div>
-            <div class="p-3 bg-brand-surface rounded-xl neo-border shadow-neo-xs">
+            <div class="p-3 bg-brand-surface rounded-xl neo-border shadow-neo-sm">
               <p class="text-[11px] font-extrabold text-zinc-600 uppercase tracking-wider" title="Total akumulasi (SKS x Bobot Mutu) sebagai pembagi IPK">Total Bobot Mutu</p>
               <h4 id="transcript-total-points" class="text-2xl sm:text-3xl font-heading font-black mt-0.5 text-black">0</h4>
               <span class="text-[10px] font-bold text-zinc-500 block mt-1">Akumulasi (SKS × Nilai)</span>
@@ -690,7 +705,7 @@
         <div class="neo-card p-5 rounded-2xl bg-white flex flex-col justify-between shadow-neo">
           <h3 class="font-heading font-extrabold text-sm sm:text-base flex items-center justify-between tracking-tight">
             <span>Distribusi Nilai Huruf</span>
-            <span class="sticker-badge bg-brand-blue px-2 py-0.5 rounded-md text-[10px]">CHART</span>
+            <span class="sticker-badge bg-brand-blue px-2 py-0.5 rounded-lg text-[10px]">CHART</span>
           </h3>
           <div class="w-full h-44 mt-2 relative">
             <canvas id="gradeChart"></canvas>
@@ -777,7 +792,7 @@
     <!-- ================= TAB 4: PENGATURAN MASTER SESI ================= -->
     <div id="tab-sessions-view" class="hidden space-y-6">
       
-      <div class="neo-card p-5 sm:p-6 rounded-2xl bg-white flex flex-wrap items-center justify-between gap-4 shadow-neo">
+      <div class="neo-card p-4 sm:p-5 rounded-2xl bg-white flex flex-wrap items-center justify-between gap-4 shadow-neo">
         <div class="flex items-center gap-3.5">
           <div class="bg-brand-orange p-3 rounded-xl neo-border rotate-[2deg] shadow-neo-sm">
             <i data-lucide="clock" class="w-6 h-6"></i>
@@ -794,7 +809,7 @@
       </div>
 
       <!-- Session Cards Grid -->
-      <div id="sessions-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"></div>
+      <div id="sessions-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
 
     </div>
 
@@ -819,10 +834,10 @@
   <!-- 1. MODAL ADD/EDIT COURSE (KRS AKTIF) -->
   <div id="modal-course" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
     <div class="neo-card bg-brand-bg rounded-2xl w-full max-w-lg p-6 relative shadow-neo-lg">
-      <button onclick="closeModal('modal-course')" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-brand-red text-white neo-border flex items-center justify-center font-black">✕</button>
+      <button onclick="closeModal('modal-course')" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-brand-red text-black neo-border flex items-center justify-center font-black" aria-label="Tutup modal">✕</button>
 
       <div class="flex items-center gap-2.5 mb-5">
-        <span class="sticker-badge bg-brand-yellow px-2.5 py-0.5 rounded-md">KRS PLANNER</span>
+        <span class="sticker-badge bg-brand-yellow px-2.5 py-0.5 rounded-lg">KRS PLANNER</span>
         <h3 id="modal-course-title" class="font-heading font-black text-xl tracking-tight">Tambah Mata Kuliah</h3>
       </div>
 
@@ -831,17 +846,17 @@
 
         <div>
           <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1.5">Nama Mata Kuliah *</label>
-          <input type="text" id="course-name" required placeholder="Contoh: Pemrograman Web Lanjut" class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm focus:outline-hidden focus:ring-2 focus:ring-black">
+          <input type="text" id="course-name" required placeholder="Contoh: Pemrograman Web Lanjut" class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm focus:outline-none focus:ring-2 focus:ring-black">
         </div>
 
         <div class="grid grid-cols-2 gap-3.5">
           <div>
             <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1.5">Jumlah SKS * (Bisa 0 untuk Praktikum)</label>
-            <input type="number" id="course-sks" min="0" max="8" value="3" required class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm focus:outline-hidden focus:ring-2 focus:ring-black">
+            <input type="number" id="course-sks" min="0" max="8" value="3" required class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm focus:outline-none focus:ring-2 focus:ring-black">
           </div>
           <div>
             <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1.5">Hari Perkuliahan *</label>
-            <select id="course-day" required class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm focus:outline-hidden focus:ring-2 focus:ring-black">
+            <select id="course-day" required class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm focus:outline-none focus:ring-2 focus:ring-black">
               <option value="Senin">Senin</option>
               <option value="Selasa">Selasa</option>
               <option value="Rabu">Rabu</option>
@@ -852,9 +867,15 @@
           </div>
         </div>
 
-        <div>
-          <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1.5">Dosen Pengampu</label>
-          <input type="text" id="course-lecturer" placeholder="Contoh: Dr. Budi Santoso, M.Kom" class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm focus:outline-hidden">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1.5">Dosen Pengampu</label>
+            <input type="text" id="course-lecturer" placeholder="Contoh: Dr. Budi Santoso, M.Kom" class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1.5">Ruangan / Gedung Perkuliahan</label>
+            <input type="text" id="course-room" placeholder="Contoh: R.402 / Lab Komputer 3" class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm focus:outline-none">
+          </div>
         </div>
 
         <div class="p-3.5 bg-brand-surface rounded-xl neo-border space-y-3">
@@ -867,7 +888,7 @@
           </div>
 
           <div id="session-select-wrapper">
-            <select id="course-session-id" onchange="onSessionDropdownChange(this.value)" class="w-full p-3 bg-brand-yellow neo-border rounded-xl font-extrabold text-xs focus:outline-hidden"></select>
+            <select id="course-session-id" onchange="onSessionDropdownChange(this.value)" class="w-full p-3 bg-brand-yellow neo-border rounded-xl font-extrabold text-xs focus:outline-none"></select>
           </div>
 
           <div id="custom-time-wrapper" class="hidden grid-cols-2 gap-3 pt-2.5 border-t-2 border-dashed border-zinc-300">
@@ -893,10 +914,10 @@
   <!-- 2. MODAL ADD/EDIT SIMULATION COURSE (SIMULASI MULTI-SEMESTER & KELAS PARALEL) -->
   <div id="modal-sim-course" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
     <div class="neo-card bg-brand-bg rounded-2xl w-full max-w-lg p-6 relative shadow-neo-lg">
-      <button onclick="closeModal('modal-sim-course')" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-brand-red text-white neo-border flex items-center justify-center font-black">✕</button>
+      <button onclick="closeModal('modal-sim-course')" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-brand-red text-black neo-border flex items-center justify-center font-black" aria-label="Tutup modal">✕</button>
 
       <div class="flex items-center gap-2.5 mb-5">
-        <span class="sticker-badge bg-brand-blue px-2.5 py-0.5 rounded-md">SIMULASI KRS</span>
+        <span class="sticker-badge bg-brand-blue px-2.5 py-0.5 rounded-lg">SIMULASI KRS</span>
         <h3 id="modal-sim-course-title" class="font-heading font-black text-xl tracking-tight">Tambah Matkul Simulasi</h3>
       </div>
 
@@ -906,7 +927,7 @@
         <div class="grid grid-cols-3 gap-3.5">
           <div class="col-span-1">
             <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1.5">Semester *</label>
-            <select id="sim-course-semester" required class="w-full p-3 bg-brand-yellow neo-border rounded-xl font-black text-sm focus:outline-hidden">
+            <select id="sim-course-semester" required class="w-full p-3 bg-brand-yellow neo-border rounded-xl font-black text-sm focus:outline-none">
               <option value="1">Semester 1</option>
               <option value="2">Semester 2</option>
               <option value="3">Semester 3</option>
@@ -919,22 +940,22 @@
           </div>
           <div class="col-span-2">
             <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1.5">Nama Mata Kuliah *</label>
-            <input type="text" id="sim-course-name" required placeholder="Contoh: Machine Learning" class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm focus:outline-hidden">
+            <input type="text" id="sim-course-name" required placeholder="Contoh: Machine Learning" class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm focus:outline-none">
           </div>
         </div>
 
         <div class="grid grid-cols-3 gap-3.5">
           <div class="col-span-1">
             <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1.5">Kelas / Opsi *</label>
-            <input type="text" id="sim-course-class" value="Kelas A" placeholder="Contoh: Kelas A, Kelas B" required class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm focus:outline-hidden">
+            <input type="text" id="sim-course-class" value="Kelas A" placeholder="Contoh: Kelas A, Kelas B" required class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm focus:outline-none">
           </div>
           <div class="col-span-1">
             <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1.5">SKS * (Bisa 0)</label>
-            <input type="number" id="sim-course-sks" min="0" max="8" value="3" required class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm focus:outline-hidden">
+            <input type="number" id="sim-course-sks" min="0" max="8" value="3" required class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm focus:outline-none">
           </div>
           <div class="col-span-1">
             <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1.5">Hari *</label>
-            <select id="sim-course-day" required class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm focus:outline-hidden">
+            <select id="sim-course-day" required class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm focus:outline-none">
               <option value="Senin">Senin</option>
               <option value="Selasa">Selasa</option>
               <option value="Rabu">Rabu</option> 
@@ -945,9 +966,15 @@
           </div>
         </div>
 
-        <div>
-          <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1.5">Dosen Pengampu</label>
-          <input type="text" id="sim-course-lecturer" placeholder="Contoh: Prof. Diana Kusuma, Ph.D" class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm focus:outline-hidden">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1.5">Dosen Pengampu</label>
+            <input type="text" id="sim-course-lecturer" placeholder="Contoh: Prof. Diana Kusuma, Ph.D" class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold uppercase text-zinc-700 mb-1.5">Ruangan / Gedung Perkuliahan</label>
+            <input type="text" id="sim-course-room" placeholder="Contoh: R.402 / Lab AI" class="w-full p-3 bg-white neo-border rounded-xl font-bold text-sm focus:outline-none">
+          </div>
         </div>
 
         <!-- Status Option Toggle -->
@@ -972,7 +999,7 @@
           </div>
 
           <div id="sim-session-select-wrapper">
-            <select id="sim-course-session-id" onchange="onSimulationSessionDropdownChange(this.value)" class="w-full p-3 bg-brand-yellow neo-border rounded-xl font-extrabold text-xs focus:outline-hidden"></select>
+            <select id="sim-course-session-id" onchange="onSimulationSessionDropdownChange(this.value)" class="w-full p-3 bg-brand-yellow neo-border rounded-xl font-extrabold text-xs focus:outline-none"></select>
           </div>
 
           <div id="sim-custom-time-wrapper" class="hidden grid-cols-2 gap-3 pt-2.5 border-t-2 border-dashed border-zinc-300">
@@ -998,10 +1025,10 @@
   <!-- 3. MODAL ADD/EDIT TRANSKRIP NILAI -->
   <div id="modal-history" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
     <div class="neo-card bg-brand-bg rounded-2xl w-full max-w-md p-6 relative shadow-neo-lg">
-      <button onclick="closeModal('modal-history')" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-brand-red text-white neo-border flex items-center justify-center font-black">✕</button>
+      <button onclick="closeModal('modal-history')" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-brand-red text-black neo-border flex items-center justify-center font-black" aria-label="Tutup modal">✕</button>
 
       <div class="flex items-center gap-2.5 mb-5">
-        <span class="sticker-badge bg-brand-purple text-white px-2.5 py-0.5 rounded-md">HISTORI NILAI</span>
+        <span class="sticker-badge bg-brand-purple text-black px-2.5 py-0.5 rounded-lg">HISTORI NILAI</span>
         <h3 id="modal-history-title" class="font-heading font-black text-xl tracking-tight">Input Nilai Matkul</h3>
       </div>
 
@@ -1032,7 +1059,7 @@
 
         <div class="flex justify-end gap-2.5 pt-3">
           <button type="button" onclick="closeModal('modal-history')" class="neo-btn px-4 py-2 bg-white rounded-xl text-xs font-bold">Batal</button>
-          <button type="submit" class="neo-btn px-5 py-2 bg-brand-purple text-white rounded-xl text-xs font-black">Simpan Nilai</button>
+          <button type="submit" class="neo-btn px-5 py-2 bg-brand-purple text-black rounded-xl text-xs font-black">Simpan Nilai</button>
         </div>
       </form>
     </div>
@@ -1041,10 +1068,10 @@
   <!-- 4. MODAL TAMBAH/EDIT MASTER SESI -->
   <div id="modal-session" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
     <div class="neo-card bg-brand-bg rounded-2xl w-full max-w-md p-6 relative shadow-neo-lg">
-      <button onclick="closeModal('modal-session')" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-brand-red text-white neo-border flex items-center justify-center font-black">✕</button>
+      <button onclick="closeModal('modal-session')" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-brand-red text-black neo-border flex items-center justify-center font-black" aria-label="Tutup modal">✕</button>
 
       <div class="flex items-center gap-2.5 mb-5">
-        <span class="sticker-badge bg-brand-orange text-black px-2.5 py-0.5 rounded-md">MASTER SESI</span>
+        <span class="sticker-badge bg-brand-orange text-black px-2.5 py-0.5 rounded-lg">MASTER SESI</span>
         <h3 id="modal-session-title" class="font-heading font-black text-xl tracking-tight">Atur Sesi Kuliah</h3>
       </div>
 
@@ -1078,10 +1105,10 @@
   <!-- 5. MODAL BACKUP, EXPORT & IMPORT JSON -->
   <div id="modal-backup" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
     <div class="neo-card bg-white rounded-2xl w-full max-w-lg p-6 relative shadow-neo-lg">
-      <button onclick="closeModal('modal-backup')" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-brand-red text-white neo-border flex items-center justify-center font-black">✕</button>
+      <button onclick="closeModal('modal-backup')" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-brand-red text-black neo-border flex items-center justify-center font-black" aria-label="Tutup modal">✕</button>
 
       <div class="flex items-center gap-2.5 mb-2">
-        <span class="sticker-badge bg-brand-blue px-2.5 py-0.5 rounded-md">OFFLINE STORAGE</span>
+        <span class="sticker-badge bg-brand-blue px-2.5 py-0.5 rounded-lg">OFFLINE STORAGE</span>
         <h3 class="font-heading font-black text-xl tracking-tight">Backup & Restore Data</h3>
       </div>
       <p class="text-xs sm:text-sm text-zinc-600 font-semibold mb-6">Aplikasi ini berjalan 100% lokal tanpa server database. Simpan file cadangan secara berkala agar jadwal tidak hilang saat cache browser dibersihkan.</p>
@@ -1114,11 +1141,11 @@
   <!-- 6. MODAL SEMESTER MIGRATION -->
   <div id="modal-migration" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
     <div class="neo-card bg-brand-surface rounded-2xl w-full max-w-2xl p-6 relative shadow-neo-lg max-h-[90vh] flex flex-col justify-between">
-      <button onclick="closeModal('modal-migration')" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-brand-red text-white neo-border flex items-center justify-center font-black">✕</button>
+      <button onclick="closeModal('modal-migration')" class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-brand-red text-black neo-border flex items-center justify-center font-black" aria-label="Tutup modal">✕</button>
 
       <div>
         <div class="flex items-center gap-2.5 mb-2">
-          <span class="sticker-badge bg-brand-purple text-white px-2.5 py-0.5 rounded-md">TUTUP SEMESTER</span>
+          <span class="sticker-badge bg-brand-purple text-black px-2.5 py-0.5 rounded-lg">TUTUP SEMESTER</span>
           <h3 class="font-heading font-black text-xl tracking-tight">Pindahkan Jadwal KRS ke Transkrip Nilai</h3>
         </div>
         <p class="text-xs sm:text-sm text-zinc-600 font-semibold mb-4">
@@ -1138,7 +1165,7 @@
 
         <div class="flex items-center gap-2.5 self-end sm:self-auto">
           <button type="button" onclick="closeModal('modal-migration')" class="neo-btn px-4 py-2 bg-white rounded-xl text-xs font-bold">Batal</button>
-          <button type="button" onclick="handleSemesterMigrationSubmit(event)" class="neo-btn px-5 py-2 bg-brand-purple text-white rounded-xl text-xs font-black flex items-center gap-1.5 shadow-neo-sm">
+          <button type="button" onclick="handleSemesterMigrationSubmit(event)" class="neo-btn px-5 py-2 bg-brand-purple text-black rounded-xl text-xs font-black flex items-center gap-1.5 shadow-neo-sm">
             <i data-lucide="check" class="w-4 h-4"></i> Simpan ke Transkrip
           </button>
         </div>
@@ -1155,14 +1182,14 @@
         <div class="flex items-center justify-between gap-3">
           <!-- Left: Badge & Title -->
           <div class="flex flex-wrap items-center gap-2">
-            <span class="sticker-badge bg-brand-yellow text-black px-2.5 py-0.5 rounded-md text-xs font-black">EXPORT MULTI-SEMESTER</span>
+            <span class="sticker-badge bg-brand-yellow text-black px-2.5 py-0.5 rounded-lg text-xs font-black">EXPORT MULTI-SEMESTER</span>
             <h3 class="font-heading font-black text-lg sm:text-xl tracking-tight text-black">Pratinjau & Cetak Laporan Simulasi</h3>
           </div>
 
           <!-- Right: Presets & Close Button (in-flow, prevents any overlapping) -->
           <div class="flex items-center gap-2">
             <!-- Desktop Quick Selector Presets -->
-            <div class="hidden sm:flex items-center gap-1.5 text-xs bg-zinc-100 p-1 rounded-xl border border-black">
+            <div class="hidden sm:flex items-center gap-1.5 text-xs bg-zinc-100 p-1 rounded-xl border-2 border-black">
               <span class="text-zinc-500 font-bold text-[11px] px-1">Pilih Cepat:</span>
               <button type="button" onclick="setExportSemestersQuick('current')" class="neo-btn px-2.5 py-1 bg-white rounded-lg text-xs font-bold hover:bg-zinc-100">
                 Semester Aktif
@@ -1179,14 +1206,14 @@
             </div>
 
             <!-- Close Button (always cleanly aligned on the right) -->
-            <button type="button" onclick="closeModal('modal-sim-print')" class="w-8 h-8 rounded-lg bg-brand-red text-white neo-border flex items-center justify-center font-black hover:scale-105 transition-transform shrink-0 no-print-btn" title="Tutup Modal">
+            <button type="button" onclick="closeModal('modal-sim-print')" class="w-8 h-8 rounded-lg bg-brand-red text-black neo-border flex items-center justify-center font-black hover:scale-105 transition-transform shrink-0 no-print-btn" title="Tutup Modal">
               ✕
             </button>
           </div>
         </div>
 
         <!-- Mobile Quick Presets fallback -->
-        <div class="sm:hidden flex flex-wrap items-center gap-1.5 text-xs bg-zinc-100 p-1.5 rounded-xl border border-black">
+        <div class="sm:hidden flex flex-wrap items-center gap-1.5 text-xs bg-zinc-100 p-1.5 rounded-xl border-2 border-black">
           <span class="text-zinc-500 font-bold text-[11px] mr-1">Pilih Cepat:</span>
           <button type="button" onclick="setExportSemestersQuick('current')" class="neo-btn px-2 py-0.5 bg-white rounded-lg text-[11px] font-bold">
             Aktif
@@ -1248,7 +1275,7 @@
       CURRENT_SEMESTER: 'sched_current_student_semester'
     };
 
-    const DAYS_OF_WEEK = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
+    const DAYS_OF_WEEK = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
     const AVAILABLE_SEMESTERS = [1, 2, 3, 4, 5, 6, 7, 8];
 
     const DEFAULT_SESSIONS = [
@@ -1290,8 +1317,16 @@
     /* ==========================================================
        2. UTILITIES & SECURITY
        ========================================================== */
+    // Satu sumber kebenaran bobot nilai (grade → point) untuk semua perhitungan IPK
+    function getPoint(item) {
+      const byGrade = GRADE_POINTS[item.grade];
+      if (typeof byGrade === 'number') return byGrade;
+      return (typeof item.point === 'number' && isFinite(item.point)) ? item.point : 0;
+    }
+
     function escapeHTML(str) {
-      if (typeof str !== 'string') return '';
+      if (str == null) return '';
+      str = String(str);
       return str
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
@@ -1315,20 +1350,26 @@
     function saveToStorage(key, data) {
       try {
         localStorage.setItem(key, JSON.stringify(data));
+        return true;
       } catch (err) {
         console.error('Gagal menyimpan ke localStorage:', err);
+        try {
+          showToast('Penyimpanan browser penuh/gagal - perubahan tidak tersimpan! Segera Export backup JSON.', 'error');
+        } catch (toastErr) { /* showToast belum siap saat boot */ }
+        return false;
       }
     }
 
     function getSessionLabel(course) {
       if (course.sessionId) {
         const sess = appState.sessions.find((s) => s.id === course.sessionId);
-        if (sess) return sess.name;
+        if (sess) return `${sess.name} (${sess.start} - ${sess.end})`;
       }
       if (course.isCustomTime) {
         return `Jam Kustom (${course.startTime} - ${course.endTime})`;
       }
-      return 'Sesi Standar';
+      // Fallback: sesi master tidak ditemukan (dihapus/data lama) — tampilkan jam tersimpan
+      return course.startTime && course.endTime ? `${course.startTime} - ${course.endTime}` : 'Sesi Standar';
     }
 
     /* ==========================================================
@@ -1473,10 +1514,130 @@
       renderAll();
     });
 
+    /* Sanitasi & validasi data tersimpan/impor (cegah data korup mematikan render) */
+    function isValidTimeString(t) {
+      return typeof t === 'string' && /^\d{1,2}:\d{2}$/.test(t);
+    }
+
+    function normalizeTime(t, fallback) {
+      if (!isValidTimeString(t)) return fallback;
+      const [h, m] = t.split(':').map(Number);
+      // 24:00 diizinkan sebagai jam selesai (kuliah malam)
+      if (m > 59 || h > 24 || (h === 24 && m !== 0)) return fallback;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+
+    function generateId(prefix) {
+      return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    // Id harus aman untuk dipakai di atribut onclick/data-*. Bukan → regenerasi.
+    function safeId(value, prefix, i) {
+      const id = value == null ? '' : String(value);
+      return /^[A-Za-z0-9_-]{1,64}$/.test(id) ? id : generateId(prefix) + (i != null ? '-' + i : '');
+    }
+
+    function sanitizeSession(s, i) {
+      if (!s || typeof s !== 'object') return null;
+      return {
+        id: safeId(s.id, 'sess', i),
+        name: String(s.name || `Sesi ${i + 1}`).trim() || `Sesi ${i + 1}`,
+        start: normalizeTime(s.start, '07:00'),
+        end: normalizeTime(s.end, '08:40')
+      };
+    }
+
+    function normalizeDay(day) {
+      const d = String(day ?? '').trim();
+      const match = DAYS_OF_WEEK.find(x => x.toLowerCase() === d.toLowerCase());
+      return match || 'Senin';
+    }
+
+    function sanitizeCourse(c, i) {
+      if (!c || typeof c !== 'object') return null;
+      return {
+        id: safeId(c.id, 'crs', i),
+        name: String(c.name ?? 'Mata Kuliah').trim() || 'Mata Kuliah',
+        sks: Math.max(0, Number(c.sks) || 0),
+        day: normalizeDay(c.day),
+        lecturer: String(c.lecturer || ''),
+        room: String(c.room || ''),
+        isCustomTime: Boolean(c.isCustomTime),
+        sessionId: String(c.sessionId || ''),
+        startTime: normalizeTime(c.startTime, '07:00'),
+        endTime: normalizeTime(c.endTime, '08:40')
+      };
+    }
+
+    function sanitizeHistory(h, i) {
+      if (!h || typeof h !== 'object') return null;
+      // Grade kosong -> default 'A'. Grade ada tapi tak terpetakan -> dipertahankan, bobot 0
+      // (bukan dipaksa A) agar IPK tidak menggelembung senyap.
+      const rawGrade = String(h.grade ?? '').trim().toUpperCase();
+      const grade = rawGrade === '' ? 'A' : rawGrade;
+      const mapped = Object.prototype.hasOwnProperty.call(GRADE_POINTS, grade);
+      return {
+        id: safeId(h.id, 'his', i),
+        name: String(h.name ?? 'Mata Kuliah Terdahulu').trim() || 'Mata Kuliah Terdahulu',
+        sks: Math.max(0, Number(h.sks) || 0),
+        grade,
+        point: mapped ? GRADE_POINTS[grade] : ((typeof h.point === 'number' && isFinite(h.point)) ? h.point : 0)
+      };
+    }
+
+    function sanitizeSimulation(s, i) {
+      if (!s || typeof s !== 'object') return null;
+      return {
+        id: safeId(s.id, 'sim', i),
+        semester: Math.max(1, Math.min(8, Number(s.semester) || 1)),
+        name: String(s.name ?? 'Mata Kuliah Simulasi').trim() || 'Mata Kuliah Simulasi',
+        classCode: String(s.classCode || 'Kelas A').trim() || 'Kelas A',
+        isActive: s.isActive !== false,
+        sks: Math.max(0, Number(s.sks) || 0),
+        day: normalizeDay(s.day),
+        lecturer: String(s.lecturer || ''),
+        room: String(s.room || ''),
+        isCustomTime: Boolean(s.isCustomTime),
+        sessionId: String(s.sessionId || ''),
+        startTime: normalizeTime(s.startTime, '07:00'),
+        endTime: normalizeTime(s.endTime, '08:40')
+      };
+    }
+
+    // Invarian: tepat satu opsi aktif per (semester, nama matkul) agar SKS tidak dihitung ganda
+    function normalizeActiveOptions(sims) {
+      const groups = new Map();
+      sims.forEach(s => {
+        const key = `${s.semester}::${s.name.trim().toLowerCase()}`;
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(s);
+      });
+      groups.forEach(list => {
+        const active = list.filter(s => s.isActive);
+        if (active.length === 0) list[0].isActive = true;
+        else if (active.length > 1) active.slice(1).forEach(s => { s.isActive = false; });
+      });
+      return sims;
+    }
+
+    function parseStoredArray(key, sanitizeFn, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) throw new Error('Bukan array');
+        return parsed.map(sanitizeFn).filter(Boolean);
+      } catch (err) {
+        console.warn(`Data ${key} korup, memakai data default.`, err);
+        return fallback;
+      }
+    }
+
     function loadStorageData() {
       try {
         const storedSessions = localStorage.getItem(STORAGE_KEYS.SESSIONS);
-        appState.sessions = storedSessions ? JSON.parse(storedSessions) : [...DEFAULT_SESSIONS];
+        const parsedSessions = parseStoredArray(STORAGE_KEYS.SESSIONS, sanitizeSession, [...DEFAULT_SESSIONS]);
+        appState.sessions = parsedSessions ?? [...DEFAULT_SESSIONS];
         if (!storedSessions) saveToStorage(STORAGE_KEYS.SESSIONS, appState.sessions);
       } catch (err) {
         appState.sessions = [...DEFAULT_SESSIONS];
@@ -1485,7 +1646,7 @@
       try {
         const storedCourses = localStorage.getItem(STORAGE_KEYS.COURSES);
         if (storedCourses) {
-          appState.courses = JSON.parse(storedCourses);
+          appState.courses = parseStoredArray(STORAGE_KEYS.COURSES, sanitizeCourse, []) ?? [];
         } else {
           appState.courses = [
             {
@@ -1497,6 +1658,7 @@
               startTime: '07:00',
               endTime: '08:40',
               lecturer: 'Dr. Indah Permata, M.Kom',
+              room: 'Lab Komputer 3',
               isCustomTime: false
             },
             {
@@ -1508,6 +1670,7 @@
               startTime: '08:45',
               endTime: '10:25',
               lecturer: 'Ir. Rudi Hermawan, Ph.D',
+              room: 'Ruang 402',
               isCustomTime: false
             },
             {
@@ -1519,6 +1682,7 @@
               startTime: '08:00',
               endTime: '09:40',
               lecturer: 'Agus Setiawan, M.T',
+              room: 'Gedung B - R.301',
               isCustomTime: true
             }
           ];
@@ -1531,7 +1695,7 @@
       try {
         const storedHistory = localStorage.getItem(STORAGE_KEYS.HISTORY);
         if (storedHistory) {
-          appState.history = JSON.parse(storedHistory);
+          appState.history = parseStoredArray(STORAGE_KEYS.HISTORY, sanitizeHistory, []) ?? [];
         } else {
           appState.history = [
             { id: 'his-1', name: 'Algoritma & Struktur Data', sks: 4, grade: 'A', point: 4.0 },
@@ -1547,15 +1711,7 @@
       try {
         const storedSim = localStorage.getItem(STORAGE_KEYS.SIMULATIONS);
         if (storedSim) {
-          const parsed = JSON.parse(storedSim);
-          appState.simulations = Array.isArray(parsed)
-            ? parsed.map(s => ({
-                ...s,
-                classCode: s.classCode || 'Kelas A',
-                isActive: s.isActive !== false,
-                sks: typeof s.sks === 'number' ? s.sks : (Number(s.sks) >= 0 ? Number(s.sks) : 0)
-              }))
-            : [];
+          appState.simulations = normalizeActiveOptions(parseStoredArray(STORAGE_KEYS.SIMULATIONS, sanitizeSimulation, []) ?? []);
         } else {
           appState.simulations = [
             {
@@ -1570,6 +1726,7 @@
               startTime: '07:00',
               endTime: '08:40',
               lecturer: 'Dr. Hendra Gunawan, S.T., M.Kom',
+              room: 'Ruang 401',
               isCustomTime: false
             },
             {
@@ -1584,6 +1741,7 @@
               startTime: '13:00',
               endTime: '14:40',
               lecturer: 'Dr. Hendra Gunawan, S.T., M.Kom',
+              room: 'Lab RPL 2',
               isCustomTime: false
             },
             {
@@ -1598,6 +1756,7 @@
               startTime: '08:45',
               endTime: '10:25',
               lecturer: 'Prof. Diana Kusuma, Ph.D',
+              room: 'Lab AI & Data',
               isCustomTime: false
             },
             {
@@ -1612,6 +1771,7 @@
               startTime: '10:30',
               endTime: '12:10',
               lecturer: 'Fajar Nugraha, M.T',
+              room: 'Gedung C - R.205',
               isCustomTime: false
             },
             {
@@ -1626,6 +1786,7 @@
               startTime: '08:45',
               endTime: '10:25',
               lecturer: 'Dr. Ahmad Fauzi, M.Cs',
+              room: 'Lab Cyber Security',
               isCustomTime: false
             },
             {
@@ -1640,6 +1801,7 @@
               startTime: '13:00',
               endTime: '14:40',
               lecturer: 'Rian Pratama, M.Kom',
+              room: 'Lab Mobile Dev',
               isCustomTime: false
             }
           ];
@@ -1661,6 +1823,9 @@
       } catch (err) {
         appState.currentStudentSemester = 5;
       }
+
+      // Semester aktif simulasi mengikuti semester mahasiswa saat reload
+      appState.activeSimulationSemester = appState.currentStudentSemester;
     }
 
     /* ==========================================================
@@ -1694,6 +1859,8 @@
       if (clashSet.size > 0) {
         clashBox.classList.remove('hidden');
         document.getElementById('stat-conflict-text').innerText = `${clashSet.size} mata kuliah bentrok!`;
+        const clashDesc = document.getElementById('clash-alert-desc');
+        if (clashDesc) clashDesc.innerText = `${clashSet.size} mata kuliah di hari & jam yang tumpang tindih.`;
         if (window.gsap) {
           gsap.to(conflictCard, { rotate: 2.5, duration: 0.1, yoyo: true, repeat: 5, onComplete: () => gsap.set(conflictCard, { rotate: 0 }) });
         }
@@ -1702,10 +1869,17 @@
         document.getElementById('stat-conflict-text').innerText = 'Tidak ada bentrok';
       }
 
+      // Sub-teks kartu SKS Valid & peringatan batas SKS
+      const validText = document.getElementById('stat-valid-text');
+      if (validText) validText.innerText = clashSet.size > 0 ? `${validSks} SKS di luar bentrok` : 'Jadwal sinkron';
+      if (totalSks > 24) {
+        showToast(`Total SKS terpilih ${totalSks} melebihi batas umum 24 SKS!`, 'error');
+      }
+
       // History Stats
       const histTotalSks = appState.history.reduce((acc, h) => acc + (Number(h.sks) || 0), 0);
       const totalQualityPoints = appState.history.reduce((acc, h) => {
-        const p = typeof h.point === 'number' ? h.point : (GRADE_POINTS[h.grade] || 0);
+        const p = getPoint(h);
         return acc + ((Number(h.sks) || 0) * p);
       }, 0);
       const gpa = histTotalSks > 0 ? (totalQualityPoints / histTotalSks).toFixed(2) : '0.00';
@@ -1732,19 +1906,19 @@
       if (honorBadge) {
         if (histTotalSks === 0) {
           honorBadge.innerText = '-';
-          honorBadge.className = 'sticker-badge bg-zinc-200 text-zinc-700 px-2 py-0.5 rounded text-[10px] font-bold mt-1';
+          honorBadge.className = 'sticker-badge bg-zinc-200 text-zinc-700 px-2 py-0.5 rounded-lg text-[10px] font-bold mt-1';
         } else if (numGpa >= 3.51) {
           honorBadge.innerText = 'Cum Laude';
-          honorBadge.className = 'sticker-badge bg-brand-green text-black px-2.5 py-0.5 rounded-md text-[10px] font-black inline-block mt-1';
+          honorBadge.className = 'sticker-badge bg-brand-green text-black px-2.5 py-0.5 rounded-lg text-[10px] font-black inline-block mt-1';
         } else if (numGpa >= 3.00) {
           honorBadge.innerText = 'Sangat Memuaskan';
-          honorBadge.className = 'sticker-badge bg-brand-blue text-black px-2.5 py-0.5 rounded-md text-[10px] font-black inline-block mt-1';
+          honorBadge.className = 'sticker-badge bg-brand-blue text-black px-2.5 py-0.5 rounded-lg text-[10px] font-black inline-block mt-1';
         } else if (numGpa >= 2.76) {
           honorBadge.innerText = 'Memuaskan';
-          honorBadge.className = 'sticker-badge bg-brand-yellow text-black px-2.5 py-0.5 rounded-md text-[10px] font-black inline-block mt-1';
+          honorBadge.className = 'sticker-badge bg-brand-yellow text-black px-2.5 py-0.5 rounded-lg text-[10px] font-black inline-block mt-1';
         } else {
           honorBadge.innerText = 'Cukup';
-          honorBadge.className = 'sticker-badge bg-zinc-200 text-zinc-800 px-2.5 py-0.5 rounded-md text-[10px] font-bold inline-block mt-1';
+          honorBadge.className = 'sticker-badge bg-zinc-200 text-zinc-800 px-2.5 py-0.5 rounded-lg text-[10px] font-bold inline-block mt-1';
         }
       }
     }
@@ -1766,7 +1940,7 @@
         let rowHtml = `
           <div class="p-3 bg-brand-bg rounded-xl neo-border flex flex-col justify-center items-center text-center shadow-neo-sm">
             <span class="font-heading font-black text-sm tracking-tight">${escapeHTML(sess.name)}</span>
-            <span class="text-xs font-bold text-zinc-700 mt-1 bg-white px-2 py-0.5 rounded-md neo-border">${escapeHTML(sess.start)} - ${escapeHTML(sess.end)}</span>
+            <span class="text-xs font-bold text-zinc-700 mt-1 bg-white px-2 py-0.5 rounded-lg neo-border">${escapeHTML(sess.start)} - ${escapeHTML(sess.end)}</span>
           </div>
         `;
 
@@ -1792,22 +1966,23 @@
             matchingCourses.forEach(c => {
               const isClash = clashSet.has(c.id);
               const cardBg = isClash ? 'bg-brand-red text-black' : 'bg-white text-black';
-              const borderCls = isClash ? 'border-2 border-black ring-2 ring-red-500' : 'neo-border';
+              const borderCls = 'neo-border';
 
               rowHtml += `
                 <div class="${cardBg} ${borderCls} p-3 rounded-xl text-left shadow-neo-sm relative group flex flex-col justify-between">
-                  ${isClash ? `<span class="sticker-badge bg-black text-brand-yellow text-[10px] px-1.5 py-0.5 rounded absolute -top-2.5 -right-1 rotate-2 animate-pulse">⚠️ BENTROK</span>` : ''}
+                  ${isClash ? `<span class="sticker-badge bg-black text-brand-yellow text-[10px] px-1.5 py-0.5 rounded-lg absolute -top-2.5 -right-1 rotate-2 animate-pulse">⚠️ BENTROK</span>` : ''}
                   <div>
                     <div class="font-extrabold text-xs leading-snug line-clamp-2">${escapeHTML(c.name)}</div>
                     <div class="text-[11px] font-bold text-zinc-700 mt-1">${c.sks} SKS • ${escapeHTML(c.startTime)}-${escapeHTML(c.endTime)}</div>
                     <div class="text-[10px] text-zinc-600 font-medium truncate mt-0.5">${escapeHTML(c.lecturer || 'Dosen -')}</div>
+                    ${c.room ? `<div class="text-[10px] text-zinc-800 font-bold truncate mt-0.5 flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3 text-zinc-600 shrink-0"></i><span>${escapeHTML(c.room)}</span></div>` : ''}
                   </div>
                   
                   <div class="mt-2.5 pt-1.5 border-t border-black/20 flex items-center justify-end gap-1.5">
                     <button onclick="openEditCourseModal('${c.id}')" class="p-1.5 rounded-lg bg-brand-yellow neo-border text-xs hover:scale-105 transition-transform" title="Edit">
                       <i data-lucide="edit-2" class="w-3 h-3"></i>
                     </button>
-                    <button onclick="deleteCourse('${c.id}')" class="p-1.5 rounded-lg bg-brand-red text-white neo-border text-xs hover:scale-105 transition-transform" title="Hapus">
+                    <button onclick="deleteCourse('${c.id}')" class="p-1.5 rounded-lg bg-brand-red text-black neo-border text-xs hover:scale-105 transition-transform" title="Hapus">
                       <i data-lucide="trash-2" class="w-3 h-3"></i>
                     </button>
                   </div>
@@ -1844,7 +2019,7 @@
       filtered.forEach((course) => {
         const isClash = clashSet.has(course.id);
         const card = document.createElement('div');
-        card.className = `neo-card neo-card-interactive p-5 rounded-2xl relative flex flex-col justify-between ${isClash ? 'bg-red-50 border-red-600 ring-2 ring-red-500' : 'bg-white'}`;
+        card.className = `neo-card neo-card-interactive p-5 rounded-2xl relative flex flex-col justify-between ${isClash ? 'bg-brand-red' : 'bg-white'}`;
 
         card.innerHTML = `
           <div>
@@ -1875,6 +2050,10 @@
                 <i data-lucide="user" class="w-4 h-4 text-zinc-500 shrink-0"></i>
                 <span class="truncate">${escapeHTML(course.lecturer || 'Dosen Pengampu Belum Diatur')}</span>
               </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="map-pin" class="w-4 h-4 text-zinc-500 shrink-0"></i>
+                <span class="truncate">${escapeHTML(course.room || 'Ruangan Belum Diatur')}</span>
+              </div>
             </div>
           </div>
 
@@ -1884,7 +2063,7 @@
               <button onclick="openEditCourseModal('${course.id}')" class="neo-btn px-3 py-1.5 bg-brand-yellow rounded-xl text-xs flex items-center gap-1.5">
                 <i data-lucide="edit" class="w-3.5 h-3.5"></i> Edit
               </button>
-              <button onclick="deleteCourse('${course.id}')" class="neo-btn px-3 py-1.5 bg-brand-red text-white rounded-xl text-xs flex items-center gap-1.5">
+              <button onclick="deleteCourse('${course.id}')" class="neo-btn px-3 py-1.5 bg-brand-red text-black rounded-xl text-xs flex items-center gap-1.5">
                 <i data-lucide="trash" class="w-3.5 h-3.5"></i> Hapus
               </button>
             </div>
@@ -1965,17 +2144,17 @@
         if (isPast) {
           // Past semester: compact button without "LAMPAU" badge
           if (isActive) {
-            btn.className = 'neo-btn px-3 py-2 rounded-xl text-xs bg-brand-yellow font-black border-2 border-black flex items-center gap-1.5 shrink-0 shadow-neo-xs whitespace-nowrap';
+            btn.className = 'neo-btn px-3 py-2 rounded-xl text-xs bg-brand-yellow font-black border-2 border-black flex items-center gap-1.5 shrink-0 shadow-neo-sm whitespace-nowrap';
             btn.innerHTML = `
               <span>Sem ${sem}</span>
-              <span class="text-[9px] bg-black text-white px-1.5 py-0.5 rounded font-black">${totalSks} SKS</span>
+              <span class="text-[10px] bg-black text-white px-1.5 py-0.5 rounded-lg font-black">${totalSks} SKS</span>
             `;
           } else {
             btn.className = 'neo-btn px-2.5 py-2 rounded-xl text-xs font-bold bg-zinc-100 text-zinc-700 hover:text-black hover:bg-zinc-200 border-2 border-zinc-400 hover:border-black flex items-center gap-1 shrink-0 transition-all whitespace-nowrap';
             btn.innerHTML = `
               <span class="text-[10px] text-zinc-400 font-bold">✓</span>
               <span>Sem ${sem}</span>
-              ${totalSks > 0 ? `<span class="text-[9px] bg-zinc-200 text-zinc-800 px-1 py-0.2 rounded font-semibold">${totalSks}</span>` : ''}
+              ${totalSks > 0 ? `<span class="text-[10px] bg-zinc-200 text-zinc-800 px-1 py-0.5 rounded-lg font-semibold">${totalSks}</span>` : ''}
             `;
           }
           btn.title = `Semester ${sem} (Selesai - ${totalSks} SKS) • Klik untuk membuka`;
@@ -1988,13 +2167,13 @@
           }
 
           let activeBadge = isCurrentActiveSem
-            ? `<span class="sticker-badge bg-black text-brand-yellow px-1.5 py-0.5 rounded-md text-[9px] font-black">⭐ AKTIF</span>`
+            ? `<span class="sticker-badge bg-black text-brand-yellow px-1.5 py-0.5 rounded-lg text-[10px] font-black">⭐ AKTIF</span>`
             : '';
 
           btn.innerHTML = `
             ${activeBadge}
             <span>Semester ${sem}</span>
-            <span class="sticker-badge ${isActive ? 'bg-black text-white' : 'bg-zinc-200 text-zinc-800'} px-2 py-0.5 rounded-md text-[10px]">
+            <span class="sticker-badge ${isActive ? 'bg-black text-white' : 'bg-zinc-200 text-zinc-800'} px-2 py-0.5 rounded-lg text-[10px]">
               ${totalSks} SKS
             </span>
           `;
@@ -2080,7 +2259,7 @@
         let rowHtml = `
           <div class="p-3 bg-brand-bg rounded-xl neo-border flex flex-col justify-center items-center text-center shadow-neo-sm">
             <span class="font-heading font-black text-sm tracking-tight">${escapeHTML(sess.name)}</span>
-            <span class="text-xs font-bold text-zinc-700 mt-1 bg-white px-2 py-0.5 rounded-md neo-border">${escapeHTML(sess.start)} - ${escapeHTML(sess.end)}</span>
+            <span class="text-xs font-bold text-zinc-700 mt-1 bg-white px-2 py-0.5 rounded-lg neo-border">${escapeHTML(sess.start)} - ${escapeHTML(sess.end)}</span>
           </div>
         `;
 
@@ -2115,15 +2294,15 @@
                 if (isClash) {
                   cardBg = 'bg-brand-red text-black';
                   borderCls = 'border-2 border-black ring-2 ring-red-500';
-                  badgeHtml = `<span class="sticker-badge bg-black text-brand-yellow text-[10px] px-1.5 py-0.5 rounded absolute -top-2.5 -right-1 rotate-2 animate-pulse">⚠️ BENTROK</span>`;
+                  badgeHtml = `<span class="sticker-badge bg-black text-brand-yellow text-[10px] px-1.5 py-0.5 rounded-lg absolute -top-2.5 -right-1 rotate-2 animate-pulse">⚠️ BENTROK</span>`;
                 } else {
                   cardBg = 'bg-white text-black';
-                  badgeHtml = `<span class="sticker-badge bg-brand-yellow text-black text-[9px] px-1.5 py-0.5 rounded absolute -top-2.5 -right-1">${escapeHTML(c.classCode || 'Kelas A')}</span>`;
+                  badgeHtml = `<span class="sticker-badge bg-brand-yellow text-black text-[10px] px-1.5 py-0.5 rounded-lg absolute -top-2.5 -right-1">${escapeHTML(c.classCode || 'Kelas A')}</span>`;
                 }
               } else {
                 cardBg = 'bg-zinc-50/90 text-zinc-700 hover:bg-white';
                 borderCls = 'border-2 border-dashed border-zinc-400 hover:border-black';
-                badgeHtml = `<span class="sticker-badge bg-zinc-300 text-zinc-800 text-[9px] px-1.5 py-0.5 rounded absolute -top-2.5 -right-1">CADANGAN: ${escapeHTML(c.classCode || 'Kelas B')}</span>`;
+                badgeHtml = `<span class="sticker-badge bg-zinc-300 text-zinc-800 text-[10px] px-1.5 py-0.5 rounded-lg absolute -top-2.5 -right-1">CADANGAN: ${escapeHTML(c.classCode || 'Kelas B')}</span>`;
               }
 
               rowHtml += `
@@ -2137,6 +2316,7 @@
                       ${c.sks} SKS • ${escapeHTML(c.startTime)}-${escapeHTML(c.endTime)}
                     </div>
                     <div class="text-[10px] text-zinc-500 font-medium truncate mt-0.5">${escapeHTML(c.lecturer || 'Dosen -')}</div>
+                    ${c.room ? `<div class="text-[10px] text-zinc-700 font-bold truncate mt-0.5 flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3 text-zinc-500 shrink-0"></i><span>${escapeHTML(c.room)}</span></div>` : ''}
                   </div>
                   
                   <div class="mt-2.5 pt-1.5 border-t border-black/20 flex flex-wrap items-center justify-between gap-1">
@@ -2155,7 +2335,7 @@
                       <button onclick="openEditSimulationCourseModal('${c.id}')" class="p-1.5 rounded-lg bg-brand-yellow neo-border text-xs hover:scale-105 transition-transform" title="Edit">
                         <i data-lucide="edit-2" class="w-3 h-3"></i>
                       </button>
-                      <button onclick="deleteSimulationCourse('${c.id}')" class="p-1.5 rounded-lg bg-brand-red text-white neo-border text-xs hover:scale-105 transition-transform" title="Hapus">
+                      <button onclick="deleteSimulationCourse('${c.id}')" class="p-1.5 rounded-lg bg-brand-red text-black neo-border text-xs hover:scale-105 transition-transform" title="Hapus">
                         <i data-lucide="trash-2" class="w-3 h-3"></i>
                       </button>
                     </div>
@@ -2249,6 +2429,10 @@
                 <i data-lucide="user" class="w-4 h-4 text-zinc-500 shrink-0"></i>
                 <span class="truncate">${escapeHTML(course.lecturer || 'Dosen Pengampu Belum Diatur')}</span>
               </div>
+              <div class="flex items-center gap-2">
+                <i data-lucide="map-pin" class="w-4 h-4 text-zinc-500 shrink-0"></i>
+                <span class="truncate">${escapeHTML(course.room || 'Ruangan Belum Diatur')}</span>
+              </div>
             </div>
           </div>
 
@@ -2269,7 +2453,7 @@
               <button onclick="openEditSimulationCourseModal('${course.id}')" class="neo-btn px-3 py-1.5 bg-brand-yellow rounded-xl text-xs flex items-center gap-1.5">
                 <i data-lucide="edit" class="w-3.5 h-3.5"></i> Edit
               </button>
-              <button onclick="deleteSimulationCourse('${course.id}')" class="neo-btn px-3 py-1.5 bg-brand-red text-white rounded-xl text-xs flex items-center gap-1.5">
+              <button onclick="deleteSimulationCourse('${course.id}')" class="neo-btn px-3 py-1.5 bg-brand-red text-black rounded-xl text-xs flex items-center gap-1.5">
                 <i data-lucide="trash" class="w-3.5 h-3.5"></i> Hapus
               </button>
             </div>
@@ -2280,8 +2464,8 @@
       });
     }
 
-    function switchSimulationSemester(sem) {
-      appState.activeSimulationSemester = Number(sem);
+    function switchSimulationSemester(semester) {
+      appState.activeSimulationSemester = Number(semester);
       renderSimulationView();
       if (window.gsap) {
         gsap.from('#simulation-content-panel', { opacity: 0, y: 8, duration: 0.2, ease: 'power2.out' });
@@ -2297,15 +2481,15 @@
       const btnList = document.getElementById('sim-btn-view-list');
 
       if (mode === 'matrix') {
-        matrix.classList.remove('hidden');
-        list.classList.add('hidden');
-        btnMatrix.className = 'px-3.5 py-1.5 text-xs font-extrabold rounded-lg bg-brand-yellow neo-border';
-        btnList.className = 'px-3.5 py-1.5 text-xs font-bold rounded-lg hover:bg-zinc-200 transition-colors';
+        if (matrix) matrix.classList.remove('hidden');
+        if (list) list.classList.add('hidden');
+        if (btnMatrix) btnMatrix.className = 'px-3.5 py-1.5 text-xs font-extrabold rounded-lg bg-brand-yellow neo-border';
+        if (btnList) btnList.className = 'px-3.5 py-1.5 text-xs font-bold rounded-lg border-2 border-transparent hover:bg-zinc-200 transition-colors';
       } else {
-        matrix.classList.add('hidden');
-        list.classList.remove('hidden');
-        btnList.className = 'px-3.5 py-1.5 text-xs font-extrabold rounded-lg bg-brand-yellow neo-border';
-        btnMatrix.className = 'px-3.5 py-1.5 text-xs font-bold rounded-lg hover:bg-zinc-200 transition-colors';
+        if (matrix) matrix.classList.add('hidden');
+        if (list) list.classList.remove('hidden');
+        if (btnList) btnList.className = 'px-3.5 py-1.5 text-xs font-extrabold rounded-lg bg-brand-yellow neo-border';
+        if (btnMatrix) btnMatrix.className = 'px-3.5 py-1.5 text-xs font-bold rounded-lg border-2 border-transparent hover:bg-zinc-200 transition-colors';
       }
       if (window.lucide) lucide.createIcons();
     }
@@ -2339,17 +2523,19 @@
       }
 
       if (confirm(`Terapkan ${semCourses.length} mata kuliah pilihan utama dari Semester ${currentSem} ke Jadwal KRS Utama?\n\nJadwal KRS aktif sebelumnya akan digantikan.`)) {
-        appState.courses = semCourses.map((c, i) => ({
-          id: `crs-${Date.now()}-${i}`,
+        appState.activeDayFilter = 'ALL';
+        appState.courses = semCourses.map((c, i) => sanitizeCourse({
+          id: generateId('crs') + '-' + i,
           name: c.classCode ? `${c.name} (${c.classCode})` : c.name,
-          sks: typeof c.sks === 'number' ? c.sks : (Number(c.sks) >= 0 ? Number(c.sks) : 0),
+          sks: c.sks,
           day: c.day,
           lecturer: c.lecturer,
+          room: c.room,
           isCustomTime: c.isCustomTime,
           sessionId: c.sessionId,
           startTime: c.startTime,
           endTime: c.endTime
-        }));
+        }, i) || null).filter(Boolean);
 
         saveToStorage(STORAGE_KEYS.COURSES, appState.courses);
         renderAll();
@@ -2433,12 +2619,12 @@
           const count = appState.simulations.filter(c => Number(c.semester) === sem).length;
           const isSelected = selected.includes(sem);
           chipsHtml += `
-            <label class="flex items-center justify-between p-2 rounded-xl border-2 border-black cursor-pointer select-none transition-all ${isSelected ? 'bg-yellow-300 font-black shadow-neo-xs scale-[1.02]' : 'bg-white font-bold opacity-80 hover:opacity-100 hover:bg-zinc-50'}">
+            <label class="flex items-center justify-between p-2 rounded-xl border-2 border-black cursor-pointer select-none transition-all ${isSelected ? 'bg-brand-yellow font-black shadow-neo-sm scale-[1.02]' : 'bg-white font-bold opacity-80 hover:opacity-100 hover:bg-zinc-50'}">
               <div class="flex items-center gap-1.5">
                 <input type="checkbox" ${isSelected ? 'checked' : ''} onchange="toggleExportSemester(${sem})" class="accent-black w-3.5 h-3.5">
                 <span class="text-xs">Sem ${sem}</span>
               </div>
-              <span class="text-[10px] px-1.5 py-0.5 rounded-md ${count > 0 ? (isSelected ? 'bg-black text-white font-black' : 'bg-zinc-800 text-white font-bold') : 'bg-zinc-200 text-zinc-600 font-semibold'}">
+              <span class="text-[10px] px-1.5 py-0.5 rounded-lg ${count > 0 ? (isSelected ? 'bg-black text-white font-black' : 'bg-zinc-800 text-white font-bold') : 'bg-zinc-200 text-zinc-600 font-semibold'}">
                 ${count}
               </span>
             </label>
@@ -2456,14 +2642,14 @@
       if (selected.length === 0) {
         previewContainer.innerHTML = `
           <div class="p-12 text-center bg-zinc-50 rounded-2xl border-2 border-dashed border-zinc-300 my-4 space-y-3">
-            <div class="w-12 h-12 rounded-2xl bg-yellow-300 border-2 border-black flex items-center justify-center mx-auto shadow-neo-sm">
+            <div class="w-12 h-12 rounded-2xl bg-brand-yellow border-2 border-black flex items-center justify-center mx-auto shadow-neo-sm">
               <i data-lucide="layers" class="w-6 h-6 text-black"></i>
             </div>
             <h3 class="font-heading font-black text-base uppercase text-zinc-800">Tidak Ada Semester yang Dipilih</h3>
             <p class="text-xs text-zinc-600 font-semibold max-w-md mx-auto">
               Silakan centang satu atau beberapa semester pada bilah pilihan di atas untuk menampilkan dan mencetak laporan jadwal.
             </p>
-            <button type="button" onclick="setExportSemestersQuick('current')" class="neo-btn px-4 py-2 bg-yellow-300 rounded-xl text-xs font-black mt-2">
+            <button type="button" onclick="setExportSemestersQuick('current')" class="no-print neo-btn px-4 py-2 bg-brand-yellow rounded-xl text-xs font-black mt-2">
               Pilih Semester Aktif
             </button>
           </div>
@@ -2479,10 +2665,47 @@
         day: 'numeric'
       });
 
-      const PRINT_DAYS = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
+      const PRINT_DAYS = DAYS_OF_WEEK; // satu sumber kebenaran hari, layar & cetak
 
       // 3. Render content per selected semester
       let fullDocHtml = '';
+
+      // === SAMPUL DOKUMEN (1x untuk seluruh laporan) ===
+      fullDocHtml += `
+        <div class="print-cover page-break-after-print pb-8">
+          <div class="border-b-4 border-black pb-4 mb-6 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-brand-yellow border-2 border-black font-heading font-black text-xs uppercase tracking-wide">ScheduleFlow</span>
+                <span class="text-[11px] font-bold text-zinc-600">Dokumen Rencana Studi Mandiri</span>
+              </div>
+              <h1 class="font-heading font-black text-2xl text-black tracking-tight uppercase">
+                Laporan Simulasi KRS Multi-Semester
+              </h1>
+              <p class="text-sm text-zinc-600 font-semibold mt-1">Rekapitulasi rencana mata kuliah, opsi kelas paralel, dan analisis bentrok jadwal.</p>
+            </div>
+            <div class="text-right text-xs font-semibold text-zinc-800 bg-zinc-100 p-2.5 rounded-lg border-2 border-black shrink-0">
+              <div><strong>Tanggal Cetak:</strong> ${dateFormatted}</div>
+              <div><strong>Semester:</strong> ${selected.map(s => 'Sem ' + s).join(', ')}</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-6 text-xs font-bold text-black">
+            <div class="space-y-5">
+              <div class="border-b border-dashed border-zinc-400 pb-1">Nama Mahasiswa : ..................................</div>
+              <div class="border-b border-dashed border-zinc-400 pb-1">NIM : ..................................</div>
+              <div class="border-b border-dashed border-zinc-400 pb-1">Program Studi : ..................................</div>
+              <div class="border-b border-dashed border-zinc-400 pb-1">Tahun Akademik : ..................................</div>
+            </div>
+            <div class="text-[11px] text-zinc-600 font-semibold leading-relaxed">
+              <p><strong>Isi Laporan per Semester:</strong></p>
+              <p>1. Tabel rekapitulasi mata kuliah &amp; opsi kelas (utama dan cadangan).</p>
+              <p>2. Matriks kalender jadwal mingguan (Sesi vs Hari, Senin s/d Sabtu).</p>
+              <p>3. Detail bentrok jadwal pilihan utama (bila ada).</p>
+              <p class="mt-2">Tandai semester yang dicetak pada bilah pilihan di toolbar sebelum menekan tombol cetak.</p>
+            </div>
+          </div>
+        </div>
+      `;
 
       selected.forEach((sem, semIdx) => {
         const semCourses = appState.simulations.filter(c => Number(c.semester) === sem);
@@ -2510,28 +2733,33 @@
               <td class="py-2.5 px-3 font-bold ${isClash ? (isSelected ? 'text-red-700' : 'text-orange-900 font-extrabold') : 'text-black'} align-middle">
                 ${escapeHTML(c.name)}
               </td>
-              <td class="py-2.5 px-2.5 text-center align-middle whitespace-nowrap">
-                <span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded text-xs font-black border border-black ${isSelected ? 'bg-yellow-300 text-black' : (isClash ? 'bg-orange-200 text-orange-900 border-orange-600' : 'bg-zinc-200 text-zinc-700')}">
+              <td class="py-2 px-2.5 text-center align-middle whitespace-nowrap">
+                <span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded-lg text-xs font-black border-2 border-black ${isSelected ? 'bg-brand-yellow text-black' : (isClash ? 'bg-orange-200 text-orange-900 border-orange-600' : 'bg-zinc-200 text-zinc-700')}">
                   ${escapeHTML(c.classCode || 'Kelas A')}
                 </span>
               </td>
-              <td class="py-2.5 px-2.5 text-center font-black align-middle whitespace-nowrap">${c.sks} SKS</td>
-              <td class="py-2.5 px-2.5 text-center font-bold align-middle whitespace-nowrap">${escapeHTML(c.day)}</td>
-              <td class="py-2.5 px-2.5 text-center font-extrabold text-zinc-900 align-middle whitespace-nowrap">${escapeHTML(sessionText)}</td>
-              <td class="py-2.5 px-3 text-zinc-700 font-medium text-xs align-middle">${escapeHTML(c.lecturer || '-')}</td>
-              <td class="py-2.5 px-2.5 text-center align-middle whitespace-nowrap">
-                <span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded text-[11px] font-bold border ${isSelected ? 'bg-green-100 text-green-900 border-green-700' : 'bg-zinc-100 text-zinc-600 border-zinc-400'}">
+              <td class="py-2 px-2.5 text-center font-black align-middle whitespace-nowrap">${c.sks} SKS</td>
+              <td class="py-2 px-2.5 text-center font-bold align-middle whitespace-nowrap">${escapeHTML(c.day)}</td>
+              <td class="py-2 px-2.5 text-center font-extrabold text-zinc-900 align-middle">
+                <div class="text-[11px] leading-tight">${escapeHTML(sessionText)}</div>
+              </td>
+              <td class="py-2 px-3 text-zinc-700 font-medium text-xs align-middle">
+                <div class="font-bold text-black">${escapeHTML(c.lecturer || '-')}</div>
+                ${c.room ? `<div class="text-[10px] text-zinc-500 font-semibold mt-0.5">Ruang: ${escapeHTML(c.room)}</div>` : ''}
+              </td>
+              <td class="py-2 px-2.5 text-center align-middle whitespace-nowrap">
+                <span class="inline-block whitespace-nowrap px-2.5 py-0.5 rounded-lg text-[11px] font-bold border-2 ${isSelected ? 'bg-white text-black border-black' : 'bg-white text-zinc-700 border-zinc-400 border-dashed'}">
                   ${isSelected ? 'Pilihan Utama' : 'Opsi Cadangan'}
                 </span>
               </td>
-              <td class="py-2.5 px-2.5 text-center align-middle whitespace-nowrap">
+              <td class="py-2 px-2.5 text-center align-middle whitespace-nowrap">
                 ${isClash ? `
-                  <span class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-0.5 rounded ${isSelected ? 'bg-red-600 text-white' : 'bg-orange-500 text-white'} font-black text-[11px] border ${isSelected ? 'border-red-800' : 'border-orange-700'}">
-                    ⚠️ Bentrok
+                  <span class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-0.5 rounded-lg ${isSelected ? 'bg-red-600 text-white border-2 border-black' : 'bg-orange-500 text-white border-2 border-black'} font-black text-[11px]">
+                    ${isSelected ? 'BENTROK' : 'BENTROK (CADANGAN)'}
                   </span>
                 ` : `
-                  <span class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-0.5 rounded bg-zinc-100 text-zinc-800 font-bold text-[11px] border border-zinc-300">
-                    ✅ Aman
+                  <span class="inline-flex items-center gap-1 whitespace-nowrap px-2.5 py-0.5 rounded-lg bg-white text-black font-black text-[11px] border-2 border-black">
+                    Aman
                   </span>
                 `}
               </td>
@@ -2545,9 +2773,9 @@
           let clashListItems = '';
           activeClashPairs.forEach((pair) => {
             clashListItems += `
-              <li class="p-2 rounded-lg bg-white border border-red-400 text-xs text-zinc-900 font-medium">
+              <li class="p-2 rounded-lg bg-white border-2 border-red-400 text-xs text-zinc-900 font-medium">
                 <div class="font-bold text-red-700">
-                  • ${pair.day}: <span class="text-black font-extrabold">${escapeHTML(pair.course1.name)} (${escapeHTML(pair.course1.classCode || 'Kelas A')})</span> [${pair.session1}] bertabrakan dengan <span class="text-black font-extrabold">${escapeHTML(pair.course2.name)} (${escapeHTML(pair.course2.classCode || 'Kelas A')})</span> [${pair.session2}]
+                  • ${pair.day}: <span class="text-black font-extrabold">${escapeHTML(pair.course1.name)} (${escapeHTML(pair.course1.classCode || 'Kelas A')})</span> [${escapeHTML(pair.session1)}] bertabrakan dengan <span class="text-black font-extrabold">${escapeHTML(pair.course2.name)} (${escapeHTML(pair.course2.classCode || 'Kelas A')})</span> [${escapeHTML(pair.session2)}]
                 </div>
               </li>
             `;
@@ -2556,7 +2784,7 @@
           clashBoxHtml = `
             <div class="p-3 rounded-xl border-2 border-red-600 bg-red-50 space-y-1.5 my-3">
               <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded bg-red-600 text-white font-black text-xs">⚠️ PERINGATAN BENTROK</span>
+                <span class="px-2 py-0.5 rounded-lg bg-red-600 text-white font-black text-xs border-2 border-black">PERINGATAN BENTROK</span>
                 <h4 class="font-heading font-black text-sm text-red-950 uppercase tracking-tight">Detail Bentrok Jadwal Semester ${sem} (${activeClashesCount} Kasus Terdeteksi)</h4>
               </div>
               <p class="text-xs text-red-900 font-medium">
@@ -2567,10 +2795,19 @@
               </ul>
             </div>
           `;
+        } else if (semCourses.length > 0 && backupClashPairs.length > 0) {
+          clashBoxHtml = `
+            <div class="p-2.5 rounded-xl border-2 border-orange-500 bg-orange-50 text-orange-900 space-y-1 my-3 text-xs font-bold">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-lg bg-orange-500 text-white font-black text-xs border-2 border-black">INFO</span>
+                <span>Pilihan utama bebas bentrok. ${backupClashPairs.length} opsi cadangan bertabrakan dengan jadwal pilihan utama (lihat kolom Status).</span>
+              </div>
+            </div>
+          `;
         } else if (semCourses.length > 0) {
           clashBoxHtml = `
             <div class="p-2.5 rounded-xl border-2 border-green-600 bg-green-50 text-green-900 flex items-center gap-2.5 my-3 text-xs font-bold">
-              <span class="px-2 py-0.5 rounded bg-green-600 text-white font-black text-xs">STATUS JADWAL</span>
+              <span class="px-2 py-0.5 rounded-lg bg-green-600 text-white font-black text-xs border-2 border-black">STATUS JADWAL</span>
               <span>Seluruh mata kuliah pilihan utama pada <strong>Semester ${sem}</strong> bebas dari bentrok jadwal.</span>
             </div>
           `;
@@ -2579,7 +2816,7 @@
         // Timetable Matrix for this semester (5 Workdays: Senin - Jumat)
         let matrixRowsHtml = '';
         appState.sessions.forEach((sess) => {
-          matrixRowsHtml += `<tr class="border-b border-black text-xs"><td class="p-2.5 font-black bg-zinc-100 border-r border-black text-center align-middle whitespace-nowrap w-24">${escapeHTML(sess.name)}</td>`;
+          matrixRowsHtml += `<tr class="border-b border-black text-xs"><td class="p-2.5 bg-zinc-100 border-r border-black text-center align-middle whitespace-nowrap w-24"><div class="font-black">${escapeHTML(sess.name)}</div><div class="text-[10px] font-bold text-zinc-600 mt-0.5">${escapeHTML(sess.start)} - ${escapeHTML(sess.end)}</div></td>`;
 
           const sessStartMin = timeToMinutes(sess.start);
           const sessEndMin = timeToMinutes(sess.end);
@@ -2593,17 +2830,17 @@
             });
 
             if (match.length === 0) {
-              matrixRowsHtml += `<td class="p-2 border-r border-black text-center text-zinc-300 text-[10px] font-medium align-middle">-</td>`;
+              matrixRowsHtml += `<td class="p-2 border-r border-black text-center text-zinc-400 text-[10px] font-medium align-middle">-</td>`;
             } else {
               let cellContent = '';
               match.forEach((c) => {
                 const isSelected = c.isActive !== false;
                 const isClash = clashCourseIds.has(c.id);
                 cellContent += `
-                  <div class="p-2 rounded border border-black text-left mb-1.5 ${isClash ? (isSelected ? 'bg-red-200 text-red-900 font-bold border-red-600' : 'bg-orange-100 text-orange-950 font-bold border-dashed border-orange-500') : (isSelected ? 'bg-yellow-100 text-black font-bold' : 'bg-zinc-100 text-zinc-600')}">
+                  <div class="p-2 rounded-lg border-2 text-left mb-1.5 leading-tight ${isClash ? (isSelected ? 'bg-red-200 text-red-900 font-bold border-red-600' : 'bg-orange-100 text-orange-950 font-bold border-dashed border-orange-500') : (isSelected ? 'bg-brand-yellow text-black font-bold border-black' : 'bg-zinc-100 text-zinc-600 border-dashed border-zinc-400')}">
                     <div class="text-[11px] leading-tight font-extrabold flex items-center justify-between gap-1">
                       <span>${escapeHTML(c.name)}</span>
-                      ${isClash ? `<span class="text-[9px] text-red-700 font-black shrink-0">⚠️ BENTROK</span>` : ''}
+                      ${isClash ? `<span class="text-[10px] text-red-700 font-black shrink-0">BENTROK</span>` : ''}
                     </div>
                     <div class="text-[10px] font-black text-zinc-700 mt-0.5">${escapeHTML(c.classCode || 'Kelas A')} • ${c.sks} SKS ${!isSelected ? '(Cadangan)' : ''}</div>
                   </div>
@@ -2626,7 +2863,7 @@
             ${semIdx > 0 ? `
               <div class="no-print my-6 py-2.5 px-4 bg-zinc-100 border-2 border-dashed border-zinc-400 rounded-xl text-center">
                 <span class="text-xs font-black text-zinc-700 uppercase tracking-wider">
-                  📄 --- PEMBATAS SEMESTER: AWAL SEMESTER ${sem} (HALAMAN 1 DARI 2) --- 📄
+                  --- PEMBATAS SEMESTER: AWAL SEMESTER ${sem} (HALAMAN 1 DARI 2) ---
                 </span>
               </div>
             ` : ''}
@@ -2635,7 +2872,7 @@
             <div class="border-b-2 border-black pb-3 flex flex-wrap items-start justify-between gap-4">
               <div>
                 <div class="flex items-center gap-2 mb-1">
-                  <span class="px-2.5 py-0.5 rounded bg-yellow-300 border border-black font-heading font-black text-xs uppercase tracking-wide">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-brand-yellow border-2 border-black font-heading font-black text-xs uppercase tracking-wide">
                     Semester ${sem}
                   </span>
                   <span class="text-[11px] font-bold text-zinc-600">Dokumen Rencana Studi Mandiri (Hal. 1/2)</span>
@@ -2645,15 +2882,10 @@
                 </h2>
                 <p class="text-xs text-zinc-600 font-semibold mt-0.5">Rekapitulasi rencana mata kuliah, opsi kelas paralel, dan analisis bentrok jadwal.</p>
               </div>
-
-              <div class="text-right text-xs font-semibold text-zinc-800 bg-zinc-100 p-2 rounded-lg border border-black shrink-0">
-                <div><strong>Target Semester:</strong> <span class="font-black text-black">Semester ${sem}</span></div>
-                <div><strong>Tanggal Cetak:</strong> ${dateFormatted}</div>
-              </div>
             </div>
 
             <!-- META INFO BAR (4-COLUMNS WIDE) -->
-            <div class="grid grid-cols-4 gap-3 my-3 p-2.5 bg-zinc-50 rounded-xl border border-black text-xs font-bold">
+            <div class="grid grid-cols-4 gap-3 my-3 p-2.5 bg-zinc-50 rounded-xl border-2 border-black text-xs font-bold">
               <div>
                 <span class="text-[10px] text-zinc-500 uppercase block">Total SKS Utama</span>
                 <span class="text-base font-black text-black">${totalSks} SKS</span>
@@ -2669,7 +2901,7 @@
               <div>
                 <span class="text-[10px] text-zinc-500 uppercase block">Status Kelayakan</span>
                 <span class="text-xs font-black ${activeClashesCount > 0 ? 'text-red-600' : 'text-green-700'}">
-                  ${activeClashesCount > 0 ? `⚠️ ${activeClashesCount} Bentrok Jadwal` : (semCourses.length > 0 ? '✅ Jadwal Aman' : '-')}
+                  ${activeClashesCount > 0 ? `${activeClashesCount} Bentrok Jadwal` : (semCourses.length > 0 ? 'Jadwal Aman' : '-')}
                 </span>
               </div>
             </div>
@@ -2687,18 +2919,29 @@
                   1. Tabel Rekapitulasi Rencana Mata Kuliah & Opsi Kelas (Semester ${sem})
                 </h4>
                 <div class="overflow-x-auto border-2 border-black rounded-xl">
-                  <table class="w-full text-left border-collapse table-auto">
-                    <thead class="bg-yellow-300 border-b-2 border-black font-heading font-black text-xs uppercase tracking-wider text-black">
+                  <table class="w-full text-left border-collapse table-fixed">
+                    <colgroup>
+                      <col class="w-[3%]">
+                      <col class="w-[20%]">
+                      <col class="w-[9%]">
+                      <col class="w-[6%]">
+                      <col class="w-[8%]">
+                      <col class="w-[13%]">
+                      <col class="w-[17%]">
+                      <col class="w-[12%]">
+                      <col class="w-[12%]">
+                    </colgroup>
+                    <thead class="bg-brand-yellow border-b-2 border-black font-heading font-black text-xs uppercase tracking-wider text-black">
                       <tr>
-                        <th class="py-2.5 px-2.5 text-center w-10">#</th>
-                        <th class="py-2.5 px-3 min-w-[200px]">Mata Kuliah</th>
-                        <th class="py-2.5 px-2.5 text-center whitespace-nowrap">Kelas</th>
-                        <th class="py-2.5 px-2.5 text-center whitespace-nowrap">SKS</th>
-                        <th class="py-2.5 px-2.5 text-center whitespace-nowrap">Hari</th>
-                        <th class="py-2.5 px-2.5 text-center whitespace-nowrap">Sesi</th>
-                        <th class="py-2.5 px-3 min-w-[180px]">Dosen Pengampu</th>
-                        <th class="py-2.5 px-2.5 text-center whitespace-nowrap">Prioritas</th>
-                        <th class="py-2.5 px-2.5 text-center whitespace-nowrap">Status</th>
+                        <th class="py-2.5 px-2 text-center">#</th>
+                        <th class="py-2.5 px-2">Mata Kuliah</th>
+                        <th class="py-2.5 px-2 text-center">Kelas</th>
+                        <th class="py-2.5 px-2 text-center">SKS</th>
+                        <th class="py-2.5 px-2 text-center">Hari</th>
+                        <th class="py-2.5 px-2 text-center">Sesi</th>
+                        <th class="py-2.5 px-2">Dosen Pengampu</th>
+                        <th class="py-2.5 px-2 text-center">Prioritas</th>
+                        <th class="py-2.5 px-2 text-center">Status</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -2713,7 +2956,7 @@
           <!-- ON-SCREEN PREVIEW DIVIDER FOR PAGE 2 -->
           <div class="no-print my-6 py-2 px-4 bg-zinc-100 border-2 border-dashed border-zinc-400 rounded-xl text-center">
             <span class="text-xs font-black text-zinc-700 uppercase tracking-wider">
-              📄 --- PEMBATAS HALAMAN PDF: AWAL HALAMAN 2 (MATRIKS KALENDER JADWAL SENIN - JUMAT) --- 📄
+              --- PEMBATAS HALAMAN PDF: AWAL HALAMAN 2 (MATRIKS KALENDER JADWAL SENIN - SABTU) ---
             </span>
           </div>
 
@@ -2725,7 +2968,7 @@
             <div class="border-b-2 border-black pb-2.5 mb-3 flex flex-wrap items-start justify-between gap-4">
               <div>
                 <div class="flex items-center gap-2 mb-1">
-                  <span class="px-2.5 py-0.5 rounded bg-blue-300 border border-black font-heading font-black text-xs uppercase tracking-wide">
+                  <span class="px-2.5 py-0.5 rounded-lg bg-blue-300 border-2 border-black font-heading font-black text-xs uppercase tracking-wide">
                     Semester ${sem}
                   </span>
                   <span class="text-[11px] font-bold text-zinc-600">Jadwal Kuliah Mingguan (Hal. 2/2)</span>
@@ -2733,28 +2976,29 @@
                 <h2 class="font-heading font-black text-lg sm:text-xl text-black tracking-tight uppercase">
                   2. Matriks Kalender Jadwal Perkuliahan (Sesi vs Hari)
                 </h2>
-                <p class="text-xs text-zinc-600 font-semibold mt-0.5">Distribusi visual sesi perkuliahan mingguan (Senin s/d Jumat).</p>
+                <p class="text-xs text-zinc-600 font-semibold mt-0.5">Distribusi visual sesi perkuliahan mingguan (Senin s/d Sabtu).</p>
               </div>
 
-              <div class="flex items-center gap-2.5 text-xs font-bold bg-zinc-100 p-2 rounded-lg border border-black shrink-0">
-                <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-yellow-300 border border-black inline-block"></span> Pilihan Utama</span>
-                <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-zinc-200 border border-zinc-400 inline-block"></span> Opsi Cadangan</span>
-                <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded bg-red-500 border border-red-800 inline-block"></span> Bentrok</span>
+              <div class="flex items-center gap-2.5 text-xs font-bold bg-zinc-100 p-2 rounded-lg border-2 border-black shrink-0">
+                <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-lg bg-brand-yellow border-2 border-black inline-block"></span> Pilihan Utama</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-lg bg-zinc-100 border-2 border-dashed border-zinc-400 inline-block"></span> Opsi Cadangan</span>
+                <span class="inline-flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-lg bg-red-200 border-2 border-red-600 inline-block"></span> Bentrok</span>
               </div>
             </div>
 
-            <!-- TIMETABLE MATRIX TABLE (5 WORKDAYS: SENIN - JUMAT FULL WIDTH) -->
+            <!-- TIMETABLE MATRIX TABLE (6 DAYS: SENIN - SABTU FULL WIDTH) -->
             <div class="my-2">
               <div class="overflow-x-auto border-2 border-black rounded-xl">
-                <table class="w-full text-left border-collapse table-auto">
+                <table class="w-full text-left border-collapse table-fixed">
                   <thead class="bg-zinc-200 border-b-2 border-black font-heading font-black text-[11px] text-center uppercase tracking-wider">
                     <tr>
                       <th class="p-2.5 w-24 border-r border-black">SESI / JAM</th>
-                      <th class="p-2.5 border-r border-black bg-yellow-100 w-[18%]">SENIN</th>
-                      <th class="p-2.5 border-r border-black bg-blue-100 w-[18%]">SELASA</th>
-                      <th class="p-2.5 border-r border-black bg-green-100 w-[18%]">RABU</th>
-                      <th class="p-2.5 border-r border-black bg-purple-100 w-[18%]">KAMIS</th>
-                      <th class="p-2.5 bg-orange-100 w-[18%]">JUMAT</th>
+                      <th class="p-2.5 border-r border-black bg-yellow-100 w-[15%]">SENIN</th>
+                      <th class="p-2.5 border-r border-black bg-blue-100 w-[15%]">SELASA</th>
+                      <th class="p-2.5 border-r border-black bg-green-100 w-[15%]">RABU</th>
+                      <th class="p-2.5 border-r border-black bg-purple-100 w-[15%]">KAMIS</th>
+                      <th class="p-2.5 border-r border-black bg-orange-100 w-[15%]">JUMAT</th>
+                      <th class="p-2.5 bg-red-100 w-[15%]">SABTU</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -2766,6 +3010,29 @@
           </div>
         `;
       });
+
+      // === BLOK PENGESAHAN (1x di akhir laporan) ===
+      fullDocHtml += `
+        <div class="print-signature page-break-before-print pt-6">
+          <div class="border-t-2 border-black pt-4">
+            <h4 class="font-heading font-black text-xs uppercase tracking-tight text-zinc-900 mb-6">Pengesahan Rencana Studi</h4>
+            <div class="grid grid-cols-3 gap-8 text-center text-xs font-bold text-black">
+              <div>
+                <div class="h-16"></div>
+                <div class="border-t-2 border-black pt-1.5">Mahasiswa</div>
+              </div>
+              <div>
+                <div class="h-16"></div>
+                <div class="border-t-2 border-black pt-1.5">Penasihat Akademik</div>
+              </div>
+              <div>
+                <div class="h-16"></div>
+                <div class="border-t-2 border-black pt-1.5">Mengetahui, Ketua Program Studi</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
 
       previewContainer.innerHTML = fullDocHtml;
       if (window.lucide) lucide.createIcons();
@@ -2792,10 +3059,16 @@
       }
 
       document.title = `Laporan_Simulasi_KRS_${titleSemText}`;
-      window.print();
-      setTimeout(() => {
+      const restoreTitle = () => {
         document.title = originalTitle;
-      }, 1000);
+        window.removeEventListener('afterprint', restoreTitle);
+      };
+      window.addEventListener('afterprint', restoreTitle);
+      window.print();
+      // Fallback jika event afterprint tidak terpicu (browser lama)
+      setTimeout(() => {
+        if (document.title !== originalTitle) restoreTitle();
+      }, 60000);
     }
 
 
@@ -2807,17 +3080,17 @@
     function getGradeBadgeClass(grade) {
       switch (grade) {
         case 'A':
-          return 'bg-[#4ade80] text-black border border-black'; // Emerald Green
+          return 'bg-[#4ade80] text-black border-2 border-black'; // Emerald Green
         case 'A-':
-          return 'bg-[#38bdf8] text-black border border-black'; // Sky / Cyan Blue
+          return 'bg-[#38bdf8] text-black border-2 border-black'; // Sky / Cyan Blue
         case 'B+':
-          return 'bg-[#fde047] text-black border border-black'; // Bright Golden Yellow
+          return 'bg-[#fde047] text-black border-2 border-black'; // Bright Golden Yellow
         case 'B':
-          return 'bg-[#fb923c] text-black border border-black'; // Vibrant Orange
+          return 'bg-[#fb923c] text-black border-2 border-black'; // Vibrant Orange
         case 'B-':
-          return 'bg-[#c084fc] text-black border border-black'; // Lavender / Purple
+          return 'bg-[#c084fc] text-black border-2 border-black'; // Lavender / Purple
         default:
-          return 'bg-zinc-200 text-black border border-black';
+          return 'bg-zinc-200 text-black border-2 border-black';
       }
     }
 
@@ -2861,7 +3134,7 @@
           } else {
             el.innerHTML = order === 'desc' ? '▼' : '▲';
           }
-          el.className = 'text-[10px] font-black text-black bg-brand-yellow px-1.5 py-0.5 rounded border border-black shadow-neo-xs';
+          el.className = 'text-[10px] font-black text-black bg-brand-yellow px-1.5 py-0.5 rounded-lg border-2 border-black shadow-neo-sm';
         } else {
           el.innerHTML = '⇅';
           el.className = 'text-xs font-bold text-zinc-400 group-hover:text-black transition-colors';
@@ -2943,8 +3216,8 @@
         });
       } else if (appState.transcriptSortColumn === 'grade') {
         sortedList.sort((a, b) => {
-          const ptA = typeof GRADE_POINTS[a.grade] === 'number' ? GRADE_POINTS[a.grade] : (Number(a.point) || 0);
-          const ptB = typeof GRADE_POINTS[b.grade] === 'number' ? GRADE_POINTS[b.grade] : (Number(b.point) || 0);
+          const ptA = getPoint(a);
+          const ptB = getPoint(b);
           return appState.transcriptSortOrder === 'desc' ? (ptB - ptA) : (ptA - ptB);
         });
       } else if (appState.transcriptSortColumn === 'sks') {
@@ -2955,8 +3228,8 @@
         });
       } else if (appState.transcriptSortColumn === 'point') {
         sortedList.sort((a, b) => {
-          const ptA = typeof GRADE_POINTS[a.grade] === 'number' ? GRADE_POINTS[a.grade] : (Number(a.point) || 0);
-          const ptB = typeof GRADE_POINTS[b.grade] === 'number' ? GRADE_POINTS[b.grade] : (Number(b.point) || 0);
+          const ptA = getPoint(a);
+          const ptB = getPoint(b);
           const totA = (Number(a.sks) || 0) * ptA;
           const totB = (Number(b.sks) || 0) * ptB;
           return appState.transcriptSortOrder === 'desc' ? (totB - totA) : (totA - totB);
@@ -2982,7 +3255,7 @@
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-brand-bg/60 transition-colors';
 
-        const point = typeof GRADE_POINTS[item.grade] === 'number' ? GRADE_POINTS[item.grade] : (typeof item.point === 'number' ? item.point : 4.0);
+        const point = getPoint(item);
         const totalPoint = (point * (Number(item.sks) || 0)).toFixed(1);
 
         tr.innerHTML = `
@@ -2990,14 +3263,14 @@
           <td class="p-4 font-bold text-black text-sm">${escapeHTML(item.name)}</td>
           <td class="p-4 text-center font-extrabold text-sm">${item.sks} SKS</td>
           <td class="p-4 text-center">
-            <span class="sticker-badge ${getGradeBadgeClass(item.grade)} px-2.5 py-1 rounded-md text-xs font-black shadow-xs">${escapeHTML(item.grade)}</span>
+            <span class="sticker-badge ${getGradeBadgeClass(item.grade)} px-2.5 py-1 rounded-lg text-xs font-black shadow-neo-sm">${escapeHTML(item.grade)}</span>
           </td>
           <td class="p-4 text-center font-extrabold text-zinc-800 text-sm">${totalPoint}</td>
           <td class="p-4 text-right space-x-1.5 whitespace-nowrap">
             <button onclick="openEditHistoryModal('${item.id}')" class="p-2 rounded-xl bg-brand-blue neo-border hover:scale-105 inline-flex transition-transform" title="Edit">
               <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
             </button>
-            <button onclick="deleteHistory('${item.id}')" class="p-2 rounded-xl bg-brand-red text-white neo-border hover:scale-105 inline-flex transition-transform" title="Hapus">
+            <button onclick="deleteHistory('${item.id}')" class="p-2 rounded-xl bg-brand-red text-black neo-border hover:scale-105 inline-flex transition-transform" title="Hapus">
               <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
             </button>
           </td>
@@ -3027,7 +3300,7 @@
           const pageBtn = document.createElement('button');
           pageBtn.type = 'button';
           const isCurrent = p === currentPage;
-          pageBtn.className = `neo-btn w-8 h-8 rounded-lg text-xs flex items-center justify-center font-black ${isCurrent ? 'bg-brand-yellow text-black border-2 border-black shadow-neo-xs' : 'bg-white hover:bg-zinc-100 text-zinc-700'}`;
+          pageBtn.className = `neo-btn w-8 h-8 rounded-lg text-xs flex items-center justify-center font-black ${isCurrent ? 'bg-brand-yellow text-black border-2 border-black shadow-neo-sm' : 'bg-white hover:bg-zinc-100 text-zinc-700'}`;
           pageBtn.innerText = String(p);
           pageBtn.onclick = () => changeTranscriptPage(p);
           paginationBtns.appendChild(pageBtn);
@@ -3083,7 +3356,7 @@
             <button onclick="openEditSessionModal('${sess.id}')" class="neo-btn px-3 py-1.5 bg-white rounded-xl text-xs font-bold flex items-center gap-1.5">
               <i data-lucide="edit-2" class="w-3.5 h-3.5"></i> Edit
             </button>
-            <button onclick="deleteSession('${sess.id}')" class="neo-btn px-3 py-1.5 bg-brand-red text-white rounded-xl text-xs font-bold flex items-center gap-1.5">
+            <button onclick="deleteSession('${sess.id}')" class="neo-btn px-3 py-1.5 bg-brand-red text-black rounded-xl text-xs font-bold flex items-center gap-1.5">
               <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Hapus
             </button>
           </div>
@@ -3096,6 +3369,7 @@
        9. CHART.JS ANALYTICS ENGINE
        ========================================================== */
     function initGradeChart() {
+      if (!window.Chart) return; // CDN gagal → lewati grafik, jangan matikan render
       const ctx = document.getElementById('gradeChart').getContext('2d');
       gradeChartInstance = new Chart(ctx, {
         type: 'doughnut',
@@ -3169,7 +3443,7 @@
         renderSimulationView();
       } else if (tabId === 'transcript-view') {
         document.getElementById('tab-transcript-view').classList.remove('hidden');
-        document.getElementById('nav-transcript').className = 'neo-btn px-3 py-2 rounded-xl text-xs sm:text-sm bg-brand-purple text-white flex items-center gap-1.5 font-extrabold whitespace-nowrap shadow-neo';
+        document.getElementById('nav-transcript').className = 'neo-btn px-3 py-2 rounded-xl text-xs sm:text-sm bg-brand-purple text-black flex items-center gap-1.5 font-extrabold whitespace-nowrap shadow-neo';
         updateGradeChart();
       } else if (tabId === 'sessions-view') {
         document.getElementById('tab-sessions-view').classList.remove('hidden');
@@ -3193,12 +3467,12 @@
         matrixContainer.classList.remove('hidden');
         listContainer.classList.add('hidden');
         btnMatrix.className = 'px-3.5 py-1.5 text-xs font-extrabold rounded-lg bg-brand-yellow neo-border';
-        btnList.className = 'px-3.5 py-1.5 text-xs font-bold rounded-lg hover:bg-zinc-200 transition-colors';
+        btnList.className = 'px-3.5 py-1.5 text-xs font-bold rounded-lg border-2 border-transparent hover:bg-zinc-200 transition-colors';
       } else {
         matrixContainer.classList.add('hidden');
         listContainer.classList.remove('hidden');
         btnList.className = 'px-3.5 py-1.5 text-xs font-extrabold rounded-lg bg-brand-yellow neo-border';
-        btnMatrix.className = 'px-3.5 py-1.5 text-xs font-bold rounded-lg hover:bg-zinc-200 transition-colors';
+        btnMatrix.className = 'px-3.5 py-1.5 text-xs font-bold rounded-lg border-2 border-transparent hover:bg-zinc-200 transition-colors';
       }
       if (window.lucide) lucide.createIcons();
     }
@@ -3228,6 +3502,15 @@
       if (window.lucide) lucide.createIcons();
     }
 
+    // Esc menutup modal teratas yang terbuka (pola dismiss modal native)
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const openModals = [...document.querySelectorAll('div[id^="modal-"].flex')];
+      if (openModals.length === 0) return;
+      const top = openModals[openModals.length - 1];
+      if (top && top.id) closeModal(top.id);
+    });
+
     function closeModal(id) {
       const modal = document.getElementById(id);
       modal.classList.add('hidden');
@@ -3236,8 +3519,11 @@
 
     // Modal Course (KRS Aktif)
     function openAddCourseModal() {
-      document.getElementById('form-course').reset();
+      const form = document.getElementById('form-course');
+      if (form) form.reset();
       document.getElementById('course-id').value = '';
+      const roomInput = document.getElementById('course-room');
+      if (roomInput) roomInput.value = '';
       document.getElementById('course-sks').value = '3';
       document.getElementById('modal-course-title').innerText = 'Tambah Mata Kuliah';
       toggleCustomTimeFields(false);
@@ -3253,6 +3539,8 @@
       document.getElementById('course-sks').value = course.sks;
       document.getElementById('course-day').value = course.day;
       document.getElementById('course-lecturer').value = course.lecturer || '';
+      const roomInput = document.getElementById('course-room');
+      if (roomInput) roomInput.value = course.room || '';
       document.getElementById('toggle-custom-time').checked = course.isCustomTime;
       document.getElementById('course-session-id').value = course.sessionId || '';
       document.getElementById('course-start-time').value = course.startTime;
@@ -3294,6 +3582,7 @@
       const sks = sksInput === '' || isNaN(Number(sksInput)) ? 0 : Math.max(0, Number(sksInput));
       const day = document.getElementById('course-day').value;
       const lecturer = document.getElementById('course-lecturer').value.trim();
+      const room = (document.getElementById('course-room')?.value || '').trim();
       const isCustomTime = document.getElementById('toggle-custom-time').checked;
       let sessionId = document.getElementById('course-session-id').value;
       let startTime = document.getElementById('course-start-time').value;
@@ -3305,6 +3594,21 @@
           startTime = sess.start;
           endTime = sess.end;
         }
+      }
+
+      if (!name) {
+        showToast('Nama mata kuliah wajib diisi!', 'error');
+        return;
+      }
+
+      if (!isCustomTime && !sessionId) {
+        showToast('Pilih sesi standar atau aktifkan jam kustom!', 'error');
+        return;
+      }
+
+      if (!isCustomTime && !sessionId) {
+        showToast('Pilih sesi standar atau aktifkan jam kustom!', 'error');
+        return;
       }
 
       if (!startTime || !endTime) {
@@ -3320,13 +3624,13 @@
       if (id) {
         const idx = appState.courses.findIndex(c => c.id === id);
         if (idx !== -1) {
-          appState.courses[idx] = { id, name, sks, day, lecturer, isCustomTime, sessionId: isCustomTime ? '' : sessionId, startTime, endTime };
+          appState.courses[idx] = { id, name, sks, day, lecturer, room, isCustomTime, sessionId: isCustomTime ? '' : sessionId, startTime, endTime };
           showToast('Mata kuliah berhasil diperbarui!');
         }
       } else {
         const newCourse = {
-          id: 'crs-' + Date.now(),
-          name, sks, day, lecturer, isCustomTime,
+          id: generateId('crs'),
+          name, sks, day, lecturer, room, isCustomTime,
           sessionId: isCustomTime ? '' : sessionId,
           startTime, endTime
         };
@@ -3350,8 +3654,11 @@
 
     // Modal Simulation Course
     function openAddSimulationCourseModal() {
-      document.getElementById('form-sim-course').reset();
+      const form = document.getElementById('form-sim-course');
+      if (form) form.reset();
       document.getElementById('sim-course-id').value = '';
+      const roomInput = document.getElementById('sim-course-room');
+      if (roomInput) roomInput.value = '';
       document.getElementById('sim-course-semester').value = appState.activeSimulationSemester || 1;
       document.getElementById('sim-course-class').value = 'Kelas A';
       document.getElementById('sim-course-sks').value = '3';
@@ -3365,17 +3672,26 @@
       const course = appState.simulations.find(c => c.id === courseId);
       if (!course) return;
 
-      document.getElementById('form-sim-course').reset();
+      const form = document.getElementById('form-sim-course');
+      if (form) form.reset();
       document.getElementById('sim-course-id').value = '';
       document.getElementById('sim-course-semester').value = course.semester || 1;
       document.getElementById('sim-course-name').value = course.name;
       document.getElementById('sim-course-sks').value = course.sks;
       document.getElementById('sim-course-lecturer').value = course.lecturer || '';
+      const roomInput = document.getElementById('sim-course-room');
+      if (roomInput) roomInput.value = course.room || '';
 
       const siblings = appState.simulations.filter(
         c => Number(c.semester) === Number(course.semester) && c.name.trim().toLowerCase() === course.name.trim().toLowerCase()
       );
-      const nextLetter = String.fromCharCode(65 + siblings.length);
+      // Cari huruf kelas tertinggi yang belum terpakai agar tidak duplikat (mis. A, C → berikutnya D)
+      let maxLetter = 0;
+      siblings.forEach(s => {
+        const m = /Kelas\s*([A-Z])/i.exec(s.classCode || '');
+        if (m) maxLetter = Math.max(maxLetter, m[1].toUpperCase().charCodeAt(0) - 64);
+      });
+      const nextLetter = String.fromCharCode(65 + maxLetter);
       document.getElementById('sim-course-class').value = `Kelas ${nextLetter}`;
       document.getElementById('sim-course-is-active').checked = false;
 
@@ -3396,6 +3712,8 @@
       document.getElementById('sim-course-sks').value = course.sks;
       document.getElementById('sim-course-day').value = course.day;
       document.getElementById('sim-course-lecturer').value = course.lecturer || '';
+      const roomInput = document.getElementById('sim-course-room');
+      if (roomInput) roomInput.value = course.room || '';
       document.getElementById('sim-toggle-custom-time').checked = course.isCustomTime;
       document.getElementById('sim-course-session-id').value = course.sessionId || '';
       document.getElementById('sim-course-start-time').value = course.startTime;
@@ -3440,6 +3758,7 @@
       const sks = sksInput === '' || isNaN(Number(sksInput)) ? 0 : Math.max(0, Number(sksInput));
       const day = document.getElementById('sim-course-day').value;
       const lecturer = document.getElementById('sim-course-lecturer').value.trim();
+      const room = (document.getElementById('sim-course-room')?.value || '').trim();
       const isCustomTime = document.getElementById('sim-toggle-custom-time').checked;
       let sessionId = document.getElementById('sim-course-session-id').value;
       let startTime = document.getElementById('sim-course-start-time').value;
@@ -3451,6 +3770,16 @@
           startTime = sess.start;
           endTime = sess.end;
         }
+      }
+
+      if (!name) {
+        showToast('Nama mata kuliah simulasi wajib diisi!', 'error');
+        return;
+      }
+
+      if (!isCustomTime && !sessionId) {
+        showToast('Pilih sesi standar atau aktifkan jam kustom!', 'error');
+        return;
       }
 
       if (!startTime || !endTime) {
@@ -3475,13 +3804,13 @@
       if (id) {
         const idx = appState.simulations.findIndex(c => c.id === id);
         if (idx !== -1) {
-          appState.simulations[idx] = { id, semester, name, classCode, isActive, sks, day, lecturer, isCustomTime, sessionId: isCustomTime ? '' : sessionId, startTime, endTime };
+          appState.simulations[idx] = { id, semester, name, classCode, isActive, sks, day, lecturer, room, isCustomTime, sessionId: isCustomTime ? '' : sessionId, startTime, endTime };
           showToast(`Matkul simulasi Semester ${semester} (${classCode}) diperbarui!`);
         }
       } else {
         const newSim = {
-          id: 'sim-' + Date.now(),
-          semester, name, classCode, isActive, sks, day, lecturer, isCustomTime,
+          id: generateId('sim'),
+          semester, name, classCode, isActive, sks, day, lecturer, room, isCustomTime,
           sessionId: isCustomTime ? '' : sessionId,
           startTime, endTime
         };
@@ -3490,6 +3819,25 @@
       }
 
       appState.activeSimulationSemester = semester;
+
+      // Pastikan tiap grup (semester, nama) punya tepat satu pilihan utama
+      // agar SKS tidak hilang senyap saat kelas aktif dijadikan cadangan.
+      const groups = new Map();
+      appState.simulations.forEach(s => {
+        const key = `${Number(s.semester)}::${s.name.trim().toLowerCase()}`;
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(s);
+      });
+      groups.forEach(list => {
+        const active = list.filter(s => s.isActive);
+        if (active.length === 0) {
+          list[0].isActive = true;
+          showToast(`Pilihan utama otomatis dialihkan ke ${list[0].classCode || 'Kelas A'} — ${list[0].name} harus punya satu kelas utama.`, 'info');
+        } else if (active.length > 1) {
+          active.slice(1).forEach(s => { s.isActive = false; });
+        }
+      });
+
       saveToStorage(STORAGE_KEYS.SIMULATIONS, appState.simulations);
       closeModal('modal-sim-course');
       renderAll();
@@ -3536,7 +3884,7 @@
           showToast('Data riwayat nilai diperbarui!');
         }
       } else {
-        const newHist = { id: 'his-' + Date.now(), name, sks, grade, point };
+        const newHist = { id: generateId('his'), name, sks, grade, point };
         appState.history.push(newHist);
         showToast('Nilai mata kuliah ditambahkan ke transkrip!');
       }
@@ -3633,7 +3981,7 @@
           }
         }
       } else {
-        const newSess = { id: 'sess-' + Date.now(), name, start, end };
+        const newSess = { id: generateId('sess'), name, start, end };
         appState.sessions.push(newSess);
         showToast('Sesi baru berhasil ditambahkan!', 'success');
       }
@@ -3646,29 +3994,46 @@
 
     function deleteSession(id) {
       if (confirm('Hapus sesi ini? Jadwal yang menggunakan sesi ini akan otomatis dialihkan ke jam kustom mandiri.')) {
+        const removed = appState.sessions.find(s => s.id === id);
         appState.sessions = appState.sessions.filter(s => s.id !== id);
         saveToStorage(STORAGE_KEYS.SESSIONS, appState.sessions);
 
         let affected = 0;
+        let affectedSims = 0;
         appState.courses = appState.courses.map(course => {
           if (course.sessionId === id) {
             affected++;
-            return { ...course, sessionId: '', isCustomTime: true };
+            return {
+              ...course,
+              sessionId: '',
+              isCustomTime: true,
+              // Isi jam dari sesi yang dihapus agar tidak jadi 00:00 - 00:00
+              startTime: course.startTime || (removed ? removed.start : course.startTime),
+              endTime: course.endTime || (removed ? removed.end : course.endTime)
+            };
           }
           return course;
         });
 
         appState.simulations = appState.simulations.map(sim => {
           if (sim.sessionId === id) {
-            return { ...sim, sessionId: '', isCustomTime: true };
+            affectedSims++;
+            return {
+              ...sim,
+              sessionId: '',
+              isCustomTime: true,
+              startTime: sim.startTime || (removed ? removed.start : sim.startTime),
+              endTime: sim.endTime || (removed ? removed.end : sim.endTime)
+            };
           }
           return sim;
         });
-        saveToStorage(STORAGE_KEYS.SIMULATIONS, appState.simulations);
 
-        if (affected > 0) {
-          saveToStorage(STORAGE_KEYS.COURSES, appState.courses);
-          showToast(`Sesi dihapus. ${affected} jadwal dialihkan ke jam kustom.`, 'info');
+        if (affected > 0) saveToStorage(STORAGE_KEYS.COURSES, appState.courses);
+        if (affectedSims > 0) saveToStorage(STORAGE_KEYS.SIMULATIONS, appState.simulations);
+
+        if (affected + affectedSims > 0) {
+          showToast(`Sesi dihapus. ${affected + affectedSims} jadwal dialihkan ke jam kustom.`, 'info');
         } else {
           showToast('Sesi dihapus.', 'info');
         }
@@ -3712,7 +4077,7 @@
 
           <div class="flex items-center gap-2 shrink-0">
             <label class="text-xs font-black uppercase text-zinc-700">Nilai:</label>
-            <select data-course-id="${course.id}" class="migration-grade-select p-2 bg-brand-yellow neo-border rounded-xl font-extrabold text-xs focus:outline-hidden">
+            <select data-course-id="${course.id}" class="migration-grade-select p-2 bg-brand-yellow neo-border rounded-xl font-extrabold text-xs focus:outline-none">
               ${optionsHtml}
             </select>
           </div>
@@ -3731,6 +4096,8 @@
 
       const clearKrs = document.getElementById('migration-clear-krs').checked;
       let migratedCount = 0;
+      let skippedCount = 0;
+      const migratedIds = [];
 
       gradeSelects.forEach(sel => {
         const courseId = sel.dataset.courseId;
@@ -3739,9 +4106,17 @@
         const course = appState.courses.find(c => c.id === courseId);
 
         if (course) {
+          // Cegah duplikasi transkrip (nama sama sudah pernah dimigrasi)
+          const isDuplicate = appState.history.some(h => h.name.trim().toLowerCase() === course.name.trim().toLowerCase());
+          if (isDuplicate) {
+            skippedCount++;
+            return;
+          }
+
           migratedCount++;
+          migratedIds.push(course.id);
           appState.history.push({
-            id: `his-${Date.now()}-${migratedCount}`,
+            id: generateId('his'),
             name: course.name,
             sks: course.sks,
             grade: grade,
@@ -3751,7 +4126,9 @@
       });
 
       if (clearKrs) {
-        appState.courses = [];
+        // Hanya buang matkul yang benar-benar masuk transkrip;
+        // yang diskip (sudah ada di transkrip) tetap di KRS agar tidak hilang dua kali.
+        appState.courses = appState.courses.filter(c => !migratedIds.includes(c.id));
         saveToStorage(STORAGE_KEYS.COURSES, appState.courses);
       }
 
@@ -3759,7 +4136,7 @@
       closeModal('modal-migration');
       renderAll();
       switchTab('transcript-view');
-      showToast(`🎉 Berhasil memindahkan ${migratedCount} mata kuliah ke transkrip nilai!`, 'success');
+      showToast(`🎉 Berhasil memindahkan ${migratedCount} mata kuliah ke transkrip nilai!${skippedCount > 0 ? ` (${skippedCount} diskip karena sudah ada di transkrip)` : ''}`, 'success');
     }
 
     /* ==========================================================
@@ -3768,23 +4145,26 @@
     function exportDataJSON() {
       const exportObject = {
         app: 'ScheduleFlow',
-        version: '2.5',
+        version: '2.6',
         timestamp: new Date().toISOString(),
         data: {
           sessions: appState.sessions,
           courses: appState.courses,
           history: appState.history,
-          simulations: appState.simulations
+          simulations: appState.simulations,
+          currentStudentSemester: appState.currentStudentSemester
         }
       };
 
-      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(exportObject, null, 2));
+      const blob = new Blob([JSON.stringify(exportObject, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
       const downloadAnchor = document.createElement('a');
-      downloadAnchor.setAttribute('href', dataStr);
+      downloadAnchor.setAttribute('href', url);
       downloadAnchor.setAttribute('download', `ScheduleFlow_Backup_${new Date().toISOString().slice(0,10)}.json`);
       document.body.appendChild(downloadAnchor);
       downloadAnchor.click();
       downloadAnchor.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
 
       showToast('File backup JSON berhasil didownload!');
     }
@@ -3811,49 +4191,60 @@
             throw new Error('Payload data tidak ditemukan dalam file backup!');
           }
 
+          // Validasi asal file backup (schema versioning)
+          if (parsed.app && parsed.app !== 'ScheduleFlow') {
+            throw new Error('File ini bukan backup ScheduleFlow (app: ' + parsed.app + ').');
+          }
+
           if (!Array.isArray(payload.courses)) {
             throw new Error('Data courses harus berbentuk Array!');
           }
 
-          appState.sessions = Array.isArray(payload.sessions) ? payload.sessions : [...DEFAULT_SESSIONS];
-          appState.courses = payload.courses.map((c, i) => ({
-            id: c.id || `crs-imp-${Date.now()}-${i}`,
-            name: String(c.name || 'Mata Kuliah').trim(),
-            sks: typeof c.sks === 'number' ? c.sks : (Number(c.sks) >= 0 ? Number(c.sks) : 0),
-            day: c.day || 'Senin',
-            lecturer: String(c.lecturer || ''),
-            isCustomTime: Boolean(c.isCustomTime),
-            sessionId: String(c.sessionId || ''),
-            startTime: String(c.startTime || '07:00'),
-            endTime: String(c.endTime || '08:40')
-          }));
+          // Bangun & sanitasi seluruh payload di variabel lokal dulu —
+          // jangan sampai data korup tertulis ke localStorage sebelum yakin valid.
+          const nextSessions = (Array.isArray(payload.sessions) ? payload.sessions.map(sanitizeSession).filter(Boolean) : null)
+            ?? [...DEFAULT_SESSIONS];
+          const usedIds = new Set();
+          const dedupeId = (id, prefix, i) => {
+            const finalId = (id && !usedIds.has(id)) ? id : `${prefix}-imp-${Date.now()}-${i}-${Math.random().toString(36).slice(2, 7)}`;
+            usedIds.add(finalId);
+            return finalId;
+          };
 
-          appState.history = Array.isArray(payload.history)
-            ? payload.history.map((h, i) => ({
-                id: h.id || `his-imp-${Date.now()}-${i}`,
-                name: String(h.name || 'Mata Kuliah Terdahulu').trim(),
-                sks: typeof h.sks === 'number' ? h.sks : (Number(h.sks) >= 0 ? Number(h.sks) : 0),
-                grade: String(h.grade || 'A'),
-                point: typeof h.point === 'number' ? h.point : (GRADE_POINTS[h.grade] ?? 4.0)
-              }))
-            : [];
+          const nextCourses = payload.courses.map((c, i) => {
+            const item = sanitizeCourse(c, i);
+            if (item) item.id = dedupeId(item.id, 'crs', i);
+            return item;
+          }).filter(Boolean);
 
-          appState.simulations = Array.isArray(payload.simulations)
-            ? payload.simulations.map((s, i) => ({
-                id: s.id || `sim-imp-${Date.now()}-${i}`,
-                semester: Number(s.semester) || 1,
-                name: String(s.name || 'Mata Kuliah Simulasi').trim(),
-                classCode: String(s.classCode || 'Kelas A').trim(),
-                isActive: s.isActive !== false,
-                sks: typeof s.sks === 'number' ? s.sks : (Number(s.sks) >= 0 ? Number(s.sks) : 0),
-                day: s.day || 'Senin',
-                lecturer: String(s.lecturer || ''),
-                isCustomTime: Boolean(s.isCustomTime),
-                sessionId: String(s.sessionId || ''),
-                startTime: String(s.startTime || '07:00'),
-                endTime: String(s.endTime || '08:40')
-              }))
-            : [];
+          const nextHistory = (Array.isArray(payload.history) ? payload.history : []).map((h, i) => {
+            const item = sanitizeHistory(h, i);
+            if (item) item.id = dedupeId(item.id, 'his', i);
+            return item;
+          }).filter(Boolean);
+
+          const nextSimulations = normalizeActiveOptions((Array.isArray(payload.simulations) ? payload.simulations : []).map((s, i) => {
+            const item = sanitizeSimulation(s, i);
+            if (item) item.id = dedupeId(item.id, 'sim', i);
+            return item;
+          }).filter(Boolean));
+
+          appState.sessions = nextSessions;
+          appState.courses = nextCourses;
+          appState.history = nextHistory;
+          appState.simulations = nextSimulations;
+
+          // Pulihkan semester mahasiswa & reset state turunan agar tidak menunjuk data lama
+          const restoredSem = Math.max(1, Math.min(8, parseInt(payload.currentStudentSemester, 10) || appState.currentStudentSemester));
+          appState.currentStudentSemester = restoredSem;
+          saveToStorage(STORAGE_KEYS.CURRENT_SEMESTER, restoredSem);
+          appState.activeSimulationSemester = restoredSem;
+          appState.exportSemesters = [restoredSem];
+          appState.transcriptPage = 1;
+          appState.activeDayFilter = 'ALL';
+
+          // Render dulu di dalam try; simpan hanya jika render sukses
+          renderAll();
 
           saveToStorage(STORAGE_KEYS.SESSIONS, appState.sessions);
           saveToStorage(STORAGE_KEYS.COURSES, appState.courses);
@@ -3861,7 +4252,6 @@
           saveToStorage(STORAGE_KEYS.SIMULATIONS, appState.simulations);
 
           closeModal('modal-backup');
-          renderAll();
           showToast(`Data berhasil dipulihkan: ${appState.courses.length} jadwal, ${appState.simulations.length} simulasi, ${appState.history.length} transkrip!`);
         } catch (err) {
           showToast('Gagal memproses file JSON: ' + err.message, 'error');
@@ -3886,7 +4276,7 @@
       let iconName = 'check-circle';
 
       if (type === 'error') {
-        bgClass = 'bg-brand-red text-white';
+        bgClass = 'bg-brand-red text-black';
         iconName = 'alert-circle';
       } else if (type === 'info') {
         bgClass = 'bg-brand-yellow text-black';

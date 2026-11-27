@@ -1,0 +1,172 @@
+                                                                            JADWAL PERKULIAHAN PROGRAM STUDI SISTEM INFORMASI
+                                                                                                 SEMESTER GENAP 2025 / 2026
+
+                                                                                                                                           Group      Senin     Selasa     Rabu                                                                   Kamis                 Jumat
+
+Smtr Kode MK         Nama MK                        SKS Harga  Syarat                                  Dosen                      Ruang    (Isi)
+
+                                                                                                                                                   12341234123412341234
+
+2  MH1083 Pendidikan Kewarganegaraan                33         M            Wira Adi Bagaskara, S.H., M.H                         MKH      F (20)     V
+                                                    33         M
+2  MH1083 Pendidikan Kewarganegaraan                33         M            Buyung Ridwan Tanjung, S.H., LL.M.                    MKH      G (20)     V
+                                                    33         M
+2 SI5001 Statistika                                 32         M SI4001  D  Drs. Jong Jek Siang, M.Sc.                            Kelas    A (25)               V
+
+2 SI5001 Statistika                                                         Drs. Jong Jek Siang, M.Sc.                            Kelas    B (25)                                                                                                 V
+                                                                            Katon Wijana, S.Kom., M.T.
+2 SI4002 Algoritma dan Struktur Data                                        Prof. Dr. Antonius Rachmat, S.Kom., M.Cs              Kelas    A (30)  V
+
+2 SI4002 Algoritma dan Struktur Data                32         M SI4001  D  Katon Wijana, S.Kom., M.T.                            Kelas    B (30)            V
+2 PR4002 Praktikum Algoritma dan Struktur Data      04         M SI4001  D
+2 PR4002 Praktikum Algoritma dan Struktur Data      04         M SI4001  D  Katon Wijana, S.Kom., M.T.                            LAB B    A (30)                                                                                                 V
+                                                                            Eko Verianto, S.Kom., M.Cs.                                                                                                                                                   V
+                                                                            Katon Wijana, S.Kom., M.T.                            LAB B    B (30)
+                                                                            Eko Verianto, S.Kom., M.Cs.
+2 SI4003 Analisis dan Perancangan Sistem Informasi  3 3 M SI1002  D         Halim Budi Santoso, Ph.D                              Kelas    A (50)                                     V
+                                                                            Dr. Heru Kristanto, SE., MM                                                                                                                                        V
+2 SI5002 Sistem Basis Data                          32         M            Lussy Ernawati, S.Kom., M.Acc                         Kelas    A (50)                                                                                                            V
+2 PR5002 Praktikum Sistem Basis Data                04         M            Yetli Oslan, S.Kom., M.T.                             Lab B    A (25)                                                     V                                                              V
+2 PR5002 Praktikum Sistem Basis Data                04         M                                                                  Lab B    B (25)                                                                                      V
+2 SI2001 Analisis Proses Bisnis                     36         M            A. Airlangga Bajuadji, S.Kom., M.Eng.                 Kelas    A (50)
+2 SI1005 Interaksi Manusia dan Komputer             33         M                                                                  Kelas    A (25)                     V
+2 SI1005 Interaksi Manusia dan Komputer             33         M            A. Airlangga Bajuadji, S.Kom., M.Eng.                 Kelas    B (25)                                                             V
+4 SI2003 Sistem Informasi Manajemen                 33         M                                                                  Kelas    A (40)                                                                     V
+4 SI4005 Pemrograman Web Framework                  32         M SI4002  D  Budi Sutedjo, S.Kom., M.M.                            Kelas    A (30)
+4 SI4005 Pemrograman Web Framework                                          Dr. Umi Proboyekti, S.Kom, M.LIS.                     Kelas    B (30)     V
+4 PR4005 Praktikum Pemrograman Web Framework                                Gloria Virginia, S.Kom.,MAI, Ph.D                     Lab MIS  A (30)                                                             V
+4 PR4005 Praktikum Pemrograman Web Framework                                Dr. Umi Proboyekti, S.Kom, M.LIS.                     Lab MIS  B (30)
+                                                                            Gloria Virginia, S.Kom.,MAI, Ph.D                                                         V
+                                                                            Budi Sutedjo, S.Kom., M.M.
+
+                                                                            Katon Wijana, S.Kom., MT
+
+                                                    32         M SI4002  D  Katon Wijana, S.Kom., MT
+                                                    04
+4 SI5006 Sistem Pendukung Keputusan                 04         M SI4002  D  Katon Wijana, S.Kom., MT                              Kelas    A (30)                          V
+                                                               M SI4002  D  Eko Verianto, S.Kom., M.Cs
+4 SI5006 Sistem Pendukung Keputusan                 33         M SKS  40                                                          Kelas    B (30)               V                                                                                         V
+                                                               M SKS  40    Katon Wijana, S.Kom., MT                                                                    V                                                                         V
+4 SI5005 Data Warehousing                           33         M SI5003  D  Eko Verianto, S.Kom., M.Cs                            Kelas    A (30)
+4 SI5005 Data Warehousing                           33                      Dr. Rosa Delima, S.Kom., M.Kom                        Kelas    B (30)               V
+4 SI6001 English for Information Systems            33                      Andhika Galuh S.Kom. M.Kom                            Kelas    A (30)
+4 SI6002 Komunikasi Antar Personal                  33                      Abdul Karim, Ph.D (Hallym University - South Korea)   Kelas    A (30)
+4 SI6002 Komunikasi Antar Personal                  36                      Dr. Rosa Delima, S.Kom., M.Kom                        Kelas    B (30)
+4 SI6002 Komunikasi Antar Personal                  36                      Andhika Galuh S.Kom. M.Kom                            Kelas    C (30)
+6 SI6006 Capstone Project for Information Systems   36                      Abdul Karim, Ph.D (Hallym University - South Korea)   Khusus   A (6)
+                                                    33
+                                                                            Yetli Oslan, S.Kom., M.T.
+
+                                                               M SI5003  D  Yetli Oslan, S.Kom., M.T.
+
+                                                                                               Dr. Umi Proboyekti, S.Kom., M.LIS
+                                                               M Lulus ICE Level 3
+
+                                                                                               Stella Maris Saraswati Mere, M.A
+
+                                                               M SKS  40    Drs. Wimmie Handiwidjojo, MIT                                                                  V
+                                                                                                                                                                                   V
+                                                               M SKS  40    Drs. Wimmie Handiwidjojo, MIT
+
+                                                               M SKS  40    Drs. Wimmie Handiwidjojo, MIT
+
+                                                               M SKS Lulus  80 Andhika Galuh S.Kom., M.Kom
+                                                                                      JADWAL PERKULIAHAN PROGRAM STUDI SISTEM INFORMASI
+                                                                                                           SEMESTER GENAP 2025 / 2026
+
+                                                                                                                                            Group        Senin     Selasa     Rabu                  Kamis                      Jumat
+
+Smtr Kode MK      Nama MK                                 SKS Harga  Syarat           Dosen                                        Ruang    (Isi)
+
+                                                                                                                                                      12341234123412341234
+
+    6 SI6006 Capstone Project for Information Systems     3 3 M SKS Lulus  80         Drs. Jong Jek Siang, M.Sc.                   Khusus   B (6)
+    6 SI6006 Capstone Project for Information Systems     3 3 M SKS Lulus  80         Yetli Oslan, S.Kom., M.T.
+    6 SI6006 Capstone Project for Information Systems     3 3 M SKS Lulus  80         Argo Wibowo., S.T., MT                       Khusus   C (6)
+    6 SI6006 Capstone Project for Information Systems     3 3 M SKS Lulus  80         Katon Wijana, S.Kom., MT
+    6 SI6006 Capstone Project for Information Systems     3 3 M SKS Lulus  80         Drs. Wimmie Handiwidjojo, MIT                Khusus   D (6)
+    6 SI6006 Capstone Project for Information Systems     3 3 M SKS Lulus  80         Dr. Umi Proboyekti, S.Kom., MLIS
+    6 SI6012 Kuliah Kerja Nyata/Service Learning Reguler  3 3 M SKS Lulus  90         Dr. Freddy M. R. Nainggolan, S.T., M.T.      Khusus   E (6)
+    7 SI6007 Kerja Praktik                                3 3 M SKS  110              Andhika Galuh S.Kom. M.Kom (Koordinator)
+    8 SI6008 Tugas Akhir                                  6 paket M SKS  110          Drs. Wimmie Handiwidjojo, MIT (Koordinator)  Khusus   F (4)
+    8 SI6010 Tugas Akhir Proyek Sistem Informasi          6 paket M SKS  110          Drs. Wimmie Handiwidjojo, MIT (Koordinator)
+    8 SI6009 Tugas Akhir Publikasi                        6 paket M SKS  100          Drs. Wimmie Handiwidjojo, MIT (Koordinator)  Khusus   G (6)
+    8 SI6011 Tugas Akhir Karya Konseptual                 3 paket M SKS  110          Drs. Wimmie Handiwidjojo, MIT (Koordinator)
+ SE(4) SI2004 Manajemen Hubungan Pelanggan                3 3 M SKS  40               Yetli Oslan, S.Kom., M.T.                    Khusus
+ SE(6) SI3006 Keamanan Sistem Informasi                   3 3 M SKS  60               Erick Kurniawan, S.Kom., M.Kom
+ SE(6) SI3005 Audit dan Pengendalian Sistem Informasi                                 Halim Budi Santoso, Ph.D                     Khusus
+MLD (4) SI4006 Desain RESTFUL Web API                                                 Lussy Ernawati, S.Kom., M.Acc
+MLD (6) SI2008 Robotic Process Automation                                             Argo Wibowo., S.T., MT                       Khusus
+MLD (6) SI4010 Desain Arsitektur Microservices                                        Erick Kurniawan, S.Kom., M.Kom
+                                                                                      Argo Wibowo., S.T., MT                       Khusus
+
+                                                                                                                                   Khusus
+
+                                                                                                                                   Khusus
+
+                                                                                                                                   Kelas    A (30)                         V
+
+                                                                                                                                   Lab MIS  A (30)                                                         V
+
+                                                          3 3 M SKS  60                                                            Kelas    A (30)                                                  V
+
+                                                          33         M SI4004  D                                                   Lab MIS  A (30)                                  V
+                                                          33         M SKS  60                                                                                                                                              V
+                                                          33         M SI4004  D                                                   Lab B    A (30)
+                                                                                                                                                                                                                    V
+                                                                                                                                   Lab Mobile A (30)
+
+DA (4) SI4007 Analisis Kebutuhan Data                     3 3 M SI1005  D             Dr. Umi Proboyekti, S.Kom., MLIS             Kelas    A (30)                                               V
+
+DA (6) SI5010 Storytelling with Data                      33         M SI5001  D      Andhika Galuh S.Kom. M.Kom                   Kelas    A (30)                            V
+DA (6) SI5009 Analisa Prediktif                           33         M SI5008  D      Drs. Jong Jek Siang, M.Sc.                                                                              V
+DE (4) SI3003 Digital Platform and Sharing Economy        33         M SKS  40        Andhika Galuh S.Kom, M.Kom                   Kelas    A (30)    V
+DE (6) SI3008 Financial Technology and Business Venture   33         M SKS  60        Budi Sutedjo, S.Kom., M.M.
+                                                                                                                                   Kelas    A (30)              V
+
+                                                                                                                                   Kelas    A (30)
+
+DE (6) SI3007 Digital Business Model and Innovation Analytics 3 3 M SKS  60           Halim Budi Santoso, Ph.D                     Kelas    A (15)                 V
+                                                                                      Prof. Dr. Antonius Rachmat, S.Kom., M.Cs
+Pilihan           Social Network Analysis                 3 3 GT SKS  40              Evan Hansefri, S.Kom., MM                    Kelas    A(15)                                                             V
+Lintas SI5027                                                                         Halim Budi Santoso, Ph.D
+Disiplin                                                                              Andhika Galuh Prabawati, S.Kom., M.Kom
+                                                                                      Dr. Phil. Lucia Dwi Krisnawati, S.S., M.A.
+Pilihan   TI9073  Digital Humanities                      3 3 M SKS  51               Aditya Wikan Mahastama, S.Kom., M.Cs.        INF      A (5)                                                                                  V
+Lintas    TI9563  AI For Trading                                                                                                   INF
+Disiplin  TI5033  Desain dan Evaluasi Antarmuka           33 M                        Yuan Lukito, S.Kom., M.Cs                    INF      A (5)     V                    V
+Pilihan   MH2023  Apresiasi Seni                                                      Nugroho Agus Haryono., S.Si., M.Si           MKH                                                                                                                      V
+Lintas                                                    33               SI1005  D                                                        A (5)
+Disiplin                                                             M                Restyandito, S.Kom., MSIS, Ph.D
+Pilihan
+Lintas                                                                     SI5001  D  Diaz Radityo,.S.Ant,.M.Sc
+Disiplin
+Pilihan                                                   3 3 M SKS  40                                                                     A (10)
+Lintas
+Disiplin
+                                                            JADWAL PERKULIAHAN PROGRAM STUDI SISTEM INFORMASI
+                                                                                 SEMESTER GENAP 2025 / 2026
+
+                                                                                                          Group   Senin  Selasa        Rabu  Kamis  Jumat
+
+Smtr Kode MK      Nama MK                SKS Harga  Syarat  Dosen                             Ruang       (Isi)
+
+                                                                                                                  12341234123412341234
+
+Pilihan   SI3020  e-Commerce             3 3 M SKS  60      Budi Sutedjo, S.Kom., M.M.        Kelas       A (15)                 V
+Lintas    MH2053  Pendidikan Perdamaian  3 3 M SKS  40
+Disiplin  SI2025  Komunikasi Bisnis      3 3 M SKS  60      Pdt. Nani Minarni, S.Si., M.Hum.  MKH         B (10)                    V
+Pilihan                                                     Dr. Singgih Santoso
+Lintas                                                      Veronica Tiara, S.Kom, M.M.       Kelas       A (25)                                                                                                                                                 V
+Disiplin
+Pilihan                                                                                                           21012331332121311010
+Lintas                                                                                                            00000000000000010000
+Disiplin                                                                                                          00000000000100011000
+                                                                                                                  00000001000100111000
+                                                                                              Kelas               02000000100000000010
+                                                                                              Lab Mobile          10000000100000010000
+                                                                                              Lab MIS
+                                                                                              LAB B
+                                                                                              MKH
+                                                                                              INF
+

@@ -86,6 +86,7 @@ export function loadStorageData() {
           startTime: '07:00',
           endTime: '08:40',
           lecturer: 'Dr. Indah Permata, M.Kom',
+          room: 'Lab Komputer 3',
           isCustomTime: false
         },
         {
@@ -97,6 +98,7 @@ export function loadStorageData() {
           startTime: '08:45',
           endTime: '10:25',
           lecturer: 'Ir. Rudi Hermawan, Ph.D',
+          room: 'Ruang 402',
           isCustomTime: false
         },
         {
@@ -108,6 +110,7 @@ export function loadStorageData() {
           startTime: '08:00',
           endTime: '09:40',
           lecturer: 'Agus Setiawan, M.T',
+          room: 'Gedung B - R.301',
           isCustomTime: true
         }
       ];
@@ -146,6 +149,7 @@ export function loadStorageData() {
         ? parsed.map((s) => ({
             ...s,
             classCode: s.classCode || 'Kelas A',
+            room: s.room || '',
             isActive: s.isActive !== false
           }))
         : [];
@@ -164,6 +168,7 @@ export function loadStorageData() {
           startTime: '07:00',
           endTime: '08:40',
           lecturer: 'Dr. Hendra Gunawan, S.T., M.Kom',
+          room: 'Ruang 401',
           isCustomTime: false
         },
         {
@@ -178,6 +183,7 @@ export function loadStorageData() {
           startTime: '13:00',
           endTime: '14:40',
           lecturer: 'Dr. Hendra Gunawan, S.T., M.Kom',
+          room: 'Lab RPL 2',
           isCustomTime: false
         },
         {
@@ -192,6 +198,7 @@ export function loadStorageData() {
           startTime: '08:45',
           endTime: '10:25',
           lecturer: 'Prof. Diana Kusuma, Ph.D',
+          room: 'Lab AI & Data',
           isCustomTime: false
         },
         {
@@ -206,6 +213,7 @@ export function loadStorageData() {
           startTime: '10:30',
           endTime: '12:10',
           lecturer: 'Fajar Nugraha, M.T',
+          room: 'Gedung C - R.205',
           isCustomTime: false
         },
         {
@@ -220,6 +228,7 @@ export function loadStorageData() {
           startTime: '08:45',
           endTime: '10:25',
           lecturer: 'Dr. Ahmad Fauzi, M.Cs',
+          room: 'Lab Cyber Security',
           isCustomTime: false
         },
         {
@@ -234,6 +243,7 @@ export function loadStorageData() {
           startTime: '13:00',
           endTime: '14:40',
           lecturer: 'Rian Pratama, M.Kom',
+          room: 'Lab Mobile Dev',
           isCustomTime: false
         }
       ];

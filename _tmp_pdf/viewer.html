@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>PDF page view</title>
+<style>body{margin:0;background:#888}canvas{display:block;margin:0 auto;background:#fff}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head><body>
+<canvas id="c"></canvas>
+<script>
+const p = new URLSearchParams(location.search);
+const file = p.get('f') || 'gasal.pdf';
+const pageNum = parseInt(p.get('p') || '1', 10);
+const scale = parseFloat(p.get('s') || '2');
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+pdfjsLib.getDocument(file).promise.then(async (doc) => {
+  const pg = await doc.getPage(pageNum);
+  const vp = pg.getViewport({ scale });
+  const canvas = document.getElementById('c');
+  canvas.width = vp.width; canvas.height = vp.height;
+  await pg.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+  document.title = 'rendered p' + pageNum + ' ' + Math.round(vp.width) + 'x' + Math.round(vp.height);
+}).catch(e => { document.title = 'ERR ' + e.message; });
+</script></body></html>

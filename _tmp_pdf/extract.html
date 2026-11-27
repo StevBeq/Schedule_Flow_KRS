@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>extract</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head><body><pre id="out">loading</pre>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const q = new URLSearchParams(location.search);
+const file = q.get('f') || 'gasal.pdf';
+(async () => {
+  try {
+    const doc = await pdfjsLib.getDocument(file).promise;
+    const lines = [];
+    for (let p = 1; p <= doc.numPages; p++) {
+      const pg = await doc.getPage(p);
+      const vp = pg.getViewport({ scale: 1 });
+      const tc = await pg.getTextContent();
+      const items = [];
+      for (const it of tc.items) {
+        if (!it.str || !it.str.trim()) continue;
+        const m = pdfjsLib.Util.applyTransform([it.transform[4], it.transform[5]], vp.transform);
+        items.push({ s: it.str.trim(), x: Math.round(m[0] * 10) / 10, y: Math.round(m[1] * 10) / 10 });
+      }
+      // digit header row: y with most single digits
+      const counts = {};
+      for (const it of items) if (/^[1-4]$/.test(it.s)) counts[it.y] = (counts[it.y] || 0) + 1;
+      const dgY = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0];
+      const digits = items.filter(it => /^[1-4]$/.test(it.s) && Math.abs(it.y - dgY) < 2).sort((a, b) => a.x - b.x);
+      const days = items.filter(it => ['Senin','Selasa','Rabu','Kamis','Jumat'].includes(it.s) && Math.abs(it.y - dgY) < 15).sort((a, b) => a.x - b.x);
+      lines.push('PAGE ' + p + ' dgY=' + dgY + ' digits=' + digits.length + ' days=' + days.map(d => d.s + '@' + d.x).join(','));
+      const cols = digits.map(d => d.x);
+      const names = [];
+      for (let i = 0; i < cols.length; i++) {
+        const dayIdx = Math.floor(i / 4);
+        names.push((days[dayIdx] ? days[dayIdx].s : 'D' + dayIdx) + ' S' + (i % 4 + 1) + '@' + cols[i]);
+      }
+      lines.push('  COLS: ' + names.join(' | '));
+      // course codes with y
+      const codes = items.filter(it => /^[A-Z]{2}\d{4}$/.test(it.s));
+      for (const v of items.filter(it => it.s === 'V')) {
+        let best = -1, bd = 1e9;
+        cols.forEach((cx, i) => { const d = Math.abs(cx - v.x); if (d < bd) { bd = d; best = i; } });
+        // nearest code above/below
+        let nc = null, nd = 1e9;
+        for (const c of codes) { const d = Math.abs(c.y - v.y); if (d < nd) { nd = d; nc = c; } }
+        lines.push('  V@(' + v.x + ',' + v.y + ') -> ' + (days[Math.floor(best / 4)] ? days[Math.floor(best / 4)].s : '?') + ' S' + (best % 4 + 1) + ' d=' + Math.round(bd * 10) / 10 + ' | near ' + (nc ? nc.s + '(dy=' + Math.round((v.y - nc.y) * 10) / 10 + ')' : '-'));
+      }
+    }
+    document.getElementById('out').textContent = lines.join('\n');
+    document.title = 'done';
+  } catch (e) { document.getElementById('out').textContent = 'ERR ' + e.message; document.title = 'ERR'; }
+})();
+</script></body></html>

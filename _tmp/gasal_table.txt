@@ -1,0 +1,319 @@
+                                                                    JADWAL KELAS SEMESTER GASAL 2026 / 2027
+
+                                                                    Program Studi Sistem Informasi
+
+                                                                    Universitas Kristen Duta Wacana
+
+                                                                                                         Yogyakarta
+
+Kode                                                                                                                          Group      Senin        Selasa        Rabu        Kamis        Jumat
+
+MK      Nama MK                                 SKS  Harga  Syarat                        Dosen                      Ruang    (Isi)
+
+                                                                                                                                      1  2  3   4  1  2  3    4  1  2  3  4  1  2  3   4  1  2  3   4
+
+                                                                                               MATAKULIAH   SEMESTER 1
+
+SI9100  Matrikulasi Logika Pemrograman          0    3              Drs. Jong Jek Siang., MSc                        Kelas    A (45)  V
+
+MH1013  Pendidikan Agama Kristen                3    3              R. Bima Adi, M.Th., M.A., Ph.D                   MKH      A (25)                             V
+
+MH1013  Pendidikan Agama Kristen                3    3              Pdt. Nani Minarni, S.Si., M.Hum.                 MKH      B (25)                             V
+
+SI4001  Dasar - Dasar Pemrograman               3    2              Katon Wijana., S.Kom., MT                        Kelas    A (30)     V
+
+SI4001  Dasar - Dasar Pemrograman               3    2              Katon Wijana., S.Kom., MT                        Kelas    B (30)                                            V
+
+SI1001  Dasar - Dasar Manajemen dan Organisasi  3    3              Budi Sutedjo Dharma Oetomo, S.Kom., MM           Kelas    A (60)                                      V
+
+SI1004  Jaringan Komputer                       3    3              Argo Wibowo, ST., MT                             Lab B    A (25)                          V
+
+                                                                    Eko Verianto, S.Kom., M.Cs
+
+SI1004  Jaringan Komputer                       3    3              Argo Wibowo, ST., MT                             Lab B    B (25)                                                   V
+
+                                                                    Eko Verianto, S.Kom., M.Cs
+
+                                                                    Halim Budi Santoso, Ph.D
+
+SI1002  Konsep Sistem Informasi                 3    3              Andhika Galuh Prabawati, S.Kom., MT              Kelas    A (50)                  V
+
+                                                                    Dr. Heru Kristanto, SE., MT
+
+SI1003  Pengantar Sistem Informasi              3    2              Dr. Umi Proboyekti, S.Kom., MLIS                 Kelas    A (25)                                         V
+
+                                                                    Gloria Virginia, S.Kom., MAI., Ph.D
+
+SI1003  Pengantar Sistem Informasi              3    2              Dr. Umi Proboyekti, S.Kom., MLIS                 Kelas    B (25)                                   V
+
+                                                                    Gloria Virginia, S.Kom., MAI., Ph.D
+
+PR4001  Praktikum Dasar - Dasar Pemrograman     0    4              Katon Wijana., S.Kom., MT                        Lab B    A (25)        V
+
+PR4001  Praktikum Dasar - Dasar Pemrograman     0    4              Katon Wijana., S.Kom., MT                        Lab B    B (25)                                                      V
+
+PR1003  Praktikum Pengantar Sistem Informasi    0    4              Tri Widi Nugroho, S.Kom                          Lab MIS  A (25)                                                   V
+
+                                                                    Yustina Niken Damayanti, S.Si., MT
+
+PR1003  Praktikum Pengantar Sistem Informasi    0    4              Tri Widi Nugroho, S.Kom                          Lab MIS  B (25)                          V
+
+                                                                    Yustina Niken Damayanti, S.Si., MT
+                                                                      JADWAL KELAS SEMESTER GASAL 2026 / 2027
+
+                                                                      Program Studi Sistem Informasi
+
+                                                                      Universitas Kristen Duta Wacana
+
+                                                                                                          Yogyakarta
+
+Kode                                                                                                                           Group      Senin        Selasa        Rabu        Kamis        Jumat
+
+MK                 Nama MK                     SKS  Harga  Syarat                              Dosen                  Ruang    (Isi)
+
+                                                                                                                                       1  2  3   4  1  2  3    4  1  2  3  4  1  2  3   4  1  2  3   4
+
+                                                                                                 MATAKULIAH SEMESTER 3
+
+SI3001  Manajemen Layanan Teknologi Informasi  3    3                 Drs. Wimmie Handiwidjojo, MIT                   Kelas    A (50)     V
+
+SI5003  Perancangan Basis Data                 3    2      SI5002  D  Yetli Oslan, S.Kom., MT                         Kelas    A (50)               V
+
+SI2002  Manajemen Proses Bisnis                3    2                 Andhika Galuh Prabawati, S.Kom., MT             Kelas    A (25)                                            V
+
+SI2002  Manajemen Proses Bisnis                3    2                 Andhika Galuh Prabawati, S.Kom., MT             Kelas    B (25)                                               V
+
+SI4004  Pemrograman Web                        3    2      SI4002  D  Katon Wijana., S.Kom., MT                       Kelas    A (25)                  V
+
+SI4004  Pemrograman Web                        3    2      SI4002  D  Katon Wijana., S.Kom., MT                       Kelas    B (25)                             V
+
+SI5004  Matematika Sistem Informasi            3    3                 Drs. Jong Jek Siang., MSc                       Kelas    A (25)                                         V
+
+SI3002  Manajemen dan Tata Kelola Teknologi    3    3                 Andhika Galuh Prabawati, S.Kom., M.Kom          Kelas    A (40)                     V
+
+        Informasi
+
+MH1073  Pendidikan Pancasila                   3    3      SKS  40    Dra. Krisni Noor Patrianti, M.Hum.              MKH      E (20)                                   V
+
+MH1073  Pendidikan Pancasila                   3    3      SKS  40    Dra. Endah Setyowati, M.Si., M.A.               MKH      F (20)                                   V
+
+PR5003  Praktikum Perancangan Basis Data       0    4                 Aloysius Airlangga Bayuaji, S.Kom., M.Eng       Lab B    A (25)                                      V
+
+PR5003  Praktikum Perancangan Basis Data       0    4                 Aloysius Airlangga Bayuaji, S.Kom., M.Eng       Lab B    B (25)            V
+
+PR2002  Praktikum Manajemen Proses Bisnis      0    4                 Prof. Dr. Antonius Rachmat C., S.Kom., M.Cs     Lab B    A (25)                                               V
+
+PR2002  Praktikum Manajemen Proses Bisnis      0    4                 Prof. Dr. Antonius Rachmat C., S.Kom., M.Cs     Lab A    B (25)        V
+
+                                                                      Andhika Galuh Prabawati, S.Kom., M.Kom
+
+PR4004  Praktikum Pemrograman Web              0    4                 Katon Wijana., S.Kom., MT                       Lab MIS  A (25)            V
+
+                                                                      Eko Verianto, S.Kom., M.Cs
+
+PR4004  Praktikum Pemrograman Web              0    4                 Katon Wijana., S.Kom., MT                       Lab MIS  B (25)                                      V
+
+                                                                      Eko Verianto, S.Kom., M.Cs
+                                                                     JADWAL KELAS SEMESTER GASAL 2026 / 2027
+
+                                                                     Program Studi Sistem Informasi
+
+                                                                     Universitas Kristen Duta Wacana
+
+                                                                                                       Yogyakarta
+
+Kode                                                                                                                           Group      Senin        Selasa        Rabu        Kamis        Jumat
+
+MK                     Nama MK                SKS  Harga  Syarat                              Dosen                Ruang       (Isi)
+
+                                                                                                                                       1  2  3   4  1  2  3    4  1  2  3  4  1  2  3   4  1  2  3   4
+
+                                                                                               MATAKULIAH  SEMESTER 5
+
+SI6003  Rekayasa Perangkat  Lunak             3    2      SKS  60    Dr. Rosa Delima, S.Kom., M.Kom                Kelas       A (25)                     V
+
+                                                                     Argo Wibowo., S.T., M.T
+
+SI6003  Rekayasa Perangkat  Lunak             3    2      SKS  60    Dr. Rosa Delima, S.Kom., M.Kom                Kelas       B (25)               V
+
+                                                                     Argo Wibowo., S.T., M.T
+
+SI6004  Manajemen Proyek                      3    3      SKS  60    Yetli Oslan, S.Kom., MT                       Kelas       A (60)                                         V
+
+MH1033  Bahasa Indonesia                      3    3      SKS  80    Dr. Umi Proboyekti, S.Kom., MLIS              MKH         D (25)               V
+
+                                                                     Hendra Sigalingging, S.S., M.Hum
+
+MH1033  Bahasa Indonesia                      3    3      SKS  80    Dr. Umi Proboyekti, S.Kom., MLIS              MKH         G (25)                     V
+
+                                                                     Hendra Sigalingging, S.S., M.Hum
+
+SI6005  Etika Profesi                         3    3      SKS  80    Drs. Wimmie Handiwidjojo, MIT                 Kelas       A (35)                                V
+
+SI6005  Etika Profesi                         3    3      SKS  80    Drs. Wimmie Handiwidjojo, MIT                 Kelas       B (35)        V
+
+PR6003  Praktikum Rekayasa  Perangkat  Lunak  0    4                 Dr. Rosa Delima, S.Kom., M.Kom                Lab MIS     A (25)                                               V
+
+                                                                     Argo Wibowo., S.T., M.T
+
+PR6003  Praktikum Rekayasa  Perangkat  Lunak  0    4                 Dr. Rosa Delima, S.Kom., M.Kom                Lab MIS     B (25)                                   V
+
+                                                                     Argo Wibowo., S.T., M.T
+
+                                                                     KONSENTRASI SISTEM ENTERPRISE
+
+SI3004  Manajemen Risiko Teknologi Informasi  3    3      SKS  40    Halim Budi Santoso, Ph.D                      Kelas       A (25)                             V
+
+                                                                     Lussy Ernawati, S.Kom., M.Acc
+
+SI2005  Manajemen Rantai Pasokan              3    3      SKS  40    Drs. Wimmie Handiwidjojo, MIT                 Kelas       A (25)                                            V
+
+                                                                     Lussy Ernawati, S.Kom., M.Acc
+
+                                                                     KONSENTRASI MANAJEMEN LAYANAN DIGITAL
+
+SI4008  Pemrograman Mobile                    3    3      SI4004  D  Erick Kurniawan, S.Kom., M.Kom                Lab Mobile  A (25)                                                   V
+                                                                            JADWAL KELAS SEMESTER GASAL 2026 / 2027
+
+                                                                            Program Studi Sistem Informasi
+
+                                                                            Universitas Kristen Duta Wacana
+
+                                                                                                              Yogyakarta
+
+Kode                                                                                                                               Group      Senin        Selasa             Rabu                    Kamis        Jumat
+
+MK                     Nama MK                    SKS  Harga     Syarat                              Dosen                Ruang    (Isi)
+
+                                                                                                                                           1  2  3   4  1  2         3  4  1  2  3            4  1    2  3   4  1  2      3     4
+
+SI4009  Intelegence Low-Code Frontend             3           3  SKS  40    Erick Kurniawan, S.Kom., M.Kom                Lab MIS  A (25)                                                                                 V
+
+        Development
+
+                                                                            KONSENTRASI DATA ANALYTICS
+
+SI5007  Analisis Data Bisnis                      3           3  SI5001  D  Drs. Jong Jek Siang., MSc                     Kelas    A (25)     V
+
+SI5008  Data Mining                               3           3  SI5005  D  Yetli Oslan, S.Kom., MT                       Kelas    A (25)                  V
+
+                                                                            KONSENTRASI INOVASI DAN KEWIRAUSAHAAN DIGITAL
+
+SI2006  Kewirausahaan Berbasis Teknologi          3           3  SKS  40    Budi Sutedjo Dharma Oetomo, S.Kom., MM        Kelas    A (25)            V
+
+        Informasi
+
+SI2007  Social Media and Digital Marketing        3           3  SKS  40    Dr. Umi Proboyekti, S.Kom., MLIS              Kelas    A (25)        V
+
+                                                                            MATAKULIAH INTEGRASI                        TEORI DAN PRAKTIK
+
+SI6007  Kerja Praktik                             3           3  SKS  110   Koord: Andhika Galuh Prabawati, S.Kom., MT    Khusus   A (80)
+
+SI6008  Tugas Akhir                               6    PAKET     SKS  110                                                 Khusus   A (50)
+
+SI6009  Tugas Akhir Proyek Sistem Informasi       6    PAKET     SKS  110                                                 Khusus   A (50)
+
+                                                                            Koord: Drs. Wimmie Handiwidjojo, MIT
+
+SI6010  Tugas Akhir Publikasi                     6    PAKET     SKS  100                                                 Khusus   A (50)
+
+SI6011  Tugas Akhir Karya Konseptual              3    PAKET     SKS  110                                                 Khusus   A (50)
+
+SI6006  Capstone Project for Information Systems  3           3  SKS  80    Halim Budi Santoso, Ph.D                      Khusus   A (3)   Perancangan Manajemen Layanan Wisata Digital untuk Mendukung Layanan Kulon
+
+                                                                                                                                           Progo Wisata Ramah Disabilitas (Laku Wirasa) (Non-Coding)
+
+SI6006  Capstone Project for Information Systems  3           3  SKS  80    Andhika Galuh Prabawati, S.Kom., M.Kom        Khusus   B (3)   Analisis Proses Bisnis dan Perancangan Sistem Informasi Koperasi Maju Bersama Perum
+
+                                                                                                                                           CD Bethesda (Non-Coding)
+
+SI6006  Capstone Project for Information Systems  3           3  SKS  80    Yetli Oslan, S.Kom., MT                       Khusus   C (3)   Business Process Reengineering eClass UKDW untuk Optimalisasi Manajemen Kelas
+
+                                                                                                                                           Digital dari Sudut Pandang Mahasiswa (Non-Coding)
+                                                                       JADWAL KELAS SEMESTER GASAL 2026 / 2027
+
+                                                                       Program Studi Sistem Informasi
+
+                                                                       Universitas Kristen Duta Wacana
+
+                                                                                                          Yogyakarta
+
+Kode                                                                                                                               Group        Senin        Selasa        Rabu                     Kamis              Jumat
+
+MK                      Nama MK                   SKS  Harga  Syarat                          Dosen                        Ruang      (Isi)
+
+                                                                                                                                             1  2  3   4  1  2  3    4  1  2  3  4               1         2  3  4  1  2      3  4
+
+SI6006  Capstone Project for Information Systems  3    3      SKS  80  Argo Wibowo, S.T., MT                               Khusus  D (3)     Analisis dan Rekayasa Fitur Pembelajaran Mesin untuk Penjaminan Kualitas Sistem
+
+                                                                                                                                             Informasi melalui Deteksi Anomali Kode (Phyton, Less Coding)
+
+SI6006  Capstone Project for Information Systems  3    3      SKS  80  Erick Kurniawan, S.Kom., M.Kom                      Khusus  E (3)     Workflow Automation untuk Mendukung Administrasi Akademik Fakultas Kedokteran
+
+                                                                                                                                             UKDW (Microsoft Team, Power Automate, Less Coding)
+
+                                                                       MATAKULIAH PILIHAN BEBAS dan LINTAS                         PRODI
+
+MH2033  Apresiasi Seni Musik                      3    3      SKS  40  Stefanaventi Asriuni Minarpradipta, S.S., M.A.      MKH     A (10)                    V
+
+MH2043  Pendidikan HAM dan Demokrasi              3    3      SKS  40  Dra. Endah Setyowati, M.Si., M.A.                   MKH     A (10)    V
+
+SI2028  Digital Experiential Branding             3    3      SKS  40  Dr. Singgih Santoso, SE., MM                        Kelas   A (30)                                                                                     V
+
+                                                                       Hendra Sentono., S.Kom., MM
+
+                                                                       Halim Budi Santoso, Ph.D
+
+SI5027  Social Network Analysis                   3    3      SKS  40  Andhika Galuh Prabawati, S.Kom., MT                 Lab B   A (20)                                     V
+
+                                                                       Prof. Dr. Antonius Rachmat C., S.Kom., M.Cs
+
+                                                                       Evan Hansferi, S.Kom., MM
+
+SI3022  e-Government                              3    3               Budi Sutedjo Dharma Oetomo, S.Kom., MM              Kelas   A  (25)                           V
+
+IT5023  Design Eksperimental                      3    3               Restyandito, S.Kom., MSIS., Ph.D                    Infor   A  (5)                 V
+
+IT5033  Design dan Evaluasi Antarmuka             3    3               Restyandito, S.Kom., MSIS., Ph.D                    Infor   A  (5)                    V
+
+IT9563  AI For Trading                            3    3               Yuan Lukito, S.Kom., M.Cs                           Infor   A  (5)                                                                           V
+
+                                                                       Nugroho Agus Haryono., S.Si., M.Si.
+
+DS3413  Fashion Embellishment                     3    3               Centaury Harjani, S.Ds., M.Sn.                      Despro  A  (5)                                                                                     V
+
+                                                                       Dr. Koniherawati, S.Sn, M.A.
+
+ED2023  English for Job Hunting                   3    3               Arida Susyetina, S.S., M.A.                         PBI     A  (5)       V
+
+ED1163  Speaking for Academic Purposes            3    3               Dr. Fransisca Endang Lestariningsih, S.Pd., M.Hum.  PBI     A  (5)                                     V
+                                                                                    JADWAL KELAS SEMESTER GASAL 2026 / 2027
+
+                                                                                            Program Studi Sistem Informasi
+
+                                                                                            Universitas Kristen Duta Wacana
+
+                                                                                                                       Yogyakarta
+
+Kode                                                                                                                                      Group     Senin        Selasa        Rabu        Kamis        Jumat
+
+MK        Nama MK  SKS  Harga  Syarat                                                       Dosen                                  Ruang  (Isi)
+
+                                                                                                                                                 1  2  3   4  1  2  3    4  1  2  3  4  1  2  3   4  1  2  3   4
+
+Catatan:
+
+1. Link untuk detail kasus Capstone Project: https://bit.ly/CapstoneGasal26
+
+2. Capstone Project untuk group tertentu akan dibatalkan jika hanya 1 peserta
+
+3. Pembagian kelompok untuk Capstone Project diserahkan sepenuhnya kepada dosen pembimbing
+
+4. Aktif Non SKS Reguler untuk mahasiswa yang sudah pendadaran tapi belum yudisium
+
+5. Tunggu wisuda untuk mahasiswa yang sudah lulus yudisium (hanya tinggal menunggu Wisuda)
+
+6. Kerja Praktik akan diregiskan oleh Prodi setelah mahasiswa mendaftar di Web KPSI dan disetujui oleh Koordinator KP
+
+7. Konversi kegiatan akan diregiskan oleh Prodi, setalah mahasiswa mengajukan di link https://bit.ly/pendaftaranKonversi20261
+

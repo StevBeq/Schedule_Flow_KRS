@@ -405,6 +405,7 @@ export function renderSimulationMatrix() {
                   ${c.sks} SKS • ${escapeHTML(c.startTime)}-${escapeHTML(c.endTime)}
                 </div>
                 <div class="text-[10px] text-zinc-500 font-medium truncate mt-0.5">${escapeHTML(c.lecturer || 'Dosen -')}</div>
+                ${c.room ? `<div class="text-[10px] text-zinc-700 font-bold truncate mt-0.5 flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3 text-zinc-500 shrink-0"></i><span>${escapeHTML(c.room)}</span></div>` : ''}
               </div>
               
               <div class="mt-2.5 pt-1.5 border-t border-black/20 flex flex-wrap items-center justify-between gap-1">
@@ -441,11 +442,11 @@ export function renderSimulationMatrix() {
 }
 
 /**
- * Renders course cards list for simulated semester
+ * Renders multi-semester courses cards list view.
  */
 export function renderSimulationCards() {
   const grid = document.getElementById('simulation-cards-grid');
-  const emptyState = document.getElementById('simulation-empty-state');
+  const emptyState = document.getElementById('sim-courses-empty-state');
   if (!grid || !emptyState) return;
 
   grid.innerHTML = '';
@@ -455,14 +456,12 @@ export function renderSimulationCards() {
 
   if (semCourses.length === 0) {
     emptyState.classList.remove('hidden');
-    const emptyTitle = document.getElementById('sim-empty-sem-title');
-    if (emptyTitle) emptyTitle.innerText = `Belum Ada Rencana Mata Kuliah di Semester ${currentSem}`;
     return;
   } else {
     emptyState.classList.add('hidden');
   }
 
-  // Sort so active courses appear first, followed by backup options
+  // Sort courses by name then active status
   const sorted = [...semCourses].sort((a, b) => {
     if (a.name === b.name) {
       return (b.isActive !== false ? 1 : 0) - (a.isActive !== false ? 1 : 0);
@@ -523,6 +522,10 @@ export function renderSimulationCards() {
             <i data-lucide="user" class="w-4 h-4 text-zinc-500 shrink-0"></i>
             <span class="truncate">${escapeHTML(course.lecturer || 'Dosen Pengampu Belum Diatur')}</span>
           </div>
+          <div class="flex items-center gap-2">
+            <i data-lucide="map-pin" class="w-4 h-4 text-zinc-500 shrink-0"></i>
+            <span class="truncate">${escapeHTML(course.room || 'Ruangan Belum Diatur')}</span>
+          </div>
         </div>
       </div>
 
@@ -561,65 +564,62 @@ export function renderSimulationCards() {
 export function switchSimulationSemester(semester) {
   appState.activeSimulationSemester = Number(semester);
   renderSimulationView();
-  if (window.gsap) {
-    gsap.from('#simulation-content-panel', { opacity: 0, y: 8, duration: 0.2, ease: 'power2.out' });
-  }
 }
 
 /**
- * Toggle simulation view between Matrix and List
- * @param {'matrix'|'list'} mode
+ * Switch view mode in Simulation tab ('matrix' | 'cards')
+ * @param {'matrix' | 'cards'} mode
  */
 export function toggleSimulationViewMode(mode) {
   appState.simulationViewMode = mode;
-  const matrix = document.getElementById('sim-matrix-container');
-  const list = document.getElementById('sim-list-container');
-  const btnMatrix = document.getElementById('sim-btn-view-matrix');
-  const btnList = document.getElementById('sim-btn-view-list');
+  const btnMatrix = document.getElementById('btn-sim-view-matrix');
+  const btnCards = document.getElementById('btn-sim-view-cards');
+  const matrixWrap = document.getElementById('simulation-matrix-wrapper');
+  const cardsWrap = document.getElementById('simulation-cards-wrapper');
 
   if (mode === 'matrix') {
-    if (matrix) matrix.classList.remove('hidden');
-    if (list) list.classList.add('hidden');
-    if (btnMatrix) btnMatrix.className = 'px-3.5 py-1.5 text-xs font-extrabold rounded-lg bg-brand-yellow neo-border';
-    if (btnList) btnList.className = 'px-3.5 py-1.5 text-xs font-bold rounded-lg hover:bg-zinc-200 transition-colors';
+    btnMatrix?.classList.add('bg-black', 'text-white');
+    btnMatrix?.classList.remove('bg-white', 'text-black');
+    btnCards?.classList.remove('bg-black', 'text-white');
+    btnCards?.classList.add('bg-white', 'text-black');
+    matrixWrap?.classList.remove('hidden');
+    cardsWrap?.classList.add('hidden');
   } else {
-    if (matrix) matrix.classList.add('hidden');
-    if (list) list.classList.remove('hidden');
-    if (btnList) btnList.className = 'px-3.5 py-1.5 text-xs font-extrabold rounded-lg bg-brand-yellow neo-border';
-    if (btnMatrix) btnMatrix.className = 'px-3.5 py-1.5 text-xs font-bold rounded-lg hover:bg-zinc-200 transition-colors';
+    btnCards?.classList.add('bg-black', 'text-white');
+    btnCards?.classList.remove('bg-white', 'text-black');
+    btnMatrix?.classList.remove('bg-black', 'text-white');
+    btnMatrix?.classList.add('bg-white', 'text-black');
+    cardsWrap?.classList.remove('hidden');
+    matrixWrap?.classList.add('hidden');
   }
-
-  if (window.lucide) window.lucide.createIcons();
 }
 
 /**
- * Clear all courses in the active semester simulation
+ * Clears all courses in currently active simulation semester
  */
 export function clearCurrentSemesterCourses() {
   const currentSem = Number(appState.activeSimulationSemester) || 1;
-  const count = appState.simulations.filter((c) => Number(c.semester) === currentSem).length;
+  const semCount = appState.simulations.filter((c) => Number(c.semester) === currentSem).length;
 
-  if (count === 0) {
-    showToast(`Semester ${currentSem} sudah dalam keadaan kosong.`, 'info');
+  if (semCount === 0) {
+    showToast(`Semester ${currentSem} sudah kosong.`, 'info');
     return;
   }
 
-  if (confirm(`Apakah Anda yakin ingin MENGHAPUS SEMUA (${count}) mata kuliah di SEMESTER ${currentSem}?\n\nSemester lainnya tidak akan terpengaruh.`)) {
+  if (confirm(`Apakah Anda yakin ingin mengosongkan ${semCount} rencana mata kuliah di Semester ${currentSem}?`)) {
     appState.simulations = appState.simulations.filter((c) => Number(c.semester) !== currentSem);
     saveToStorage(STORAGE_KEYS.SIMULATIONS, appState.simulations);
     renderSimulationView();
-    showToast(`🧹 Seluruh mata kuliah di Semester ${currentSem} berhasil dibersihkan!`, 'info');
+    showToast(`🗑️ Seluruh rencana Semester ${currentSem} telah dikosongkan.`, 'info');
   }
 }
 
 /**
- * Apply this simulated semester's ACTIVE courses as the active KRS schedule
+ * Copies the primary (active) simulation courses from currently active semester into real KRS schedule
  */
 export function applySimulationToKrs() {
   const currentSem = Number(appState.activeSimulationSemester) || 1;
-  const semCourses = appState.simulations.filter(
-    (c) => Number(c.semester) === currentSem && c.isActive !== false
-  );
+  const semCourses = appState.simulations.filter((c) => Number(c.semester) === currentSem && c.isActive !== false);
 
   if (semCourses.length === 0) {
     showToast(`Tidak ada mata kuliah aktif di Semester ${currentSem} untuk disalin.`, 'error');
@@ -633,6 +633,7 @@ export function applySimulationToKrs() {
       sks: typeof c.sks === 'number' ? c.sks : (Number(c.sks) >= 0 ? Number(c.sks) : 0),
       day: c.day,
       lecturer: c.lecturer,
+      room: c.room || '',
       isCustomTime: c.isCustomTime,
       sessionId: c.sessionId,
       startTime: c.startTime,

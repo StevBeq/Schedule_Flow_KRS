@@ -60,6 +60,8 @@ export function openAddCourseModal() {
   if (form) form.reset();
   const idInput = document.getElementById('course-id');
   if (idInput) idInput.value = '';
+  const roomInput = document.getElementById('course-room');
+  if (roomInput) roomInput.value = '';
   const title = document.getElementById('modal-course-title');
   if (title) title.innerText = 'Tambah Mata Kuliah';
   toggleCustomTimeFields(false);
@@ -75,6 +77,8 @@ export function openEditCourseModal(id) {
   document.getElementById('course-sks').value = course.sks;
   document.getElementById('course-day').value = course.day;
   document.getElementById('course-lecturer').value = course.lecturer || '';
+  const roomInput = document.getElementById('course-room');
+  if (roomInput) roomInput.value = course.room || '';
   document.getElementById('toggle-custom-time').checked = course.isCustomTime;
   document.getElementById('course-session-id').value = course.sessionId || '';
   document.getElementById('course-start-time').value = course.startTime;
@@ -94,6 +98,7 @@ export function handleCourseSubmit(e, onComplete) {
   const sks = sksInput === '' || isNaN(Number(sksInput)) ? 0 : Math.max(0, Number(sksInput));
   const day = document.getElementById('course-day').value;
   const lecturer = document.getElementById('course-lecturer').value.trim();
+  const room = (document.getElementById('course-room')?.value || '').trim();
   const isCustomTime = document.getElementById('toggle-custom-time').checked;
   let sessionId = document.getElementById('course-session-id').value;
   let startTime = document.getElementById('course-start-time').value;
@@ -126,6 +131,7 @@ export function handleCourseSubmit(e, onComplete) {
         sks,
         day,
         lecturer,
+        room,
         isCustomTime,
         sessionId: isCustomTime ? '' : sessionId,
         startTime,
@@ -140,6 +146,7 @@ export function handleCourseSubmit(e, onComplete) {
       sks,
       day,
       lecturer,
+      room,
       isCustomTime,
       sessionId: isCustomTime ? '' : sessionId,
       startTime,
@@ -381,6 +388,8 @@ export function openAddSimulationCourseModal() {
   if (form) form.reset();
   const idInput = document.getElementById('sim-course-id');
   if (idInput) idInput.value = '';
+  const roomInput = document.getElementById('sim-course-room');
+  if (roomInput) roomInput.value = '';
 
   const semSelect = document.getElementById('sim-course-semester');
   if (semSelect) {
@@ -415,6 +424,8 @@ export function openAddSimulationOptionModal(courseId) {
   document.getElementById('sim-course-name').value = course.name;
   document.getElementById('sim-course-sks').value = course.sks;
   document.getElementById('sim-course-lecturer').value = course.lecturer || '';
+  const roomInput = document.getElementById('sim-course-room');
+  if (roomInput) roomInput.value = course.room || '';
 
   // Determine next class code label
   const siblings = appState.simulations.filter(
@@ -443,6 +454,8 @@ export function openEditSimulationCourseModal(id) {
   document.getElementById('sim-course-sks').value = course.sks;
   document.getElementById('sim-course-day').value = course.day;
   document.getElementById('sim-course-lecturer').value = course.lecturer || '';
+  const roomInput = document.getElementById('sim-course-room');
+  if (roomInput) roomInput.value = course.room || '';
 
   const classInput = document.getElementById('sim-course-class');
   if (classInput) classInput.value = course.classCode || 'Kelas A';
@@ -472,6 +485,7 @@ export function handleSimulationCourseSubmit(e, onComplete) {
   const sks = sksInput === '' || isNaN(Number(sksInput)) ? 0 : Math.max(0, Number(sksInput));
   const day = document.getElementById('sim-course-day').value;
   const lecturer = document.getElementById('sim-course-lecturer').value.trim();
+  const room = (document.getElementById('sim-course-room')?.value || '').trim();
   const isCustomTime = document.getElementById('sim-toggle-custom-time').checked;
   let sessionId = document.getElementById('sim-course-session-id').value;
   let startTime = document.getElementById('sim-course-start-time').value;
@@ -517,6 +531,7 @@ export function handleSimulationCourseSubmit(e, onComplete) {
         sks,
         day,
         lecturer,
+        room,
         isCustomTime,
         sessionId: isCustomTime ? '' : sessionId,
         startTime,
@@ -534,6 +549,7 @@ export function handleSimulationCourseSubmit(e, onComplete) {
       sks,
       day,
       lecturer,
+      room,
       isCustomTime,
       sessionId: isCustomTime ? '' : sessionId,
       startTime,
@@ -549,3 +565,4 @@ export function handleSimulationCourseSubmit(e, onComplete) {
   closeModal('modal-sim-course');
   if (typeof onComplete === 'function') onComplete();
 }
+

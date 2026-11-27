@@ -1,0 +1,20 @@
+{
+  "appId": "com.stevbeq.scheduleflow",
+  "appName": "ScheduleFlow KRS",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#FBF8EF"
+    },
+    "Haptics": {
+      "enabled": true
+    }
+  }
+}

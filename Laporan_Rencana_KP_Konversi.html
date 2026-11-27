@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laporan Rencana Studi — KP &amp; Konversi SKS</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --ink:#101010; --bg:#FBF8EF; --paper:#FFFFFF;
+    --y:#FDE047; --b:#7DD3FC; --g:#86EFAC; --r:#FCA5A5; --p:#D8B4FE; --o:#FDBA74;
+  }
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#CFCABA;font-family:"Segoe UI","Plus Jakarta Sans",system-ui,Arial,sans-serif;color:var(--ink);line-height:1.35}
+  .page{width:210mm;min-height:296mm;background:var(--bg);margin:10mm auto;padding:10mm 11mm 8mm;border:2px solid #000;position:relative;display:flex;flex-direction:column;overflow:hidden}
+  .phead{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #000;padding-bottom:3px;font-size:7.2pt;letter-spacing:.08em;font-weight:800;text-transform:uppercase}
+  .phead .d{background:#000;color:#fff;padding:1px 6px}
+  .body{flex:1;padding-top:6mm}
+  .pfoot{display:flex;justify-content:space-between;border-top:1px solid #000;margin-top:4mm;padding-top:2mm;font-size:6.8pt;letter-spacing:.06em;font-weight:700;text-transform:uppercase;opacity:.75}
+  h1{font-size:31pt;line-height:.94;letter-spacing:-.02em;font-weight:900;text-transform:uppercase}
+  h2{font-size:12.5pt;font-weight:900;text-transform:uppercase;letter-spacing:.01em;margin-bottom:2.5mm;display:flex;align-items:center;gap:2mm}
+  h2 .n{background:#000;color:#fff;font-size:8pt;padding:1.5px 6px;letter-spacing:.06em}
+  h3{font-size:9.2pt;font-weight:800;text-transform:uppercase;letter-spacing:.03em;margin-bottom:1.5mm}
+  p{font-size:8.8pt}
+  .kicker{display:inline-block;background:var(--y);border:2px solid #000;padding:2px 8px;font-size:7.4pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4mm}
+  .sub{font-size:10.2pt;max-width:150mm;margin-top:4mm;font-weight:500}
+  .rule{height:3px;background:#000;margin:4mm 0}
+  .card{background:var(--paper);border:2px solid #000;box-shadow:3px 3px 0 #000;padding:3.2mm}
+  .grid{display:grid;gap:3mm}
+  .g4{grid-template-columns:repeat(4,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+  .stat{background:var(--paper);border:2px solid #000;box-shadow:3px 3px 0 #000;padding:2.6mm 3mm}
+  .stat .v{font-size:19pt;font-weight:900;line-height:1;letter-spacing:-.02em}
+  .stat .k{font-size:6.6pt;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin-top:1.2mm;opacity:.8}
+  .stat.y{background:var(--y)} .stat.g{background:var(--g)} .stat.b{background:var(--b)} .stat.r{background:var(--r)} .stat.p{background:var(--p)} .stat.o{background:var(--o)}
+  table{width:100%;border-collapse:collapse;background:var(--paper);border:2px solid #000;font-size:7.6pt}
+  th{background:#101010;color:#fff;text-align:left;font-size:6.5pt;letter-spacing:.08em;text-transform:uppercase;padding:1.6mm 1.5mm;font-weight:800;border-right:1px solid #444}
+  td{padding:1.5mm 1.5mm;border-top:1px solid #000;border-right:1px solid #C9C3B2;vertical-align:top}
+  tr td:last-child,tr th:last-child{border-right:0}
+  tbody tr:nth-child(even) td{background:#FAF7EE}
+  .tag{display:inline-block;border:1.5px solid #000;padding:0 4px;font-size:6.4pt;font-weight:800;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+  .tag.ok{background:var(--g)} .tag.no{background:var(--r)} .tag.warn{background:var(--y)} .tag.info{background:var(--b)} .tag.mute{background:#E7E3D6}
+  .note{border-left:5px solid #000;background:var(--paper);padding:2.6mm 3mm;font-size:8pt}
+  .note.y{border-color:#EAB308;background:#FEF9C3} .note.r{border-color:#DC2626;background:#FEE2E2} .note.g{border-color:#16A34A;background:#DCFCE7} .note.b{border-color:#0284C7;background:#E0F2FE}
+  .note b{text-transform:uppercase;letter-spacing:.03em;font-size:7.4pt}
+  .matrix{display:grid;grid-template-columns:16mm repeat(5,1fr);gap:1.2mm;font-size:6.6pt}
+  .mc{border:1.5px solid #000;background:var(--paper);padding:1.4mm;min-height:11mm}
+  .mc.h{background:#101010;color:#fff;font-weight:800;font-size:6.2pt;letter-spacing:.06em;text-transform:uppercase;min-height:0;padding:1mm;display:flex;align-items:center;justify-content:center}
+  .mc.s{background:#EDE9DC;font-weight:800;display:flex;flex-direction:column;justify-content:center;font-size:6.4pt}
+  .mc.s span{font-weight:600;opacity:.7;font-size:5.6pt}
+  .mc .t{font-weight:800;font-size:6.5pt;line-height:1.15}
+  .mc .m{font-size:5.6pt;opacity:.75;margin-top:.6mm}
+  .mc.c1{background:var(--y)} .mc.c2{background:var(--b)} .mc.c3{background:var(--g)} .mc.c4{background:var(--o)} .mc.c5{background:var(--p)}
+  .tl{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;position:relative}
+  .tl .st{background:var(--paper);border:2px solid #000;box-shadow:3px 3px 0 #000;padding:2.6mm;position:relative}
+  .tl .st .h{font-size:6.6pt;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:#000;color:#fff;display:inline-block;padding:1px 5px;margin-bottom:1.6mm}
+  .tl .st .b{font-size:7.4pt;font-weight:700;line-height:1.3;min-height:14mm}
+  .tl .st .s{font-size:6.2pt;opacity:.75;margin-top:1mm}
+  .chk{display:flex;gap:2mm;align-items:flex-start;font-size:7.6pt;padding:1.4mm 0;border-bottom:1px dashed #BDB6A4}
+  .chk .bx{width:3.2mm;height:3.2mm;border:1.5px solid #000;flex:0 0 auto;margin-top:.4mm;background:#fff}
+  ul.tight{margin:0 0 0 4mm;font-size:8.2pt} ul.tight li{margin-bottom:1mm}
+  .toolbar{position:fixed;right:14px;bottom:14px;z-index:9;display:flex;gap:8px;align-items:center}
+  .toolbar button{font-family:inherit;font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;background:#FDE047;border:2px solid #000;box-shadow:3px 3px 0 #000;padding:8px 14px;cursor:pointer}
+  .toolbar button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+  .toolbar .hint{font-size:10px;background:#fff;border:2px solid #000;padding:5px 8px;max-width:190px;font-weight:600}
+  .dense td{padding:1.0mm 1.4mm} .dense th{padding:1.2mm 1.4mm}
+  .dense h3{margin-bottom:1.1mm}
+  .dense .card{padding:2.6mm}
+  .dense p{font-size:8.4pt}
+  .dense .note{padding:2mm 2.4mm;font-size:7.5pt} .dense .note b{font-size:7pt}
+  @page{size:A4;margin:0}
+  @media print{
+    body{background:#fff}
+    .page{margin:0;border:0;box-shadow:none;width:210mm;height:297mm;min-height:0;page-break-after:always;overflow:hidden}
+    .page:last-child{page-break-after:auto}
+    .toolbar{display:none}
+  }
+  @media screen and (max-width:820px){.page{width:auto;margin:4mm;padding:6mm}.g4,.g3,.tl{grid-template-columns:repeat(2,1fr)}.matrix{grid-template-columns:1fr;gap:1mm}}
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="hint">Ctrl/Cmd + P → Save as PDF · A4 · Margin: None · Background graphics: ON</div>
+  <button onclick="window.print()">Cetak / Simpan PDF</button>
+</div>
+
+<!-- ================= PAGE 1 ================= -->
+<section class="page">
+  <header class="phead"><span>Rencana Studi · Kerja Praktik &amp; Konversi SKS</span><span class="d">Gasal 2026/2027</span></header>
+  <div class="body">
+    <div class="kicker">Laporan Rencana Studi Mahasiswa</div>
+    <h1>Jalur Kerja<br>Praktik &amp;<br>Konversi SKS</h1>
+    <p class="sub">Dari 10 mata kuliah Semester 5, menuju Kerja Praktik di Semester 6, dan konversi hasil pelatihan ke Semester 7 — dengan jadwal yang sudah diverifikasi ulang terhadap dokumen resmi Prodi Sistem Informasi UKDW.</p>
+    <div class="rule"></div>
+    <div class="grid g4" style="margin-bottom:4mm">
+      <div class="stat y"><div class="v">81</div><div class="k">SKS Lulus</div></div>
+      <div class="stat g"><div class="v">3,73</div><div class="k">IPK Kumulatif</div></div>
+      <div class="stat b"><div class="v">24</div><div class="k">SKS Semester Ini</div></div>
+      <div class="stat o"><div class="v">10</div><div class="k">Mata Kuliah</div></div>
+    </div>
+    <div style="display:flex;gap:3mm;margin-bottom:4mm">
+      <div class="card" style="flex:1"><div style="font-size:6.8pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.7">Konsentrasi</div><div style="font-size:11pt;font-weight:900;text-transform:uppercase;margin-top:1mm">Manajemen Layanan Digital</div></div>
+      <div class="card" style="flex:1"><div style="font-size:6.8pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.7">Rencana Lanjut</div><div style="font-size:11pt;font-weight:900;text-transform:uppercase;margin-top:1mm">KP Semester 6 &rarr; Konversi Semester 7</div></div>
+    </div>
+    <h2><span class="n">A</span>Ringkasan Satu Menit</h2>
+    <div class="grid g3">
+      <div class="card"><div class="tag ok" style="margin-bottom:1.6mm">Bentrok</div><p><b>Tidak ada bentrok yang benar-benar tak terhindarkan</b> pada 10 mata kuliah semester ini. Dari 14 kelas paralel yang tersedia, hanya <b>1 kombinasi</b> yang secara struktural bentrok — dan kombinasi itu tidak perlu diambil.</p></div>
+      <div class="card"><div class="tag warn" style="margin-bottom:1.6mm">Syarat KP</div><p>Kerja Praktik menuntut <b>&ge;110 SKS lulus</b>. Proyeksi akhir Semester 5 adalah <b>105 SKS</b> — kurang <b>5 SKS</b>. Ini titik paling rawan di seluruh rencana.</p></div>
+      <div class="card"><div class="tag info" style="margin-bottom:1.6mm">Konversi</div><p>Konversi hanya menyentuh <b>mata kuliah pilihan</b> (bebas, lintas prodi, konsentrasi) — <b>bukan</b> mata kuliah wajib. Ada 11 mata kuliah pilihan di Gasal yang bisa menjadi sasaran konversi.</p></div>
+    </div>
+    <div class="note g" style="margin-top:4mm"><b>Kesimpulan</b><br>Rencana dosen — KP semester depan, hasil konversi masuk Semester 7 — <b>layak dijalankan</b>, asalkan dua hal beres lebih dulu: (1) selisih 5 SKS sebelum pendaftaran KP, dan (2) kesepakatan tertulis dengan Koordinator KP tentang mata kuliah mana yang menampung konversi.</div>
+    <h2 style="margin-top:4mm"><span class="n">Isi</span>Peta Laporan</h2>
+    <div class="grid g4" style="gap:2mm">
+      <div class="card" style="padding:2mm"><div style="font-size:14pt;font-weight:900;line-height:1;color:#B45309">01</div><div style="font-size:7.4pt;font-weight:800;text-transform:uppercase;margin-top:.8mm;line-height:1.25">Posisi SKS &amp; Kurikulum</div><div style="font-size:6.4pt;opacity:.7;margin-top:.5mm">hal 02</div></div>
+      <div class="card" style="padding:2mm"><div style="font-size:14pt;font-weight:900;line-height:1;color:#B45309">02</div><div style="font-size:7.4pt;font-weight:800;text-transform:uppercase;margin-top:.8mm;line-height:1.25">Jadwal Semester 5</div><div style="font-size:6.4pt;opacity:.7;margin-top:.5mm">hal 03</div></div>
+      <div class="card" style="padding:2mm"><div style="font-size:14pt;font-weight:900;line-height:1;color:#B45309">03</div><div style="font-size:7.4pt;font-weight:800;text-transform:uppercase;margin-top:.8mm;line-height:1.25">Analisis Bentrok</div><div style="font-size:6.4pt;opacity:.7;margin-top:.5mm">hal 04</div></div>
+      <div class="card" style="padding:2mm"><div style="font-size:14pt;font-weight:900;line-height:1;color:#B45309">04</div><div style="font-size:7.4pt;font-weight:800;text-transform:uppercase;margin-top:.8mm;line-height:1.25">Kerja Praktik</div><div style="font-size:6.4pt;opacity:.7;margin-top:.5mm">hal 05</div></div>
+      <div class="card" style="padding:2mm"><div style="font-size:14pt;font-weight:900;line-height:1;color:#B45309">05</div><div style="font-size:7.4pt;font-weight:800;text-transform:uppercase;margin-top:.8mm;line-height:1.25">Aturan Konversi</div><div style="font-size:6.4pt;opacity:.7;margin-top:.5mm">hal 06</div></div>
+      <div class="card" style="padding:2mm"><div style="font-size:14pt;font-weight:900;line-height:1;color:#B45309">06</div><div style="font-size:7.4pt;font-weight:800;text-transform:uppercase;margin-top:.8mm;line-height:1.25">Rancangan Semester 7</div><div style="font-size:6.4pt;opacity:.7;margin-top:.5mm">hal 07</div></div>
+      <div class="card" style="padding:2mm"><div style="font-size:14pt;font-weight:900;line-height:1;color:#B45309">07</div><div style="font-size:7.4pt;font-weight:800;text-transform:uppercase;margin-top:.8mm;line-height:1.25">Peta Jalan &amp; Tindakan</div><div style="font-size:6.4pt;opacity:.7;margin-top:.5mm">hal 08</div></div>
+      <div class="card" style="padding:2mm;background:var(--y)"><div style="font-size:14pt;font-weight:900;line-height:1;color:#B45309">08</div><div style="font-size:7.4pt;font-weight:800;text-transform:uppercase;margin-top:.8mm;line-height:1.25">Sumber Data</div><div style="font-size:6.4pt;opacity:.7;margin-top:.5mm">hal 08</div></div>
+    </div>
+    <div class="note y" style="margin-top:4mm;font-size:7.6pt"><b>Batasan yang perlu dibaca dulu</b><br>Angka <i>syarat SKS</i> (110 untuk KP, 90 untuk KKN) dibaca sebagai <b>SKS lulus</b> — tafsir paling umum, tetapi kebijakan prodi bisa berbeda. Kuota per kelompok mata kuliah tidak tertulis di dokumen jadwal, sehingga susunan Semester 7 disusun dari mata kuliah yang <b>benar-benar dibuka</b> di Gasal 2026/2027 dan wajib dikonfirmasi ke Kaprodi.</div>
+  </div>
+  <footer class="pfoot"><span>Prodi Sistem Informasi · UKDW</span><span>01 / 08</span></footer>
+</section>
+
+<!-- ================= PAGE 2 ================= -->
+<section class="page">
+  <header class="phead"><span>Posisi Akademik</span><span class="d">Seksi 01</span></header>
+  <div class="body">
+    <h2><span class="n">01</span>Posisi SKS &amp; Struktur Kurikulum</h2>
+    <p style="margin-bottom:3mm">Angka di bawah diambil dari transkrip terakhir. Enam kelompok menandakan komposisi 81 SKS yang sudah lulus, dengan bobot mutu 301,8 poin.</p>
+    <table>
+      <thead><tr><th style="width:8mm">#</th><th>Kelompok Mata Kuliah</th><th style="width:16mm;text-align:right">SKS</th><th style="width:16mm;text-align:right">Mutu</th><th style="width:14mm;text-align:right">MK</th><th style="width:52mm">Porsi</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><b>Dasar Pengetahuan TI</b> <span class="tag mute">TH-1</span></td><td style="text-align:right">33</td><td style="text-align:right">117,9</td><td style="text-align:right">11</td><td><div style="background:#E5E1D3;border:1px solid #000;height:3.4mm"><div style="background:var(--y);height:100%;width:100%;border-right:1px solid #000"></div></div></td></tr>
+        <tr><td>2</td><td><b>Pengembangan Program Aplikasi Bisnis</b> <span class="tag mute">TH-2</span></td><td style="text-align:right">21</td><td style="text-align:right">81,0</td><td style="text-align:right">7</td><td><div style="background:#E5E1D3;border:1px solid #000;height:3.4mm"><div style="background:var(--b);height:100%;width:64%"></div></div></td></tr>
+        <tr><td>3</td><td><b>Pengelolaan &amp; Eksplorasi Solusi Bisnis</b> <span class="tag mute">TH-3</span></td><td style="text-align:right">6</td><td style="text-align:right">24,0</td><td style="text-align:right">2</td><td><div style="background:#E5E1D3;border:1px solid #000;height:3.4mm"><div style="background:var(--p);height:100%;width:18%"></div></div></td></tr>
+        <tr><td>4</td><td><b>Mata Kuliah Pilihan Bebas</b> <span class="tag mute">TGSP</span></td><td style="text-align:right">12</td><td style="text-align:right">45,0</td><td style="text-align:right">4</td><td><div style="background:#E5E1D3;border:1px solid #000;height:3.4mm"><div style="background:var(--g);height:100%;width:36%"></div></div></td></tr>
+        <tr><td>5</td><td><b>Digital Entrepreneurship</b> <span class="tag mute">THDE</span></td><td style="text-align:right">3</td><td style="text-align:right">12,0</td><td style="text-align:right">1</td><td><div style="background:#E5E1D3;border:1px solid #000;height:3.4mm"><div style="background:var(--o);height:100%;width:9%"></div></div></td></tr>
+        <tr><td>6</td><td><b>Layanan Digital</b> <span class="tag mute">THLD</span></td><td style="text-align:right">6</td><td style="text-align:right">21,9</td><td style="text-align:right">2</td><td><div style="background:#E5E1D3;border:1px solid #000;height:3.4mm"><div style="background:var(--g);height:100%;width:18%"></div></div></td></tr>
+      </tbody>
+      <tfoot><tr><td></td><td style="border-top:2px solid #000"><b>TOTAL</b></td><td style="text-align:right;border-top:2px solid #000"><b>81</b></td><td style="text-align:right;border-top:2px solid #000"><b>301,8</b></td><td style="text-align:right;border-top:2px solid #000"><b>27</b></td><td style="border-top:2px solid #000"><b>IPK 3,73</b> (301,8 &divide; 81)</td></tr></tfoot>
+    </table>
+    <div class="grid g2" style="margin-top:4mm">
+      <div class="card"><h3>Yang sudah tuntas di jalur Layanan Digital</h3><ul class="tight">
+        <li><b>SI4006</b> Desain RESTful Web API &nbsp;<span class="tag ok">A</span> 3 SKS</li>
+        <li><b>SI4008</b> Pemrograman Mobile &nbsp;<span class="tag ok">B+</span> 3 SKS</li>
+        <li><b>SI4009</b> Intelligence Low-Code Frontend Dev &nbsp;<span class="tag warn">sedang ditempuh</span></li>
+      </ul><p style="margin-top:2mm;font-size:7.4pt;opacity:.8">Dua dari tiga mata kuliah inti konsentrasi sudah aman. Yang tersisa tinggal SI4009 semester ini.</p></div>
+      <div class="card"><h3>Proyeksi perolehan SKS</h3><table style="border:0;box-shadow:none"><tbody>
+        <tr><td style="border-right:0">Akhir Semester 4 <i>(sekarang)</i></td><td style="text-align:right;width:20mm"><b>81</b></td></tr>
+        <tr><td style="border-right:0">+ Semester 5 <i>(10 MK, 24 SKS)</i></td><td style="text-align:right"><b>105</b></td></tr>
+        <tr><td style="border-right:0">+ Semester 6 <i>(18 kuliah + KP 3)</i></td><td style="text-align:right"><b>126</b></td></tr>
+        <tr><td style="border-right:0">+ Semester 7 <i>(TA 6 + 2 MK + konversi 6)</i></td><td style="text-align:right"><b>144</b></td></tr>
+        <tr><td style="border-right:0;border-top:2px solid #000"><b>Target kelulusan</b></td><td style="text-align:right;border-top:2px solid #000"><b>144</b></td></tr>
+      </tbody></table><p style="margin-top:2mm;font-size:7.4pt;opacity:.8">Ambang KP (110) baru terlampaui setelah Semester 6 — karena itu KP didaftarkan di Semester 7, atau dimajukan lewat dispensasi 5 SKS.</p></div>
+    </div>
+    <h3 style="margin-top:4mm">Mata kuliah wajib yang belum tuntas</h3>
+    <table>
+      <thead><tr><th>Mata Kuliah</th><th style="width:12mm">SKS</th><th style="width:26mm">Syarat</th><th style="width:44mm">Rencana semester</th></tr></thead>
+      <tbody>
+        <tr><td><b>SI6003</b> Rekayasa Perangkat Lunak</td><td>3</td><td><span class="tag mute">hanya Gasal</span></td><td>Semester 7 · Selasa S1</td></tr>
+        <tr><td><b>SI6005</b> Etika Profesi</td><td>3</td><td><span class="tag mute">hanya Gasal</span></td><td>Semester 7 · Rabu S2</td></tr>
+        <tr><td><b>SI6006</b> Capstone Project for Information Systems</td><td>3</td><td><span class="tag ok">&ge;80 SKS</span></td><td>Semester 5 · sedang berjalan</td></tr>
+        <tr><td><b>SI6012</b> KKN / Service Learning Reguler</td><td>3</td><td><span class="tag ok">&ge;90 SKS</span></td><td>Semester 6 · tanpa sesi</td></tr>
+        <tr><td><b>SI6007</b> Kerja Praktik</td><td>3</td><td><span class="tag warn">&ge;110 SKS</span></td><td>Semester 6 bila didispensasi</td></tr>
+        <tr><td><b>SI6008</b> Tugas Akhir</td><td>6</td><td><span class="tag warn">&ge;110 SKS</span></td><td>Semester 7 · proyek</td></tr>
+      </tbody>
+      <tfoot><tr><td style="border-top:2px solid #000"><b>Enam mata kuliah</b></td><td style="border-top:2px solid #000"><b>21</b></td><td style="border-top:2px solid #000" colspan="2">ditambah mata kuliah pilihan &amp; konversi</td></tr></tfoot>
+    </table>
+    <p style="font-size:7pt;opacity:.75;margin-top:1mm">Disusun dari mata kuliah yang muncul pada simulasi KRS sebelumnya dan pada jadwal Gasal 2026/2027 — tetap harus dicocokkan dengan KRS cetak.</p>
+    <h3 style="margin-top:3.5mm">Simulasi IPK akhir Semester 5</h3>
+    <table>
+      <thead><tr><th style="width:52mm">Rata-rata nilai Semester 5</th><th style="width:30mm">Tambahan mutu (24 SKS)</th><th style="width:32mm">Mutu total</th><th>IPK akhir</th></tr></thead>
+      <tbody>
+        <tr><td>3,00 <span class="tag mute">B rata</span></td><td>72,0</td><td>373,8 / 105</td><td><b>3,56</b></td></tr>
+        <tr><td>3,50 <span class="tag warn">A&ndash;B</span></td><td>84,0</td><td>385,8 / 105</td><td><b>3,67</b></td></tr>
+        <tr><td>3,80 <span class="tag ok">mayoritas A</span></td><td>91,2</td><td>393,0 / 105</td><td><b>3,74</b></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:7pt;opacity:.75;margin-top:1mm">IPK tidak akan turun di bawah 3,56 selama seluruh 24 SKS lulus — modal cukup untuk mendukung permohonan dispensasi KP.</p>
+  </div>
+  <footer class="pfoot"><span>Posisi Akademik</span><span>02 / 08</span></footer>
+</section>
+
+<!-- ================= PAGE 3 ================= -->
+<section class="page">
+  <header class="phead"><span>Jadwal Semester 5 · Terverifikasi</span><span class="d">Seksi 02</span></header>
+  <div class="body">
+    <h2><span class="n">02</span>Jadwal Semester 5 — Gasal 2026/2027</h2>
+    <p style="margin-bottom:2.5mm">Sepuluh mata kuliah, 24 SKS. Seluruh hari dan sesi di bawah dibaca langsung dari berkas <i>Jadwal Kelas Semester Gasal 2026/2027 Prodi SI</i>, bukan dari perkiraan. Dua praktikum berbobot 0 SKS sehingga tidak menambah beban SKS, tetapi tetap menempati slot jadwal.</p>
+    <table>
+      <thead><tr><th style="width:7mm">#</th><th>Mata Kuliah</th><th style="width:17mm">Kelas</th><th style="width:8mm">SKS</th><th style="width:15mm">Hari</th><th style="width:13mm">Sesi</th><th style="width:19mm">Jam</th><th style="width:34mm">Dosen</th><th>Catatan</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><b>SI5007</b> Analisis Data Bisnis</td><td>A</td><td>3</td><td>Senin</td><td>Sesi 2</td><td>08.45–10.25</td><td>Drs. Jong Jek Siang, M.Sc.</td><td><span class="tag mute">kelas tunggal</span></td></tr>
+        <tr><td>2</td><td><b>PR5003</b> Praktikum Perancangan Basis Data</td><td>B</td><td>0</td><td>Senin</td><td>Sesi 4</td><td>13.00–14.40</td><td>Aloysius A. Bayuaji, M.Eng.</td><td>Lab B</td></tr>
+        <tr><td>3</td><td><b>SI5003</b> Perancangan Basis Data</td><td>A</td><td>3</td><td>Selasa</td><td>Sesi 1</td><td>07.00–08.40</td><td>Yetli Oslan, S.Kom., M.T.</td><td><span class="tag mute">kelas tunggal</span></td></tr>
+        <tr><td>4</td><td><b>SI5008</b> Data Mining</td><td>A</td><td>3</td><td>Selasa</td><td>Sesi 2</td><td>08.45–10.25</td><td>Yetli Oslan, S.Kom., M.T.</td><td><span class="tag mute">kelas tunggal</span></td></tr>
+        <tr><td>5</td><td><b>MH1033</b> Bahasa Indonesia</td><td>G</td><td>3</td><td>Selasa</td><td>Sesi 3</td><td>10.30–12.10</td><td>Umi Proboyekti &amp; Hendra Sigalingging</td><td><span class="tag warn">jangan Kelas D</span></td></tr>
+        <tr><td>6</td><td><b>SI4004</b> Pemrograman Web</td><td>B</td><td>3</td><td>Rabu</td><td>Sesi 1</td><td>07.00–08.40</td><td>Katon Wijana, S.Kom., M.T.</td><td><span class="tag warn">jangan Kelas A</span></td></tr>
+        <tr><td>7</td><td><b>PR4004</b> Praktikum Pemrograman Web</td><td>B</td><td>0</td><td>Rabu</td><td>Sesi 4</td><td>13.00–14.40</td><td>Katon Wijana &amp; Eko Verianto</td><td>Lab MIS</td></tr>
+        <tr><td>8</td><td><b>SI6004</b> Manajemen Proyek</td><td>A</td><td>3</td><td>Kamis</td><td>Sesi 1</td><td>07.00–08.40</td><td>Yetli Oslan, S.Kom., M.T.</td><td><span class="tag mute">kelas tunggal</span></td></tr>
+        <tr><td>9</td><td><b>SI4009</b> Intelligence Low-Code Frontend Development</td><td>A</td><td>3</td><td>Jumat</td><td>Sesi 3</td><td>10.30–12.10</td><td>Erick Kurniawan, S.Kom., M.Kom.</td><td>Lab MIS</td></tr>
+        <tr><td>10</td><td><b>SI6006</b> Capstone Project for Information Systems</td><td>Khusus A–E</td><td>3</td><td>Project</td><td>—</td><td>tanpa sesi</td><td>5 dosen pembimbing</td><td><span class="tag info">kuota 3 mhs</span></td></tr>
+      </tbody>
+    </table>
+    <h2 style="margin-top:4.5mm"><span class="n">03</span>Peta Mingguan</h2>
+    <div class="matrix">
+      <div class="mc h">Sesi</div><div class="mc h">Senin</div><div class="mc h">Selasa</div><div class="mc h">Rabu</div><div class="mc h">Kamis</div><div class="mc h">Jumat</div>
+      <div class="mc s">Sesi 1<span>07.00–08.40</span></div>
+      <div class="mc">—</div>
+      <div class="mc c1"><div class="t">Perancangan Basis Data</div><div class="m">Kelas A · 3 SKS</div></div>
+      <div class="mc c2"><div class="t">Pemrograman Web</div><div class="m">Kelas B · 3 SKS</div></div>
+      <div class="mc c3"><div class="t">Manajemen Proyek</div><div class="m">Kelas A · 3 SKS</div></div>
+      <div class="mc">—</div>
+      <div class="mc s">Sesi 2<span>08.45–10.25</span></div>
+      <div class="mc c4"><div class="t">Analisis Data Bisnis</div><div class="m">Kelas A · 3 SKS</div></div>
+      <div class="mc c5"><div class="t">Data Mining</div><div class="m">Kelas A · 3 SKS</div></div>
+      <div class="mc">—</div>
+      <div class="mc">—</div>
+      <div class="mc">—</div>
+      <div class="mc s">Sesi 3<span>10.30–12.10</span></div>
+      <div class="mc">—</div>
+      <div class="mc c3"><div class="t">Bahasa Indonesia</div><div class="m">Kelas G · 3 SKS</div></div>
+      <div class="mc">—</div>
+      <div class="mc">—</div>
+      <div class="mc c2"><div class="t">Low-Code Frontend Dev</div><div class="m">Kelas A · 3 SKS</div></div>
+      <div class="mc s">Sesi 4<span>13.00–14.40</span></div>
+      <div class="mc c4"><div class="t">Praktikum Perancangan Basis Data</div><div class="m">Kelas B · 0 SKS</div></div>
+      <div class="mc">—</div>
+      <div class="mc c2"><div class="t">Praktikum Pemrograman Web</div><div class="m">Kelas B · 0 SKS</div></div>
+      <div class="mc">—</div>
+      <div class="mc">—</div>
+      <div class="mc s">Project<span>tanpa sesi</span></div>
+      <div class="mc c5" style="grid-column:2 / span 5"><div class="t">Capstone Project for Information Systems — Kelompok Khusus A–E · 3 SKS · jadwal kerja ditentukan dosen pembimbing, tidak menempati sesi kuliah</div></div>
+    </div>
+        <div class="grid g3" style="margin-top:3.5mm">
+      <div class="card" style="padding:2.4mm"><div style="font-size:15pt;font-weight:900;line-height:1">16j 40m</div><div style="font-size:6.6pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-top:1mm;opacity:.75">Jam kuliah per minggu</div></div>
+      <div class="card" style="padding:2.4mm"><div style="font-size:15pt;font-weight:900;line-height:1">4 j 20 m</div><div style="font-size:6.6pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-top:1mm;opacity:.75">Jeda Rabu S1 &rarr; S4</div></div>
+      <div class="card" style="padding:2.4mm"><div style="font-size:15pt;font-weight:900;line-height:1">1</div><div style="font-size:6.6pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-top:1mm;opacity:.75">Hari tanpa sesi kosong: Selasa</div></div>
+    </div>
+<div class="note y" style="margin-top:3.5mm"><b>Baca cepat</b> — Selasa adalah hari terpadat (3 kuliah berurutan: 07.00, 08.45, 10.30). Rabu mengapit dua kegiatan dengan jeda panjang (Sesi 1 dan Sesi 4). Kamis dan Jumat praktis hanya satu blok. Sisa ruang yang masih kosong: Senin Sesi 1–3, Selasa Sesi 4, Rabu Sesi 2–3, Kamis Sesi 2–4, Jumat Sesi 1–2 &amp; 4.</div>
+  </div>
+  <footer class="pfoot"><span>Jadwal Semester 5</span><span>03 / 08</span></footer>
+</section>
+
+<!-- ================= PAGE 4 ================= -->
+<section class="page dense">
+  <header class="phead"><span>Analisis Bentrok</span><span class="d">Seksi 03</span></header>
+  <div class="body">
+    <h2><span class="n">04</span>Bentrok: Mana yang Benar-Benar Tak Terhindarkan</h2>
+    <p style="margin-bottom:2.5mm">Jawaban singkat: <b>hanya satu</b> — dan itu pun hanya muncul kalau praktikum dipaksa sehuruf dengan teori. Berikut turunannya, dihitung dari 14 kelas paralel yang tersedia.</p>
+    <div class="grid g2" style="margin-bottom:3.5mm">
+      <div class="card"><h3 style="font-size:8pt">Empat langkah penguncian</h3>
+        <div style="font-size:7.6pt;line-height:1.45">
+          <div style="display:flex;gap:1.8mm;margin-bottom:1.2mm"><b>1.</b><div>Analisis Data Bisnis, Perancangan Basis Data, dan Data Mining hanya punya <b>satu kelas</b>. Ketiganya mengunci Senin S2, Selasa S1, Selasa S2.</div></div>
+          <div style="display:flex;gap:1.8mm;margin-bottom:1.2mm"><b>2.</b><div>Karena Selasa S2 terkunci Data Mining, <b>Pemrograman Web Kelas A gugur</b> &rarr; wajib Kelas B (Rabu S1).</div></div>
+          <div style="display:flex;gap:1.8mm;margin-bottom:1.2mm"><b>3.</b><div>Karena Selasa S1 terkunci PBD, <b>Bahasa Indonesia Kelas D gugur</b> &rarr; wajib Kelas G (Selasa S3).</div></div>
+          <div style="display:flex;gap:1.8mm"><b>4.</b><div>Dua praktikum hanya tersedia di dua slot yang sama (Senin S4 &amp; Rabu S4) dengan huruf kelas <b>bersilang</b>: PR4004 A di Senin, PR5003 A di Rabu.</div></div>
+        </div>
+      </div>
+      <div class="card" style="background:#101010;color:#fff;box-shadow:3px 3px 0 var(--y)">
+        <div style="font-size:6.6pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.7">Kesimpulan analisis</div>
+        <div style="font-size:26pt;font-weight:900;line-height:1;margin:1.5mm 0">1</div>
+        <div style="font-size:9pt;font-weight:800;text-transform:uppercase;line-height:1.25">Bentrok struktural<br><span style="color:var(--y)">Rabu Sesi 4</span></div>
+        <p style="font-size:7.4pt;margin-top:1.5mm;opacity:.9">Praktikum Pemrograman Web Kelas B bertabrakan dengan Praktikum Perancangan Basis Data Kelas A. Hanya terjadi jika huruf praktikum dikunci sama dengan huruf teori.</p>
+      </div>
+    </div>
+    <h3>Semua kelas paralel yang tersedia</h3>
+    <table style="margin-bottom:3.5mm">
+      <thead><tr><th>Mata Kuliah</th><th style="width:19mm">Kelas</th><th style="width:15mm">Hari</th><th style="width:13mm">Sesi</th><th style="width:60mm">Status terhadap rencana</th></tr></thead>
+      <tbody>
+        <tr><td>SI5007 Analisis Data Bisnis</td><td>A</td><td>Senin</td><td>2</td><td><span class="tag ok">dipakai · terkunci</span></td></tr>
+        <tr><td>SI5003 Perancangan Basis Data</td><td>A</td><td>Selasa</td><td>1</td><td><span class="tag ok">dipakai · terkunci</span></td></tr>
+        <tr><td>SI5008 Data Mining</td><td>A</td><td>Selasa</td><td>2</td><td><span class="tag ok">dipakai · terkunci</span></td></tr>
+        <tr><td>SI6004 Manajemen Proyek</td><td>A</td><td>Kamis</td><td>1</td><td><span class="tag ok">dipakai · terkunci</span></td></tr>
+        <tr><td>SI4009 Low-Code Frontend Development</td><td>A</td><td>Jumat</td><td>3</td><td><span class="tag ok">dipakai · terkunci</span></td></tr>
+        <tr><td>MH1033 Bahasa Indonesia</td><td>D</td><td>Selasa</td><td>1</td><td><span class="tag no">bentrok PBD — jangan</span></td></tr>
+        <tr><td>MH1033 Bahasa Indonesia</td><td>G</td><td>Selasa</td><td>3</td><td><span class="tag ok">dipakai</span></td></tr>
+        <tr><td>SI4004 Pemrograman Web</td><td>A</td><td>Selasa</td><td>2</td><td><span class="tag no">bentrok Data Mining — jangan</span></td></tr>
+        <tr><td>SI4004 Pemrograman Web</td><td>B</td><td>Rabu</td><td>1</td><td><span class="tag ok">dipakai</span></td></tr>
+        <tr><td>PR4004 Praktikum Pemrograman Web</td><td>A</td><td>Senin</td><td>4</td><td><span class="tag warn">cadangan (huruf beda dari teori)</span></td></tr>
+        <tr><td>PR4004 Praktikum Pemrograman Web</td><td>B</td><td>Rabu</td><td>4</td><td><span class="tag ok">dipakai</span></td></tr>
+        <tr><td>PR5003 Praktikum Perancangan Basis Data</td><td>A</td><td>Rabu</td><td>4</td><td><span class="tag no">bentrok PR4004 B</span></td></tr>
+        <tr><td>PR5003 Praktikum Perancangan Basis Data</td><td>B</td><td>Senin</td><td>4</td><td><span class="tag ok">dipakai</span></td></tr>
+        <tr><td>SI6006 Capstone Project</td><td>Khusus</td><td>Project</td><td>—</td><td><span class="tag info">tanpa slot tetap</span></td></tr>
+      </tbody>
+    </table>
+    <h3>Daftar bentrok &amp; jalan keluarnya</h3>
+    <table>
+      <thead><tr><th style="width:7mm">#</th><th>Pasangan yang bertabrakan</th><th style="width:22mm">Slot</th><th style="width:26mm">Bisa dihindari?</th><th style="width:62mm">Jalan keluar</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Pemrograman Web <b>Kelas A</b> &times; Data Mining</td><td>Selasa S2</td><td><span class="tag ok">ya, mudah</span></td><td>Ambil Pemrograman Web Kelas B (Rabu S1).</td></tr>
+        <tr><td>2</td><td>Bahasa Indonesia <b>Kelas D</b> &times; Perancangan Basis Data</td><td>Selasa S1</td><td><span class="tag ok">ya, mudah</span></td><td>Ambil Bahasa Indonesia Kelas G (Selasa S3).</td></tr>
+        <tr><td>3</td><td>Praktikum Pemrograman Web <b>Kelas B</b> &times; Praktikum PBD <b>Kelas A</b></td><td>Rabu S4</td><td><span class="tag no">tidak — struktural</span></td><td>Pakai praktikum lintas huruf: PR4004 A (Senin S4) atau PR5003 B (Senin S4).</td></tr>
+        <tr><td>4</td><td>Praktikum Pemrograman Web <b>Kelas A</b> &times; Praktikum PBD <b>Kelas B</b></td><td>Senin S4</td><td><span class="tag no">tidak — cermin #3</span></td><td>Kombinasi aman hanya A+A atau B+B, bukan silang.</td></tr>
+      </tbody>
+    </table>
+    <div class="note g" style="margin-top:2mm"><b>Putusan</b> — Kombinasi yang kamu pakai sekarang (Pemweb B, PR4004 B, PR5003 B, B.Indo G) <b>bersih total: 0 bentrok</b>. Bentrok nomor 3 hanya menjadi masalah bila praktikum wajib sehuruf dengan teori. <b>Satu-satunya bentrok yang tak bisa ditawar</b> adalah jadwal Capstone yang ditentukan dosen pembimbing di luar sesi kuliah — itu di luar kendali tabel.</div>
+    <div class="note r" style="margin-top:2mm"><b>Koreksi data</b> — Pada laporan simulasi sebelumnya, jadwal PR4004 tercatat terbalik (Kelas A tertulis Rabu S4, seharusnya Senin S4; Kelas B sebaliknya). Sumber resmi halaman 2 baris PR4004 menunjukkan A di Senin Sesi 4 dan B di Rabu Sesi 4. Kekeliruan itu yang membuat laporan lama menandai praktikum sebagai bentrok padahal tidak.</div>
+  </div>
+  <footer class="pfoot"><span>Analisis Bentrok</span><span>04 / 08</span></footer>
+</section>
+
+<!-- ================= PAGE 5 ================= -->
+<section class="page">
+  <header class="phead"><span>Semester 6 · Kerja Praktik</span><span class="d">Seksi 04</span></header>
+  <div class="body">
+    <h2><span class="n">05</span>Semester 6 — Kerja Praktik</h2>
+    <p style="margin-bottom:3mm">Rencana dosen: semester depan ambil KP, hasilnya dikonversi ke Semester 7. Secara administratif jalurnya jelas, tetapi ada satu angka yang harus dibereskan lebih dulu.</p>
+    <div class="grid g2" style="margin-bottom:3.5mm">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5mm"><div><div class="tag mute">SI6007</div><div style="font-size:13pt;font-weight:900;text-transform:uppercase;line-height:1.1;margin-top:1mm">Kerja Praktik</div></div><div style="text-align:right"><div style="font-size:18pt;font-weight:900;line-height:1">3</div><div style="font-size:6.4pt;font-weight:800;letter-spacing:.1em">SKS</div></div></div>
+        <table style="border:0;font-size:7.6pt"><tbody>
+          <tr><td style="border-right:0;width:26mm"><b>Syarat SKS</b></td><td style="border-right:0"><span class="tag warn">&ge; 110 SKS lulus</span></td></tr>
+          <tr><td style="border-right:0"><b>Kuota</b></td><td style="border-right:0">80 mahasiswa (Khusus A)</td></tr>
+          <tr><td style="border-right:0"><b>Koordinator</b></td><td style="border-right:0">Andhika Galuh Prabawati, S.Kom., M.T.</td></tr>
+          <tr><td style="border-right:0"><b>Jadwal</b></td><td style="border-right:0">Tanpa sesi kelas — penuh di lapangan</td></tr>
+          <tr><td style="border-right:0"><b>Registrasi</b></td><td style="border-right:0">Didaftarkan Prodi setelah daftar di Web KPSI &amp; disetujui Koordinator</td></tr>
+        </tbody></table>
+      </div>
+      <div class="card" style="background:#FEE2E2">
+        <div style="font-size:6.6pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase">Titik rawan</div>
+        <div style="display:flex;align-items:baseline;gap:3mm;margin:1.5mm 0"><div style="font-size:30pt;font-weight:900;line-height:1">105</div><div style="font-size:15pt;font-weight:900;opacity:.5">/ 110</div></div>
+        <p style="font-size:8pt"><b>Kurang 5 SKS.</b> Saat mendaftar KP (awal Semester 6), SKS lulus baru 105 dari syarat 110. Semester 5 sudah mentok 24 SKS, jadi tidak ada ruang menambah beban.</p>
+        <div style="margin-top:2mm;font-size:7.2pt;border-top:1px solid #000;padding-top:1.5mm">Selisih ini yang harus diselesaikan lebih dulu — bukan jadwal.</div>
+      </div>
+    </div>
+    <h3>Empat jalan menutup selisih 5 SKS</h3>
+    <div class="note y" style="margin-bottom:3.5mm"><b>1. Dispensasi Koordinator KP</b> — prioritas; selisih hanya 5 SKS dan IPK 3,73. &nbsp;·&nbsp; <b>2. Jalur konversi</b> — didaftarkan lewat formulir terpisah, syaratnya bisa berbeda. &nbsp;·&nbsp; <b>3. Tambah mata kuliah</b> — tidak bisa, beban sudah 24 SKS. &nbsp;·&nbsp; <b>4. Geser KP ke Semester 7</b> — aman aturan (123 SKS), tetapi TA bergeser ke Semester 8.</div>
+    <h3>Isi Semester 6 — bukan semester kosong</h3>
+    <table>
+      <thead><tr><th style="width:7mm">#</th><th>Mata Kuliah</th><th style="width:12mm">SKS</th><th style="width:26mm">Jadwal</th><th>Catatan</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><b>SI6007</b> Kerja Praktik</td><td>3</td><td>tanpa sesi</td><td>Tempat pelatihan — inti rencana dosen; butuh dispensasi.</td></tr>
+        <tr><td>2</td><td><b>SI6012</b> KKN / Service Learning Reguler</td><td>3</td><td>tanpa sesi</td><td>Syarat &ge;90 SKS sudah terpenuhi.</td></tr>
+        <tr><td>3</td><td><b>SI2008</b> Robotic Process Automation</td><td>3</td><td>Jumat S1</td><td>Konsentrasi MLD (6) — belum ditempuh.</td></tr>
+        <tr><td>4</td><td><b>SI4010</b> Desain Arsitektur Microservices</td><td>3</td><td>Kamis S4</td><td>Konsentrasi MLD (6); prasyarat SI4004 sedang ditempuh.</td></tr>
+        <tr><td>5</td><td><b>SI5005 + SI5006 + SI4005</b> <i>(wajib Sem 4)</i></td><td>9</td><td>Selasa / Rabu / Senin</td><td>Data Warehousing, SPK, Pemrograman Web Framework + PR4005.</td></tr>
+      </tbody>
+      <tfoot><tr><td></td><td style="border-top:2px solid #000"><b>Total Semester 6</b></td><td style="border-top:2px solid #000"><b>21</b></td><td style="border-top:2px solid #000" colspan="2"><b>18 kuliah + 3 KP · tersebar lima hari kerja</b></td></tr></tfoot>
+    </table>
+    <div class="note r" style="margin-top:2.5mm"><b>Di sinilah bentrok yang tidak bisa dihindari</b> — kelas menempati Senin (S2 &amp; S4), Selasa S2, Rabu S2, Kamis S4, dan Jumat S1, jadi <b>kelima hari kerja terpakai</b>. Pelatihan penuh waktu Senin–Jumat tidak mungkin berjalan bersamaan: pilihannya pelatihan 2–3 hari kerja dengan sisa hari untuk kuliah, atau KP digeser ke Semester 7 (123 SKS, syarat 110 aman).</div>
+    <h3 style="margin-top:2.5mm">Alur pendaftaran — lima langkah</h3>
+    <div class="grid" style="grid-template-columns:repeat(5,1fr);gap:2mm;margin-bottom:3mm">
+      <div class="card" style="padding:1.7mm"><div style="font-size:13pt;font-weight:900;line-height:1;color:#B45309">1</div><div style="font-size:7pt;font-weight:800;text-transform:uppercase;margin-top:1mm;line-height:1.25">Daftar di Web KPSI</div><div style="font-size:6.2pt;opacity:.7;margin-top:.4mm">Pilih SI6007 Kerja Praktik</div></div>
+      <div class="card" style="padding:1.7mm"><div style="font-size:13pt;font-weight:900;line-height:1;color:#B45309">2</div><div style="font-size:7pt;font-weight:800;text-transform:uppercase;margin-top:1mm;line-height:1.25">Persetujuan Koordinator KP</div><div style="font-size:6.2pt;opacity:.7;margin-top:.4mm">Di sini syarat 110 SKS diuji</div></div>
+      <div class="card" style="padding:1.7mm"><div style="font-size:13pt;font-weight:900;line-height:1;color:#B45309">3</div><div style="font-size:7pt;font-weight:800;text-transform:uppercase;margin-top:1mm;line-height:1.25">Registrasi oleh Prodi</div><div style="font-size:6.2pt;opacity:.7;margin-top:.4mm">Baru masuk transkrip</div></div>
+      <div class="card" style="padding:1.7mm"><div style="font-size:13pt;font-weight:900;line-height:1;color:#B45309">4</div><div style="font-size:7pt;font-weight:800;text-transform:uppercase;margin-top:1mm;line-height:1.25">Pelaksanaan &amp; logbook</div><div style="font-size:6.2pt;opacity:.7;margin-top:.4mm">Satu semester di lapangan</div></div>
+      <div class="card" style="padding:1.7mm"><div style="font-size:13pt;font-weight:900;line-height:1;color:#B45309">5</div><div style="font-size:7pt;font-weight:800;text-transform:uppercase;margin-top:1mm;line-height:1.25">Penilaian &amp; pengajuan konversi</div><div style="font-size:6.2pt;opacity:.7;margin-top:.4mm">Sebelum Semester 7 dimulai</div></div>
+    </div>
+    <h3>Syarat tempat pelatihan yang biasanya diminta</h3>
+    <table>
+      <tbody>
+        <tr><td style="width:40mm"><b>Badan hukum jelas</b></td><td>Instansi/divisi yang bisa menerbitkan surat resmi.</td><td style="width:34mm"><b>Durasi memadai</b></td><td>Minimal setara satu semester.</td></tr>
+        <tr><td><b>Mentor lapangan</b></td><td>Ada satu orang yang membimbing dan menilai.</td><td><b>Kesediaan menilai</b></td><td>Menerima lembar asesmen &amp; memberi nilai.</td></tr>
+        <tr><td><b>Relevansi bidang</b></td><td>Layanan digital, proses bisnis, atau otomasi.</td><td><b>Berkas kerja</b></td><td>Artefak boleh dibawa untuk lampiran.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <footer class="pfoot"><span>Semester 6 · Kerja Praktik</span><span>05 / 08</span></footer>
+</section>
+
+<!-- ================= PAGE 6 ================= -->
+<section class="page">
+  <header class="phead"><span>Semester 7 · Konversi</span><span class="d">Seksi 05</span></header>
+  <div class="body">
+    <h2><span class="n">06</span>Konversi SKS — Aturan Main &amp; Sasaran</h2>
+    <div class="note y" style="margin-bottom:3.5mm"><b>Kalimat resmi dari dokumen jadwal</b><br><i>&ldquo;Konversi kegiatan akan diregiskan oleh Prodi, setalah mahasiswa mengajukan di link https://bit.ly/pendaftaranKonversi20261&rdquo;</i><br><span style="font-size:7.2pt;opacity:.85">Catatan no. 7, Jadwal Kelas Semester Gasal 2026/2027 Prodi Sistem Informasi.</span></div>
+    <div class="grid g2" style="margin-bottom:3.5mm">
+      <div class="card" style="border-left:6px solid #16A34A">
+        <h3>Yang bisa menampung konversi</h3>
+        <ul class="tight">
+          <li><b>Mata kuliah pilihan bebas</b> (TGSP) dan lintas prodi — 11 pilihan tersedia di Gasal.</li>
+          <li><b>Mata kuliah pilihan konsentrasi</b> Manajemen Layanan Digital: SI2008 Robotic Process Automation, SI4010 Desain Arsitektur Microservices.</li>
+          <li>Mata kuliah pilihan lain yang disetujui Kaprodi di luar daftar di atas.</li>
+        </ul>
+        <p style="margin-top:2mm;font-size:7.2pt;opacity:.8">Kuncinya: <b>bobot SKS-nya bisa dialihkan</b>, bukan diganti namanya.</p>
+      </div>
+      <div class="card" style="border-left:6px solid #DC2626">
+        <h3>Yang tidak bisa disentuh</h3>
+        <ul class="tight">
+          <li>Seluruh <b>mata kuliah wajib</b> TH-1, TH-2, TH-3 — Statistika, Perancangan Basis Data, Manajemen Proyek, Data Mining, Capstone, dan sejenisnya.</li>
+          <li><b>Mata kuliah wajib universitas</b> (MKH): Agama, Pancasila, Kewarganegaraan, Bahasa Indonesia.</li>
+          <li><b>Praktikum</b> yang menempel pada mata kuliah wajib (0 SKS, tidak berdiri sendiri).</li>
+        </ul>
+        <p style="margin-top:2mm;font-size:7.2pt;opacity:.8">Ini yang kamu sebut sendiri: <b>konversi hanya untuk mata kuliah bebas</b>.</p>
+      </div>
+    </div>
+    <h3>Katalog mata kuliah pilihan — Gasal 2026/2027</h3>
+    <table>
+      <thead><tr><th style="width:7mm">#</th><th>Mata Kuliah</th><th style="width:14mm">SKS</th><th style="width:15mm">Hari</th><th style="width:13mm">Sesi</th><th style="width:38mm">Status vs jadwal Semester 7</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><b>SI5027</b> Social Network Analysis</td><td>3</td><td>Rabu</td><td>3</td><td><span class="tag ok">aman</span></td></tr>
+        <tr><td>2</td><td><b>SI3022</b> e-Government</td><td>3</td><td>Selasa</td><td>4</td><td><span class="tag ok">aman</span></td></tr>
+        <tr><td>3</td><td><b>SI2028</b> Digital Experiential Branding</td><td>3</td><td>Jumat</td><td>3</td><td><span class="tag ok">aman</span></td></tr>
+        <tr><td>4</td><td><b>ED1163</b> Speaking for Academic Purposes</td><td>3</td><td>Rabu</td><td>3</td><td><span class="tag ok">aman</span></td></tr>
+        <tr><td>5</td><td><b>MH2043</b> Pendidikan HAM dan Demokrasi</td><td>3</td><td>Senin</td><td>1</td><td><span class="tag ok">aman</span></td></tr>
+        <tr><td>6</td><td><b>MH2033</b> Apresiasi Seni Musik</td><td>3</td><td>Selasa</td><td>2</td><td><span class="tag ok">aman</span></td></tr>
+        <tr><td>7</td><td><b>IT5023</b> Design Eksperimental</td><td>3</td><td>Selasa</td><td>1</td><td><span class="tag ok">aman</span></td></tr>
+        <tr><td>8</td><td><b>IT9563</b> AI For Trading</td><td>3</td><td>Jumat</td><td>1</td><td><span class="tag ok">aman</span></td></tr>
+        <tr><td>9</td><td><b>ED2023</b> English for Job Hunting</td><td>3</td><td>Senin</td><td>2</td><td><span class="tag ok">aman</span></td></tr>
+        <tr><td>10</td><td><b>DS3413</b> Fashion Embellishment</td><td>3</td><td>Jumat</td><td>3</td><td><span class="tag warn">bertabrakan dengan SI2028</span></td></tr>
+        <tr><td>11</td><td><b>IT5033</b> Desain dan Evaluasi Antarmuka</td><td>3</td><td>Selasa</td><td>2</td><td><span class="tag mute">sudah ditempuh (A)</span></td></tr>
+      </tbody>
+    </table>
+    <div class="note b" style="margin-top:3mm"><b>Titik perhatian</b> — Kelompok TGSP di transkrip sudah terisi 12 SKS dari 4 mata kuliah. Kalau kuota pilihan bebas memang 12 SKS, maka <b>konversi tidak lagi punya tempat</b> di kelompok itu, dan sasaran harus digeser ke <b>mata kuliah pilihan konsentrasi</b> (SI2008 / SI4010) atau ke penambahan di luar kuota. Ini wajib ditanyakan sebelum menyusun berkas.</div>
+    <div class="grid g2" style="margin-top:3.5mm">
+      <div class="card"><h3>Berkas yang disiapkan</h3>
+        <div class="chk"><div class="bx"></div><div>Formulir pengajuan melalui tautan resmi prodi.</div></div>
+        <div class="chk"><div class="bx"></div><div>Surat keterangan selesai KP / pelatihan dari instansi.</div></div>
+        <div class="chk"><div class="bx"></div><div>Logbook mingguan bertanda tangan mentor.</div></div>
+        <div class="chk"><div class="bx"></div><div>Artefak kerja: dokumen, diagram, repositori, tangkapan layar.</div></div>
+        <div class="chk" style="border-bottom:0"><div class="bx"></div><div>Tabel pemetaan kegiatan &rarr; capaian pembelajaran mata kuliah.</div></div>
+      </div>
+      <div class="card"><h3>Dasar penilaian pengajuan</h3>
+        <ul class="tight">
+          <li><b>Kesesuaian capaian pembelajaran</b> — kegiatan harus benar-benar memenuhi isi mata kuliah sasaran.</li>
+          <li><b>Bobot kegiatan</b> — jam kerja dan kompleksitas dibandingkan dengan 3 SKS (sekitar 40 jam tatap muka setara).</li>
+          <li><b>Kelengkapan bukti</b> — tanpa logbook dan penilaian mentor, pengajuan hampir pasti ditolak.</li>
+        </ul>
+        <p style="margin-top:1.5mm;font-size:7.2pt;opacity:.8">Karena itu urutan kerjanya: <b>sepakati mata kuliah sasaran dulu</b>, baru jalankan kegiatan dengan format bukti yang diminta.</p>
+      </div>
+    </div>
+  </div>
+  <footer class="pfoot"><span>Semester 7 · Konversi</span><span>06 / 08</span></footer>
+</section>
+
+<!-- ================= PAGE 7 ================= -->
+<section class="page">
+  <header class="phead"><span>Rancangan Semester 7</span><span class="d">Seksi 06</span></header>
+  <div class="body">
+    <h2><span class="n">07</span>Pemetaan Konversi &amp; Rancangan Semester 7</h2>
+    <p style="margin-bottom:3mm">Usulan berikut menghubungkan kegiatan pelatihan dengan capaian pembelajaran mata kuliah yang paling dekat. Ini bahan negosiasi dengan Kaprodi — bukan keputusan final.</p>
+    <h3>Matriks usulan: kegiatan &rarr; mata kuliah</h3>
+    <table style="margin-bottom:3.5mm">
+      <thead><tr><th style="width:22mm">Paket</th><th>Kegiatan di tempat pelatihan</th><th style="width:46mm">Mata kuliah sasaran</th><th style="width:10mm">SKS</th><th style="width:38mm">Bukti yang disiapkan</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="2"><span class="tag info">A · 6 SKS</span></td><td>Analisis proses bisnis &amp; perancangan layanan digital</td><td><b>SI4010</b> Desain Arsitektur Microservices</td><td>3</td><td>Blueprint arsitektur, dokumen requirement, diagram alur</td></tr>
+        <tr><td>Otomasi alur kerja / pengembangan low-code</td><td><b>SI2008</b> Robotic Process Automation</td><td>3</td><td>Workflow terpasang, log otomasi, penilaian mentor</td></tr>
+        <tr><td rowspan="3"><span class="tag warn">B · 9 SKS</span></td><td>Paket A ditambah:</td><td><i>dua mata kuliah di atas</i></td><td>6</td><td>—</td></tr>
+        <tr><td>Analitik interaksi &amp; jejaring pengguna layanan</td><td><b>SI5027</b> Social Network Analysis</td><td>3</td><td>Dataset, skrip analisis, laporan insight</td></tr>
+        <tr><td><i>atau</i> pengelolaan kanal &amp; merek digital</td><td><b>SI2028</b> Digital Experiential Branding</td><td>3</td><td>Kampanye/kanal yang dikelola, metrik, portofolio</td></tr>
+        <tr><td><span class="tag ok">C · 12 SKS</span></td><td>Paket B ditambah:</td><td><b>SI3022</b> e-Government <i>atau</i> <b>ED1163</b> Speaking for Academic Purposes</td><td>3</td><td>Studi kasus layanan publik / presentasi &amp; laporan akademik</td></tr>
+      </tbody>
+    </table>
+    <div class="note g" style="margin-bottom:3.5mm"><b>Prinsip yang dipakai</b> — satu kegiatan pelatihan hanya boleh diklaim untuk satu mata kuliah, dan buktinya harus berupa <b>artefak kerja nyata</b>, bukan sekadar surat keterangan. Semakin mirip capaian pembelajaran dengan pekerjaan harian, semakin besar peluang disetujui.</div>
+    <h3>Susunan Semester 7 dengan konversi 6 SKS</h3>
+    <div>
+        <table>
+          <thead><tr><th style="width:7mm">#</th><th>Mata Kuliah</th><th style="width:12mm">SKS</th><th style="width:20mm">Hari · Sesi</th><th style="width:24mm">Sifat</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><b>SI6008</b> Tugas Akhir</td><td>6</td><td>Project</td><td><span class="tag mute">wajib</span></td></tr>
+            <tr><td>2</td><td><b>SI6003</b> Rekayasa Perangkat Lunak</td><td>3</td><td>Selasa · S1</td><td><span class="tag mute">wajib</span></td></tr>
+            <tr><td>3</td><td><b>SI6005</b> Etika Profesi</td><td>3</td><td>Rabu · S2</td><td><span class="tag mute">wajib</span></td></tr>
+            <tr><td>4</td><td><b>Konversi</b> — 2 mata kuliah pilihan</td><td>6</td><td>tanpa jadwal</td><td><span class="tag ok">konversi</span></td></tr>
+          </tbody>
+          <tfoot><tr><td></td><td style="border-top:2px solid #000"><b>Total</b></td><td style="border-top:2px solid #000"><b>18</b></td><td style="border-top:2px solid #000" colspan="2"><b>beban ringan</b></td></tr></tfoot>
+        </table>
+      </div>
+      <div class="card" style="margin-top:3mm">
+        <h3 style="font-size:8pt">Uji bentrok Semester 7</h3>
+        <p style="font-size:7.6pt;margin-bottom:1.5mm">Grid hanya terisi dua slot: <b>Selasa S1</b> dan <b>Rabu S2</b>. TA berjalan sebagai proyek tanpa sesi.</p>
+        <p style="font-size:7.6pt;margin-bottom:1.5mm">Konsekuensinya: <b>seluruh 11 mata kuliah pilihan di katalog masih bisa masuk</b> ke Semester 7, kecuali pasangan DS3413 &times; SI2028 yang sama-sama Jumat S3.</p>
+        <p style="font-size:7.6pt;margin-bottom:1.5mm"><b>16 dari 20 slot masih kosong</b> — karena itu seluruh katalog mata kuliah pilihan muat tanpa menggeser dua mata kuliah wajib di atas.</p>
+        <div style="background:var(--g);border:2px solid #000;padding:1.6mm;font-size:7.4pt;font-weight:800;text-transform:uppercase;text-align:center;margin-top:1.5mm">0 bentrok wajib</div>
+      </div>
+    </div>
+    
+<div class="note r" style="margin-top:2.5mm"><b>Kalau konversi hanya disetujui 3 SKS</b> — Semester 7 menjadi 15 SKS dan total baru 141. Kekurangan 3 SKS ditutup satu mata kuliah pilihan di Semester 8 (misalnya SI5027 atau SI3022), atau ajukan konversi dua mata kuliah sejak awal karena Slot Semester 7 masih lapang.</div>
+    <h3 style="margin-top:3mm">Artefak minimal per mata kuliah sasaran</h3>
+    <div class="grid g4" style="gap:2mm">
+      <div class="card" style="padding:2mm;border-left:5px solid #7C3AED"><div style="font-size:6.4pt;font-weight:800;letter-spacing:.06em">SI4010</div><div style="font-size:7pt;margin-top:.6mm">Rancangan arsitektur, kontrak API, diagram alur layanan.</div></div>
+      <div class="card" style="padding:2mm;border-left:5px solid #0284C7"><div style="font-size:6.4pt;font-weight:800;letter-spacing:.06em">SI2008</div><div style="font-size:7pt;margin-top:.6mm">Alur otomasi yang berjalan, log eksekusi, dokumentasi proses.</div></div>
+      <div class="card" style="padding:2mm;border-left:5px solid #16A34A"><div style="font-size:6.4pt;font-weight:800;letter-spacing:.06em">SI5027</div><div style="font-size:7pt;margin-top:.6mm">Dataset interaksi, skrip analisis, laporan temuan.</div></div>
+      <div class="card" style="padding:2mm;border-left:5px solid #EA580C"><div style="font-size:6.4pt;font-weight:800;letter-spacing:.06em">SI2028</div><div style="font-size:7pt;margin-top:.6mm">Kanal atau kampanye yang dikelola, metrik, portofolio.</div></div>
+    </div>
+  </div>
+  <footer class="pfoot"><span>Rancangan Semester 7</span><span>07 / 08</span></footer>
+</section>
+
+<!-- ================= PAGE 8 ================= -->
+<section class="page">
+  <header class="phead"><span>Peta Jalan &amp; Tindakan</span><span class="d">Seksi 07</span></header>
+  <div class="body">
+    <h2><span class="n">08</span>Peta Jalan Empat Semester</h2>
+    <div class="tl" style="margin-bottom:4mm">
+      <div class="st"><div class="h">Sem 5 · Gasal 2026/2027</div><div class="b">Tuntaskan 10 mata kuliah, 24 SKS.<br>Jaga IPK &amp; amankan Capstone.</div><div class="s">Status: sedang berjalan</div></div>
+      <div class="st" style="background:var(--y)"><div class="h">Sem 6 · Genap 2026/2027</div><div class="b">KP 3 + KKN 3 + 4 MK kuliah 15<br>= 21 SKS, tersebar lima hari.</div><div class="s">Prasyarat KP: 110 SKS &rarr; kurang 5</div></div>
+      <div class="st"><div class="h">Sem 7 · Gasal 2027/2028</div><div class="b">TA 6 + RPL 3 + Etika Profesi 3<br>+ konversi 6 SKS = 18 SKS.</div><div class="s">Total 144 SKS — target lulus</div></div>
+      <div class="st"><div class="h">Sem 8 · Genap 2027/2028</div><div class="b">Pendadaran &amp; yudisium.<br>Tanpa SKS baru bila lancar.</div><div class="s">Cadangan: 1 MK pilihan</div></div>
+    </div>
+    <div class="grid g2" style="margin-bottom:4mm">
+      <div class="card"><h3>Yang harus dikerjakan sekarang</h3>
+        <div class="chk"><div class="bx"></div><div>Minta kesediaan tertulis dari tempat pelatihan (surat/MoU) sebelum Semester 5 berakhir.</div></div>
+        <div class="chk"><div class="bx"></div><div>Tanya Koordinator KP: syarat 110 SKS dihitung dari <b>SKS lulus</b> atau <b>SKS ditempuh</b>, dan apakah 105 bisa didispensasi.</div></div>
+        <div class="chk"><div class="bx"></div><div>Tanya Kaprodi: kuota TGSP sudah 12 SKS — konversi dialihkan ke mata kuliah pilihan yang mana.</div></div>
+        <div class="chk"><div class="bx"></div><div>Pastikan kelompok Capstone sudah dapat (kuota 3 mahasiswa per kelompok).</div></div>
+      </div>
+      <div class="card"><h3>Yang disiapkan saat pelatihan</h3>
+        <div class="chk"><div class="bx"></div><div><b>Logbook mingguan</b> yang ditandatangani mentor — ini bukti utama konversi.</div></div>
+        <div class="chk"><div class="bx"></div><div><b>Artefak kerja</b>: dokumen, diagram, repositori, tangkapan layar hasil otomasi.</div></div>
+        <div class="chk"><div class="bx"></div><div><b>Penilaian mentor</b> terhadap capaian kerja, bukan sekadar absensi.</div></div>
+        <div class="chk"><div class="bx"></div><div>Ajukan konversi lewat <b>bit.ly/pendaftaranKonversi20261</b> setelah kegiatan selesai, sebelum Semester 7 dimulai.</div></div>
+      </div>
+    </div>
+    <h3>Risiko &amp; penanganannya</h3>
+    <table style="margin-bottom:3.5mm">
+      <thead><tr><th style="width:52mm">Risiko</th><th style="width:36mm">Dampak</th><th>Penanganan</th></tr></thead>
+      <tbody>
+        <tr><td><b>Selisih 5 SKS</b> menutup pintu KP</td><td><span class="tag no">KP mundur 1 semester</span></td><td>Dispensasi Koordinator KP jadi jalur utama; siapkan transkrip dan alasan tertulis.</td></tr>
+        <tr><td><b>Kuota TGSP sudah penuh</b></td><td><span class="tag warn">konversi tak bertempat</span></td><td>Arahkan ke SI2008 / SI4010 (pilihan konsentrasi MLD) atau minta penambahan di luar kuota.</td></tr>
+        <tr><td><b>Pemetaan CPL tidak disepakati</b></td><td><span class="tag no">SKS hangus</span></td><td>Sepakati mata kuliah sasaran <b>sebelum</b> pelatihan dimulai, jangan sesudah.</td></tr>
+        <tr><td><b>Beban Semester 7 menumpuk</b></td><td><span class="tag warn">TA terlambat</span></td><td>Mulai proposal TA pada Semester 6, saat jam kuliah nol.</td></tr>
+        <tr><td><b>Capstone tanpa kelompok</b></td><td><span class="tag warn">3 SKS menggantung</span></td><td>Amankan kursi lebih awal; kelompok B dan E paling dekat dengan tema layanan digital.</td></tr>
+      </tbody>
+    </table>
+    <div class="note b"><b>Sumber data</b> — (1) Jadwal Kelas Semester Gasal 2026/2027 Prodi Sistem Informasi, 6 halaman; (2) Jadwal Perkuliahan Semester Genap 2025/2026; (3) transkrip nilai 6 kelompok, 81 SKS / 301,8 poin mutu; (4) daftar presensi Semester 5, 10 mata kuliah; (5) laporan simulasi KRS Semester 5–7 sebelumnya. Seluruh hari dan sesi pada laporan ini dibaca langsung dari dokumen (1) dan (2), bukan dari perkiraan.</div>
+    <h3 style="margin-top:3.5mm">Enam pertanyaan yang dibawa saat menghadap</h3>
+    <div class="grid g2" style="margin-bottom:3.5mm">
+      <div class="card" style="padding:2.4mm">
+        <div style="display:flex;gap:1.8mm;margin-bottom:1.2mm"><b style="font-size:9pt;line-height:1">1</b><div style="font-size:7.6pt">Syarat <b>110 SKS</b> itu dihitung dari SKS <b>lulus</b> atau SKS <b>ditempuh</b>?</div></div>
+        <div style="display:flex;gap:1.8mm;margin-bottom:1.2mm"><b style="font-size:9pt;line-height:1">2</b><div style="font-size:7.6pt">Bila baru <b>105 SKS</b>, apakah bisa dispensasi atau harus menunggu Semester 7?</div></div>
+        <div style="display:flex;gap:1.8mm"><b style="font-size:9pt;line-height:1">3</b><div style="font-size:7.6pt">Kuota pilihan bebas sudah <b>12 SKS</b> — konversi dialihkan ke mata kuliah mana?</div></div>
+      </div>
+      <div class="card" style="padding:2.4mm">
+        <div style="display:flex;gap:1.8mm;margin-bottom:1.2mm"><b style="font-size:9pt;line-height:1">4</b><div style="font-size:7.6pt">Bolehkah sasaran konversi memakai <b>SI2008</b> atau <b>SI4010</b> yang dibuka di semester Genap?</div></div>
+        <div style="display:flex;gap:1.8mm;margin-bottom:1.2mm"><b style="font-size:9pt;line-height:1">5</b><div style="font-size:7.6pt">Kapan <b>batas akhir</b> pengajuan konversi agar masuk Semester 7?</div></div>
+        <div style="display:flex;gap:1.8mm"><b style="font-size:9pt;line-height:1">6</b><div style="font-size:7.6pt">Apakah <b>KKN</b> boleh diambil bersamaan dengan KP di semester yang sama?</div></div>
+      </div>
+    </div>
+    <div class="grid g3" style="margin-top:4mm">
+      <div class="card" style="height:22mm"><div style="font-size:6.6pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.7">Disusun oleh</div><div style="border-bottom:1px solid #000;height:9mm"></div><div style="font-size:6.4pt;margin-top:1mm">Mahasiswa · NIM</div></div>
+      <div class="card" style="height:22mm"><div style="font-size:6.6pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.7">Diperiksa</div><div style="border-bottom:1px solid #000;height:9mm"></div><div style="font-size:6.4pt;margin-top:1mm">Koordinator Kerja Praktik</div></div>
+      <div class="card" style="height:22mm"><div style="font-size:6.6pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.7">Disetujui</div><div style="border-bottom:1px solid #000;height:9mm"></div><div style="font-size:6.4pt;margin-top:1mm">Ketua Program Studi</div></div>
+    </div>
+  </div>
+  <footer class="pfoot"><span>Peta Jalan &amp; Tindakan</span><span>08 / 08</span></footer>
+</section>
+
+</body>
+</html>

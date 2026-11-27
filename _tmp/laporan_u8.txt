@@ -1,0 +1,247 @@
+  SEMESTER 5 Dokumen Rencana Studi Mandiri (Hal. 1/2)                                                                                           Target Semester: Semester 5
+                                                                                                                                       Tanggal Cetak: Rabu, 19 Agustus 2026
+LAPORAN RENCANA & SIMULASI JADWAL KULIAH
+
+Rekapitulasi rencana mata kuliah, opsi kelas paralel, dan analisis bentrok jadwal.
+
+TOTAL SKS UTAMA                   MATA KULIAH UTAMA                                         TOTAL PILIHAN PARALEL  STATUS KELAYAKAN
+
+24 SKS                            10 Matkul                                                 14 Opsi                 Jadwal Aman
+
+STATUS JADWAL Seluruh mata kuliah pilihan utama pada Semester 5 bebas dari bentrok jadwal.
+
+1. TABEL REKAPITULASI RENCANA MATA KULIAH & OPSI KELAS (SEMESTER 5)
+
+# MATA KULIAH                     KELAS SKS HARI SESI                                       DOSEN PENGAMPU                             PRIORITAS       STATUS
+
+1 Analisis Data Bisnis            Kelas A 3 SKS Senin Sesi 2 Drs. Jong Jek Siang., MSc                                                 Pilihan Utama    Aman
+                                                                                                                                       Pilihan Utama    Aman
+2 Bahasa Indonesia                Kelas B            3 SKS Selasa                   Sesi 3  Dr. Umi Proboyekti, S.Kom., MLIS & Hendra
+3 Bahasa Indonesia                Kelas A                                                   Sigalingging, S.S., M.Hum
+
+                                                     3 SKS Selasa                   Sesi 1  Dr. Umi Proboyekti, S.Kom., MLIS & Hendra  Opsi Cadangan    Bentrok
+                                                                                            Sigalingging, S.S., M.Hum                   Pilihan Utama    Aman
+                                                                                                                                        Pilihan Utama    Aman
+4 Capstone                        Kelas A 3 SKS Senin Project Erick Kurniawan, S.Kom., M.Kom                                            Pilihan Utama    Aman
+                                                                                                                                        Pilihan Utama    Aman
+5 Data Mining                     Kelas A 3 SKS Selasa Sesi 2 Yetli Oslan, S.Kom., MT                                                   Pilihan Utama    Aman
+
+6  Intelegence Low-Code Frontend  Kelas A 3 SKS Jumat Sesi 3 Erick Kurniawan, S.Kom., M.Kom
+   Development
+
+7 Manajemen Proyek                Kelas A 3 SKS Kamis Sesi 1 Yetli Oslan, S.Kom., MT
+
+8 Pemrograman Web                 Kelas B 3 SKS Rabu Sesi 1 Katon Wijana., S.Kom., MT
+# MATA KULIAH                        KELAS SKS HARI SESI DOSEN PENGAMPU                                        PRIORITAS       STATUS
+9 Pemrograman Web
+10 Perancangan Basis Data            Kelas A 3 SKS Selasa Sesi 2 Katon Wijana., S.Kom., MT                    Opsi Cadangan    Bentrok
+11 Praktikum Pemrograman Web                                                                                   Pilihan Utama    Aman
+12 Praktikum Pemrograman Web         Kelas A 3 SKS Selasa Sesi 1 Yetli Oslan, S.Kom., MT                       Pilihan Utama    Aman
+13 Praktikum Perancangan Basis Data
+14 Praktikum Perancangan Basis Data  Kelas A  0 SKS Rabu   Sesi 4  Katon Wijana., S.Kom., MT & Eko Verianto,
+                                     Kelas B                       S.Kom., M.Cs
+
+                                              0 SKS Senin  Sesi 4  Katon Wijana., S.Kom., MT & Eko Verianto,  Opsi Cadangan    Bentrok
+                                                                   S.Kom., M.Cs                                Pilihan Utama    Aman
+                                                                                                              Opsi Cadangan    Bentrok
+                                     Kelas B 0 SKS Senin Sesi 4 Aloysius Airlangga Bayuaji, S.Kom., M.Eng
+
+                                     Kelas A 0 SKS Rabu Sesi 4 Aloysius Airlangga Bayuaji, S.Kom., M.Eng
+  SEMESTER 5 Jadwal Kuliah Mingguan (Hal. 2/2)                                                        Pilihan Utama Opsi Cadangan Bentrok
+
+2. MATRIKS KALENDER JADWAL PERKULIAHAN (SESI VS HARI)
+
+Distribusi visual sesi perkuliahan mingguan (Senin s/d Jumat).
+
+SESI / JAM             SENIN             SELASA                                    RABU                        KAMIS  JUMAT
+  Sesi 1
+                          -              Bahasa Indonesia BENTROK      Pemrograman Web             Manajemen Proyek       -
+                                         Kelas A · 3 SKS (Cadangan)    Kelas B · 3 SKS             Kelas A · 3 SKS
+
+                                         Perancangan Basis Data
+                                         Kelas A · 3 SKS
+
+            Analisis Data Bisnis         Pemrograman          BENTROK
+            Kelas A · 3 SKS              Web
+
+                                         Kelas A · 3 SKS (Cadangan)
+
+Sesi 2                                                                                  -          -                                   -
+
+                                         Data Mining
+                                         Kelas A · 3 SKS
+
+                                         Bahasa Indonesia                                                             Intelegence Low-Code
+                                                                                                                      Frontend Development
+Sesi 3                       -           Kelas B · 3 SKS                                -          -
+
+                                                                                                                      Kelas A · 3 SKS
+
+            Praktikum Perancangan Basis                                Praktikum
+            Data                                                       Perancangan  BENTROK
+                                                                       Basis Data
+            Kelas B · 0 SKS
+
+                                                                       Kelas A · 0 SKS (Cadangan)
+
+Sesi 4      Praktikum                                     -                                        -                                   -
+
+            Pemrograman  BENTROK                                       Praktikum Pemrograman
+            Web                                                        Web
+
+            Kelas B · 0 SKS (Cadangan)                                 Kelas A · 0 SKS
+SESI / JAM              SENIN  SELASA  RABU  KAMIS  JUMAT
+ Project
+            Capstone               -      -     -       -
+            Kelas A · 3 SKS
+  SEMESTER 6 Dokumen Rencana Studi Mandiri (Hal. 1/2)                                                                                            Target Semester: Semester 6
+                                                                                                                                        Tanggal Cetak: Rabu, 19 Agustus 2026
+LAPORAN RENCANA & SIMULASI JADWAL KULIAH
+
+Rekapitulasi rencana mata kuliah, opsi kelas paralel, dan analisis bentrok jadwal.
+
+TOTAL SKS UTAMA                    MATA KULIAH UTAMA                                        TOTAL PILIHAN PARALEL                       STATUS KELAYAKAN
+
+24 SKS                             9 Matkul                                                 13 Opsi                                      1 Bentrok Jadwal
+
+  PERINGATAN BENTROK DETAILBENTROKJADWALSEMESTER 6 (1 KASUSTERDETEKSI)
+
+Mata kuliah pilihan utama berikut memiliki hari dan sesi yang saling bertabrakan:
+
+ · Jumat: Praktikum Pemrograman Web Framework (Kelas B) [Sesi 1] bertabrakan dengan Robotic Process Automation (Kelas A) [Sesi 1]
+
+1. TABEL REKAPITULASI RENCANA MATA KULIAH & OPSI KELAS (SEMESTER 6)
+
+# MATA KULIAH                      KELAS SKS HARI SESI DOSEN PENGAMPU                                                                    PRIORITAS         STATUS
+
+1 Analisis Proses Bisnis           Kelas A 3 SKS Senin Sesi 4 Budi Sutedjo, S.Kom., M.M.                                                 Pilihan Utama      Aman
+                                                                                                                                         Pilihan Utama      Aman
+2  Audit dan Pengendalian Sistem   Kelas A  3 SKS Kamis                             Sesi 3  Halim Budi Santoso, Ph.D & Lussy Ernawati,   Pilihan Utama      Aman
+   Informasi                                                                                S.Kom., M.Acc                               Opsi Cadangan       Aman
+                                                                                                                                         Pilihan Utama      Aman
+3 Data Warehousing                 Kelas A 3 SKS Selasa Sesi 2 Yetli Oslan, S.Kom., M.T.                                                 Pilihan Utama      Aman
+                                                                                                                                         Pilihan Utama      Aman
+4 Data Warehousing                 Kelas B 3 SKS Selasa Sesi 3 Yetli Oslan, S.Kom., M.T.
+
+5 Desain Arsitektur Microservices  Kelas A 3 SKS Kamis Sesi 4 Argo Wibowo., S.T., MT
+
+6 KKN                              Kelas A 3 SKS Senin Project -
+
+7 Pemrograman Web Framework        Kelas A 3 SKS Senin Sesi 2 Katon Wijana, S.Kom., M
+# MATA KULIAH                  KELAS SKS HARI SESI DOSEN PENGAMPU                                               PRIORITAS       STATUS
+
+8 Pemrograman Web Framework    Kelas B 3 SKS Rabu Sesi 1 Katon Wijana, S.Kom., M                               Opsi Cadangan     Aman
+                                                                                                                Pilihan Utama   Bentrok
+9   Praktikum Pemrograman Web  Kelas B  0 SKS Jumat  Sesi 1  Katon Wijana, S.Kom., MT & Eko Verianto, S.Kom.,  Opsi Cadangan    Bentrok
+    Framework                  Kelas A                       M.Cs                                               Pilihan Utama   Bentrok
+                                                                                                                Pilihan Utama    Aman
+10  Praktikum Pemrograman Web           0 SKS Senin  Sesi 4  Katon Wijana, S.Kom., MT & Eko Verianto, S.Kom.,
+    Framework                                                M.Cs                                              Opsi Cadangan    Bentrok
+
+11 Robotic Process Automation  Kelas A 3 SKS Jumat Sesi 1 Erick Kurniawan, S.Kom., M.Kom
+
+12 Sistem Pendukung Keputusan  Kelas A  3 SKS Rabu   Sesi 3  Dr. Rosa Delima, S.Kom., M.Kom & Andhika Galuh
+                               Kelas B                       S.Kom. M.Kom & Abdul Karim, Ph.D (Hallym
+                                                             University - South Korea
+
+13 Sistem Pendukung Keputusan           3 SKS Kamis  Sesi 3  Dr. Rosa Delima, S.Kom., M.Kom & Andhika Galuh
+                                                             S.Kom. M.Kom & Abdul Karim, Ph.D (Hallym
+                                                             University - South Korea
+  SEMESTER 6 Jadwal Kuliah Mingguan (Hal. 2/2)                                                                Pilihan Utama Opsi Cadangan Bentrok
+
+2. MATRIKS KALENDER JADWAL PERKULIAHAN (SESI VS HARI)
+
+Distribusi visual sesi perkuliahan mingguan (Senin s/d Jumat).
+
+SESI / JAM             SENIN            SELASA                                  RABU            KAMIS                        JUMAT
+  Sesi 1
+                          -                 -                       Pemrograman Web                -                         Praktikum            BENTROK
+                                                                    Framework                                                Pemrograman
+                                                                    Kelas B · 3 SKS (Cadangan)                               Web Framework
+                                                                                                                             Kelas B · 0 SKS
+
+                                                                                                                             Robotic Process      BENTROK
+                                                                                                                             Automation
+
+                                                                                                                             Kelas A · 3 SKS
+
+            Pemrograman Web             Data Warehousing
+            Framework
+Sesi 2                                  Kelas A · 3 SKS             -                                      -                                  -
+
+            Kelas A · 3 SKS
+
+                                        Data Warehousing            Sistem Pendukung Keputusan  Sistem              BENTROK
+                                        Kelas B · 3 SKS (Cadangan)  Kelas A · 3 SKS             Pendukung
+                                                                                                Keputusan
+
+                                                                                                Kelas B · 3 SKS (Cadangan)
+
+Sesi 3                       -                                                                                                                -
+
+                                                                                                Audit dan Pengendalian
+                                                                                                Sistem Informasi
+                                                                                                Kelas A · 3 SKS
+
+            Analisis Proses Bisnis                                                              Desain Arsitektur
+            Kelas A · 3 SKS                                                                     Microservices
+                                                                                                Kelas A · 3 SKS
+
+Sesi 4      Praktikum                                    -          -                                                                         -
+
+            Pemrograman  BENTROK
+            Web Framework
+
+            Kelas A · 0 SKS (Cadangan)
+SESI / JAM              SENIN  SELASA  RABU  KAMIS  JUMAT
+ Project
+            KKN                    -      -     -       -
+            Kelas A · 3 SKS
+  SEMESTER 7 Dokumen Rencana Studi Mandiri (Hal. 1/2)                                                                                     Target Semester: Semester 7
+                                                                                                                                 Tanggal Cetak: Rabu, 19 Agustus 2026
+LAPORAN RENCANA & SIMULASI JADWAL KULIAH
+
+Rekapitulasi rencana mata kuliah, opsi kelas paralel, dan analisis bentrok jadwal.
+
+TOTAL SKS UTAMA                         MATA KULIAH UTAMA                           TOTAL PILIHAN PARALEL  STATUS KELAYAKAN
+
+15 SKS                                  4 Matkul                                    4 Opsi                  Jadwal Aman
+
+STATUS JADWAL Seluruh mata kuliah pilihan utama pada Semester 7 bebas dari bentrok jadwal.
+
+1. TABEL REKAPITULASI RENCANA MATA KULIAH & OPSI KELAS (SEMESTER 7)
+
+# MATA KULIAH                             KELAS SKS HARI SESI DOSEN PENGAMPU                                                     PRIORITAS      STATUS
+
+1 Dasar - Dasar Manajemen dan Organisasi  Kelas A          3 SKS Rabu               Sesi 4  Budi Sutedjo Dharma Oetomo, S.Kom.,  Pilihan Utama   Aman
+                                                                                            MM                                   Pilihan Utama   Aman
+                                                                                                                                 Pilihan Utama   Aman
+2 Kuliah Praktek                          Kelas A 3 SKS Selasa Project -                                                         Pilihan Utama   Aman
+
+3  Manajemen dan Tata Kelola Teknologi    Kelas A 3 SKS Selasa Sesi 3 Andhika Galuh Prabawati, S.Kom., M.Kom
+   Informasi
+
+4 Tugas Akhir                             Kelas A 6 SKS Senin Project -
+  SEMESTER 7 Jadwal Kuliah Mingguan (Hal. 2/2)                                          Pilihan Utama Opsi Cadangan Bentrok
+
+2. MATRIKS KALENDER JADWAL PERKULIAHAN (SESI VS HARI)
+
+Distribusi visual sesi perkuliahan mingguan (Senin s/d Jumat).
+
+SESI / JAM  SENIN                          SELASA                      RABU             KAMIS  JUMAT
+  Sesi 1
+  Sesi 2       -                                 -                        -                -       -
+               -                                 -                        -                -       -
+  Sesi 3                                                                                   -       -
+               -                Manajemen dan Tata Kelola                 -
+                                Teknologi Informasi                                        -       -
+                                Kelas A · 3 SKS
+                                                                                           -       -
+                                                           Dasar - Dasar Manajemen dan
+                                                           Organisasi
+Sesi 4                       -                   -
+                                                           Kelas A · 3 SKS
+
+Project     Tugas Akhir         Kuliah Praktek                              -
+            Kelas A · 6 SKS     Kelas A · 3 SKS
+

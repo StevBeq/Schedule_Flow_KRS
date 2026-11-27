@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>PDF crop</title>
+<style>html,body{margin:0;background:#777}canvas{display:block;margin:0 auto;background:#fff;width:100%;height:auto}</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head><body>
+<canvas id="c"></canvas>
+<script>
+const q = new URLSearchParams(location.search);
+const file = q.get('f') || 'gasal.pdf';
+const pageNum = parseInt(q.get('p') || '1', 10);
+const s = parseFloat(q.get('s') || '3');
+const cx = parseFloat(q.get('cx') || '0');
+const cy = parseFloat(q.get('cy') || '0');
+const cw = parseFloat(q.get('cw') || '1');
+const ch = parseFloat(q.get('ch') || '1');
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+pdfjsLib.getDocument(file).promise.then(async (doc) => {
+  const pg = await doc.getPage(pageNum);
+  const vp = pg.getViewport({ scale: s });
+  const off = document.createElement('canvas');
+  off.width = vp.width; off.height = vp.height;
+  await pg.render({ canvasContext: off.getContext('2d'), viewport: vp }).promise;
+  const sx = Math.round(cx * vp.width), sy = Math.round(cy * vp.height);
+  const sw = Math.round(cw * vp.width), sh = Math.round(ch * vp.height);
+  const c = document.getElementById('c');
+  c.width = sw; c.height = sh;
+  c.getContext('2d').drawImage(off, sx, sy, sw, sh, 0, 0, sw, sh);
+  document.title = 'crop ' + sw + 'x' + sh;
+}).catch(e => { document.title = 'ERR ' + e.message; });
+</script></body></html>
